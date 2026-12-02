@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
+import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
 import { Button } from '@/components/ui/button'
@@ -19,6 +20,8 @@ import PrivacyPolicyButton from './components/privacy-policy-button.vue'
 import TermsOfServiceButton from './components/terms-of-service-button.vue'
 import { signUpValidator } from './validators/sign-up.validator'
 
+const { t } = useI18n()
+
 const defaultValues: SignUpValidator = {
   firstName: '',
   lastName: '',
@@ -34,7 +37,7 @@ const form = useForm({
     onBlur: signUpValidator,
   },
   onSubmit: ({ value }) => {
-    toast.info(`Sign-up submitted for ${value.email} (demo form, not connected to a backend).`)
+    toast.info(t('auth.signUp.submittedToast', { email: value.email }))
   },
 })
 </script>
@@ -46,16 +49,16 @@ const form = useForm({
       <Card class="max-w-sm mx-auto">
         <CardHeader>
           <CardTitle class="text-xl">
-            Sign Up
+            {{ t('auth.signUp.title') }}
           </CardTitle>
           <CardDescription>
-            Enter your email and password to create an account.
-            Already have an account?
+            {{ t('auth.signUp.description') }}
+            {{ t('auth.signUp.hasAccount') }}
             <Button
               variant="link" class="px-0 text-muted-foreground"
               @click="$router.push('/auth/sign-in')"
             >
-              Sign In
+              {{ t('auth.signIn.title') }}
             </Button>
           </CardDescription>
         </CardHeader>
@@ -66,7 +69,7 @@ const form = useForm({
                 <template #default="{ field, state }">
                   <FormItem>
                     <Label for="first-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-                      First name
+                      {{ t('auth.signUp.firstName') }}
                     </Label>
                     <Input
                       id="first-name"
@@ -84,7 +87,7 @@ const form = useForm({
                 <template #default="{ field, state }">
                   <FormItem>
                     <Label for="last-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-                      Last name
+                      {{ t('auth.signUp.lastName') }}
                     </Label>
                     <Input
                       id="last-name"
@@ -103,7 +106,7 @@ const form = useForm({
               <template #default="{ field, state }">
                 <FormItem>
                   <Label for="email" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-                    Email
+                    {{ t('email') }}
                   </Label>
                   <Input
                     id="email"
@@ -121,7 +124,7 @@ const form = useForm({
               <template #default="{ field, state }">
                 <FormItem>
                   <Label for="password" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-                    Password
+                    {{ t('password') }}
                   </Label>
                   <Input
                     id="password"
@@ -139,7 +142,7 @@ const form = useForm({
               <template #default="{ field, state }">
                 <FormItem>
                   <Label for="confirm-password" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-                    Confirm Password
+                    {{ t('auth.signUp.confirmPassword') }}
                   </Label>
                   <Input
                     id="confirm-password"
@@ -154,10 +157,10 @@ const form = useForm({
               </template>
             </form.Field>
             <Button type="submit" class="w-full">
-              Create Account
+              {{ t('auth.signUp.submit') }}
             </Button>
 
-            <Separator label="Or continue with" />
+            <Separator :label="t('auth.orContinueWith')" />
 
             <div class="flex flex-col items-center justify-between gap-4">
               <GitHubButton />
@@ -165,9 +168,9 @@ const form = useForm({
             </div>
 
             <CardDescription>
-              By creating an account, you agree to our
+              {{ t('auth.signUp.agreementPrefix') }}
               <TermsOfServiceButton />
-              and
+              {{ t('auth.agreementAnd') }}
               <PrivacyPolicyButton />
             </CardDescription>
           </form>

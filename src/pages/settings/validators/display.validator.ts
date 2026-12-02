@@ -1,10 +1,12 @@
 import { z } from 'zod'
 
+import { i18n } from '@/plugins/i18n'
+
 export const displayValidator = z.object({
   items: z
     .array(z.string())
     .refine(value => value.some(item => item), {
-      error: 'You have to select at least one item.',
+      error: () => i18n.global.t('settings.display.validation.itemsRequired'),
     }),
 })
 

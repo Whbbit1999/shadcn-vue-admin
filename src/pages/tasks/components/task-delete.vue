@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { h } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
 import { ModalClose, ModalDescription, ModalFooter, ModalHeader, ModalTitle } from '@/components/prop-ui/modal'
@@ -11,8 +12,10 @@ const props = defineProps<{
   task: Task
 }>()
 
+const { t } = useI18n()
+
 function handleRemove() {
-  toast(`The following task has been deleted:`, {
+  toast(t('tasks.deleteDialog.toastTitle'), {
     description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(props.task, null, 2))),
   })
 }
@@ -22,23 +25,23 @@ function handleRemove() {
   <div>
     <ModalHeader>
       <ModalTitle>
-        Delete this task: {{ task.id }} ?
+        {{ t('tasks.deleteDialog.title', { id: task.id }) }}
       </ModalTitle>
       <ModalDescription>
-        You are about to delete a task with the ID {{ task.id }}. This action cannot be undone.
+        {{ t('tasks.deleteDialog.description', { id: task.id }) }}
       </ModalDescription>
     </ModalHeader>
 
     <ModalFooter>
       <ModalClose as-child>
         <Button variant="outline">
-          Cancel
+          {{ t('common.cancel') }}
         </Button>
       </ModalClose>
 
       <ModalClose as-child>
         <Button variant="destructive" @click="handleRemove">
-          Delete
+          {{ t('common.delete') }}
         </Button>
       </ModalClose>
     </ModalFooter>

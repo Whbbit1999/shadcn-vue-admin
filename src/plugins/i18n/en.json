@@ -1,4 +1,671 @@
 {
+  "common": {
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "confirm": "Confirm",
+    "submit": "Submit",
+    "save": "Save",
+    "reset": "Reset",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "add": "Add",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "clipboardUnsupported": "Your browser does not support Clipboard API",
+    "search": "Search",
+    "actions": "Actions",
+    "openMenu": "Open menu",
+    "goBack": "Go Back",
+    "backToHome": "Back to Home",
+    "ascending": "Ascending",
+    "descending": "Descending",
+    "pleaseWait": "Please wait",
+    "notAvailable": "N/A",
+    "submittedValues": "You submitted the following values:",
+    "systemConfigCreated": "System config created with default value.",
+    "envError": "Env error: you should check your .env file"
+  },
+  "language": {
+    "changeLanguage": "Change language"
+  },
+  "theme": {
+    "toggleTheme": "Toggle theme",
+    "customize": "Customize theme",
+    "customizeTitle": "Customize",
+    "customizeDescription": "Pick a style and color for your components.",
+    "color": "Color",
+    "radius": "Radius",
+    "colorMode": "Color Mode",
+    "contentLayout": "Content Layout",
+    "asideVariant": "Aside Variant",
+    "menuStyle": "Menu Style",
+    "modes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "colors": {
+      "zinc": "Zinc",
+      "red": "Red",
+      "rose": "Rose",
+      "orange": "Orange",
+      "green": "Green",
+      "blue": "Blue",
+      "yellow": "Yellow",
+      "violet": "Violet"
+    },
+    "layouts": {
+      "full": "Full",
+      "centered": "Centered"
+    },
+    "asideVariants": {
+      "sidebar": "Sidebar",
+      "inset": "Inset",
+      "floating": "Floating"
+    },
+    "menuStyles": {
+      "collapsible": "Collapsible",
+      "collapsibleDescription": "Traditional collapsible menu",
+      "vercel": "Vercel Style",
+      "vercelDescription": "Click to navigate to the next level"
+    }
+  },
+  "nav": {
+    "groups": {
+      "general": "General",
+      "pages": "Pages",
+      "other": "Other"
+    },
+    "dashboard": "Dashboard",
+    "tasks": "Tasks",
+    "apps": "Apps",
+    "users": "Users",
+    "auth": "Auth",
+    "signIn": "Sign In",
+    "signIn2": "Sign In (2 Col)",
+    "signUp": "Sign Up",
+    "forgotPassword": "Forgot Password",
+    "otp": "OTP",
+    "errors": "Errors",
+    "error401": "401 {'|'} Unauthorized",
+    "error403": "403 {'|'} Forbidden",
+    "error404": "404 {'|'} Not Found",
+    "error500": "500 {'|'} Internal Server Error",
+    "error503": "503 {'|'} Maintenance Error",
+    "settings": "Settings",
+    "profile": "Profile",
+    "account": "Account",
+    "appearance": "Appearance",
+    "notifications": "Notifications",
+    "display": "Display",
+    "propComponents": "Prop Components",
+    "helpCenter": "Help Center",
+    "github": "Outside Page (GitHub)",
+    "billing": "Plans & Pricing"
+  },
+  "sidebar": {
+    "teams": "Teams",
+    "addTeam": "Add team",
+    "upgradeToPro": "Upgrade to Pro",
+    "billing": "Billing",
+    "profile": "Profile",
+    "account": "Account",
+    "notifications": "Notifications",
+    "plans": {
+      "enterprise": "Enterprise",
+      "startup": "Startup",
+      "free": "Free"
+    },
+    "addTeamDialog": {
+      "title": "Add New Team",
+      "description": "Add a new team by yourself.",
+      "name": "Name",
+      "nameDescription": "Set the name for the team.",
+      "slug": "Slug",
+      "slugDescription": "Set the slug for the team.",
+      "logo": "Logo",
+      "logoDescription": "Set the logo of the team.",
+      "submit": "Add team",
+      "validation": {
+        "nameRequired": "Team name is required.",
+        "nameMax": "Team name must be less than 50 characters.",
+        "slugRequired": "Team slug is required.",
+        "slugMax": "Team slug must be less than 50 characters."
+      }
+    }
+  },
+  "commandMenu": {
+    "placeholder": "Type a command or search...",
+    "noResults": "No menu found.",
+    "noResultsDescription": "Try searching for a command or check the spelling.",
+    "pages": "Pages",
+    "theme": "Theme"
+  },
+  "table": {
+    "noResults": "No result found.",
+    "noResultsDescription": "Please try a different search term or check the spelling.",
+    "reset": "Reset",
+    "columnsView": "Columns View",
+    "toggleColumns": "Toggle columns",
+    "asc": "Asc",
+    "desc": "Desc",
+    "clearSorting": "Clear Sorting",
+    "hide": "Hide",
+    "pinLeft": "Pin Left",
+    "pinRight": "Pin Right",
+    "unpin": "Unpin",
+    "rowsPerPage": "Rows per page",
+    "pageOf": "Page {current} of {total}",
+    "goToFirstPage": "Go to first page",
+    "goToPreviousPage": "Go to previous page",
+    "goToNextPage": "Go to next page",
+    "goToLastPage": "Go to last page",
+    "selectAll": "Select all",
+    "selectRow": "Select row",
+    "clearSelection": "Clear selection",
+    "clearSelectionShortcut": "Clear selection (Escape)",
+    "selectedCount": "{count} selected",
+    "entitySelected": "{entity} selected",
+    "filterNoResults": "No results found.",
+    "clearFilters": "Clear filters"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Overview of revenue, subscriptions, sales, and recent activity.",
+    "exportNotConnected": "Dashboard report export is not connected to a backend yet.",
+    "tabs": {
+      "overview": "Overview",
+      "analytics": "Analytics",
+      "reports": "Reports",
+      "notifications": "Notifications"
+    },
+    "stats": {
+      "totalRevenue": "Total Revenue",
+      "subscriptions": "Subscriptions",
+      "sales": "Sales",
+      "activeNow": "Active Now",
+      "fromLastMonth": "{value} from last month",
+      "sinceLastHour": "{value} since last hour"
+    },
+    "chart": {
+      "title": "Area Chart - Interactive",
+      "description": "Showing total visitors for the last 3 months",
+      "selectRange": "Select a value",
+      "last3Months": "Last 3 months",
+      "last30Days": "Last 30 days",
+      "last7Days": "Last 7 days",
+      "mobile": "Mobile",
+      "desktop": "Desktop"
+    },
+    "recentSales": {
+      "title": "Recent Sales",
+      "description": "You made {count} sales this month."
+    }
+  },
+  "tasks": {
+    "title": "Tasks",
+    "description": "Manage and track your team tasks, statuses, and priorities.",
+    "searchPlaceholder": "Filter tasks...",
+    "entityName": "task",
+    "columns": {
+      "task": "Task",
+      "title": "Title",
+      "status": "Status",
+      "priority": "Priority"
+    },
+    "labels": {
+      "bug": "Bug",
+      "feature": "Feature",
+      "documentation": "Documentation"
+    },
+    "statuses": {
+      "backlog": "Backlog",
+      "todo": "Todo",
+      "inProgress": "In Progress",
+      "done": "Done",
+      "canceled": "Canceled"
+    },
+    "priorities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "rowActions": {
+      "makeCopy": "Make a copy",
+      "favorite": "Favorite",
+      "labels": "Labels"
+    },
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "Enter task title",
+      "status": "Status",
+      "statusPlaceholder": "Select a status",
+      "label": "Label",
+      "priority": "Priority"
+    },
+    "resourceDialog": {
+      "editTitle": "Edit Task",
+      "newTitle": "New Task",
+      "editDescription": "Edit task {id}",
+      "newDescription": "Create new task"
+    },
+    "deleteDialog": {
+      "title": "Delete this task: {id}?",
+      "description": "You are about to delete a task with the ID {id}. This action cannot be undone.",
+      "toastTitle": "The following task has been deleted:"
+    },
+    "bulkDelete": {
+      "ariaLabel": "Delete selected tasks",
+      "title": "Delete {count} tasks?",
+      "descriptionLine1": "Are you sure you want to delete the selected tasks?",
+      "descriptionLine2": "This action cannot be undone.",
+      "confirmLabel": "Confirm by typing {word}:",
+      "confirmPlaceholder": "Type \"{word}\" to confirm.",
+      "confirmError": "Please type \"{word}\" to confirm deletion.",
+      "warningTitle": "Warning!",
+      "warningDescription": "Please be careful, this operation can not be rolled back.",
+      "loading": "Deleting tasks...",
+      "success": "Successfully deleted {count} tasks.",
+      "error": "Failed to delete tasks."
+    },
+    "importDialog": {
+      "trigger": "Import",
+      "title": "Import Tasks",
+      "description": "Import tasks quickly from a CSV file.",
+      "fileLabel": "File",
+      "fileRequired": "File is required",
+      "submit": "Import"
+    },
+    "validation": {
+      "titleMin": "Title must be at least 2 characters.",
+      "titleMax": "Title must not be longer than 50 characters."
+    }
+  },
+  "users": {
+    "title": "Users",
+    "description": "Manage team members, roles, and account statuses.",
+    "searchPlaceholder": "Filter users by username...",
+    "createUser": "Create User",
+    "mockLoading": "Mock Loading",
+    "columns": {
+      "username": "Username",
+      "email": "Email",
+      "phoneNumber": "Phone Number",
+      "status": "Status",
+      "role": "Role"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "invited": "Invited",
+      "suspended": "Suspended"
+    },
+    "roles": {
+      "superadmin": "Superadmin",
+      "admin": "Admin",
+      "manager": "Manager",
+      "cashier": "Cashier"
+    },
+    "form": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "username": "Username",
+      "email": "Email address",
+      "phoneNumber": "Phone Number",
+      "status": "Status",
+      "statusPlaceholder": "Select a status",
+      "role": "Role",
+      "rolePlaceholder": "Select a role",
+      "saveChanges": "Save Changes"
+    },
+    "resourceDialog": {
+      "editTitle": "Edit User",
+      "newTitle": "New User",
+      "editDescription": "Edit user {username}",
+      "newDescription": "Create new user"
+    },
+    "deleteDialog": {
+      "title": "Delete this user: {username}?",
+      "description": "You are about to delete a user with the ID {id}. This action cannot be undone.",
+      "toastTitle": "The following user has been deleted:"
+    },
+    "inviteDialog": {
+      "trigger": "Invite User",
+      "title": "Invite User",
+      "description": "Invite a new user to join your team by sending them an email invitation. Assign a role to define their access level.",
+      "descriptionOptional": "Description (Optional)",
+      "submit": "Invite"
+    },
+    "validation": {
+      "firstNameRequired": "First name is required.",
+      "lastNameRequired": "Last name is required.",
+      "usernameRequired": "Username is required.",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneNumberRequired": "Phone number is required."
+    }
+  },
+  "apps": {
+    "title": "Apps",
+    "description": "Connect and manage third-party integrations for your workspace.",
+    "searchPlaceholder": "Filter apps...",
+    "filter": {
+      "all": "All Apps",
+      "connected": "Connected",
+      "notConnected": "Not Connected"
+    },
+    "actions": {
+      "connect": "Connect",
+      "connected": "Connected"
+    },
+    "toast": {
+      "connected": "Connected to {name}",
+      "disconnected": "Disconnected from {name}"
+    },
+    "empty": {
+      "title": "No matching apps found",
+      "description": "Try adjusting your search or filter criteria."
+    },
+    "items": {
+      "telegram": "Connect with Telegram for real-time communication.",
+      "notion": "Effortlessly sync Notion pages for seamless collaboration.",
+      "figma": "View and collaborate on Figma designs in one place.",
+      "trello": "Sync Trello cards for streamlined project management.",
+      "slack": "Integrate Slack for efficient team communication.",
+      "zoom": "Host Zoom meetings directly from the dashboard.",
+      "stripe": "Easily manage Stripe transactions and payments.",
+      "gmail": "Access and manage Gmail messages effortlessly.",
+      "medium": "Explore and share Medium stories on your dashboard.",
+      "skype": "Connect with Skype contacts seamlessly.",
+      "docker": "Effortlessly manage Docker containers on your dashboard.",
+      "github": "Streamline code management with GitHub integration.",
+      "gitlab": "Efficiently manage code projects with GitLab integration.",
+      "discord": "Connect with Discord for seamless team communication.",
+      "whatsapp": "Easily integrate WhatsApp for direct messaging."
+    }
+  },
+  "billing": {
+    "title": "Plans & Billing",
+    "description": "Manage your plan and billing history here.",
+    "switchedToPlan": "Switched to {title}",
+    "plans": {
+      "basic": "Basic",
+      "smallBusiness": "Small Business",
+      "enterprise": "Enterprise"
+    },
+    "statuses": {
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    },
+    "history": {
+      "title": "Billing History",
+      "detail": "Detail",
+      "columns": {
+        "id": "ID",
+        "amount": "Amount",
+        "date": "Billing Date",
+        "plan": "Billing Plan",
+        "status": "Status",
+        "orderId": "Order ID"
+      }
+    },
+    "transaction": {
+      "cardTitle": "Billing Card {cardNo}",
+      "lastUpdate": "Last update",
+      "notes": "Notes",
+      "invoiceNo": "Invoice #{invoiceNo}"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your store settings.",
+    "profile": {
+      "title": "Profile",
+      "description": "This is how others will see you on the site.",
+      "username": "Username",
+      "usernameDescription": "This is your public display name. It can be your real name or a pseudonym. You can only change this once every 30 days.",
+      "email": "Email",
+      "emailPlaceholder": "Select an email",
+      "emailDescription": "You can manage verified email addresses in your email settings.",
+      "bio": "Bio",
+      "bioPlaceholder": "Tell us a little bit about yourself",
+      "bioDescription": "You can {'@'}mention other users and organizations to link to them.",
+      "urls": "URLs",
+      "urlsDescription": "Add links to your website, blog, or social media profiles.",
+      "removeUrl": "Remove URL",
+      "addUrl": "Add URL",
+      "submit": "Update profile",
+      "reset": "Reset form",
+      "validation": {
+        "usernameMin": "Username must be at least 2 characters.",
+        "usernameMax": "Username must not be longer than 30 characters.",
+        "emailRequired": "Please select an email to display.",
+        "bioMin": "Bio must be at least 4 characters.",
+        "bioMax": "Bio must not be longer than 160 characters.",
+        "urlInvalid": "Please enter a valid URL."
+      }
+    },
+    "account": {
+      "title": "Account",
+      "description": "Update your account settings. Set your preferred language and timezone.",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "nameDescription": "This is the name that will be displayed on your profile and in emails.",
+      "dob": "Date of birth",
+      "pickDate": "Pick a date",
+      "dobDescription": "Your date of birth is used to calculate your age.",
+      "language": "Language",
+      "selectLanguage": "Select language...",
+      "searchLanguage": "Search language...",
+      "noLanguageFound": "No language found.",
+      "languageDescription": "This is the language that will be used in the dashboard.",
+      "submit": "Update account",
+      "languages": {
+        "en": "English",
+        "fr": "French",
+        "de": "German",
+        "es": "Spanish",
+        "pt": "Portuguese",
+        "ru": "Russian",
+        "ja": "Japanese",
+        "ko": "Korean",
+        "zh": "Chinese"
+      },
+      "validation": {
+        "nameRequired": "Required.",
+        "nameMin": "Name must be at least 2 characters.",
+        "nameMax": "Name must not be longer than 30 characters.",
+        "dobRequired": "Please select a valid date.",
+        "languageRequired": "Please select a language."
+      }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "description": "Customize the appearance of the app. Automatically switch between day and night themes.",
+      "font": "Font",
+      "fontPlaceholder": "Select a font",
+      "fontDescription": "Set the font you want to use in the dashboard.",
+      "theme": "Theme",
+      "themeDescription": "Select the theme for the dashboard.",
+      "submit": "Update preferences",
+      "validation": {
+        "themeRequired": "Please select a theme.",
+        "fontRequired": "Please select a font."
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Configure how you receive notifications.",
+      "notifyAbout": "Notify me about...",
+      "types": {
+        "all": "All new messages",
+        "mentions": "Direct messages and mentions",
+        "none": "Nothing"
+      },
+      "emailNotifications": "Email Notifications",
+      "communication": {
+        "title": "Communication emails",
+        "description": "Receive emails about your account activity."
+      },
+      "marketing": {
+        "title": "Marketing emails",
+        "description": "Receive emails about new products, features, and more."
+      },
+      "social": {
+        "title": "Social emails",
+        "description": "Receive emails for friend requests, follows, and more."
+      },
+      "security": {
+        "title": "Security emails",
+        "description": "Receive emails about your account activity and security."
+      },
+      "mobile": {
+        "title": "Use different settings for my mobile devices",
+        "descriptionPrefix": "You can manage your mobile notifications in the",
+        "linkText": "mobile settings",
+        "descriptionSuffix": " page."
+      },
+      "submit": "Update notifications",
+      "validation": {
+        "typeRequired": "You need to select a notification type."
+      }
+    },
+    "display": {
+      "title": "Display",
+      "description": "Turn items on or off to control what's displayed in the app.",
+      "sidebar": "Sidebar",
+      "sidebarDescription": "Select the items you want to display in the sidebar.",
+      "items": {
+        "recents": "Recents",
+        "home": "Home",
+        "applications": "Applications",
+        "desktop": "Desktop",
+        "downloads": "Downloads",
+        "documents": "Documents"
+      },
+      "submit": "Update display",
+      "validation": {
+        "itemsRequired": "You have to select at least one item."
+      }
+    }
+  },
+  "auth": {
+    "orContinueWith": "Or continue with",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "agreementAnd": "and",
+    "signIn": {
+      "title": "Sign In",
+      "description": "Enter your email and password below to log into your account.",
+      "noAccount": "Don't have an account?",
+      "agreementPrefix": "By clicking login, you agree to our"
+    },
+    "signUp": {
+      "title": "Sign Up",
+      "description": "Enter your email and password to create an account.",
+      "hasAccount": "Already have an account?",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "confirmPassword": "Confirm Password",
+      "submit": "Create Account",
+      "agreementPrefix": "By creating an account, you agree to our",
+      "submittedToast": "Sign-up submitted for {email} (demo form, not connected to a backend).",
+      "validation": {
+        "firstNameRequired": "First name is required.",
+        "lastNameRequired": "Last name is required.",
+        "emailInvalid": "Please enter a valid email address.",
+        "passwordMin": "Password must be at least 6 characters.",
+        "confirmPasswordRequired": "Please confirm your password.",
+        "passwordsMismatch": "Passwords do not match."
+      }
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "description": "Enter your registered email and we will send you a link to reset your password.",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up."
+    },
+    "otp": {
+      "title": "Two-Factor Authentication",
+      "description": "Please enter the authentication code. We have sent the authentication code to your email.",
+      "verify": "Verify",
+      "notReceived": "Haven't received it?",
+      "resend": "Resend a new code.",
+      "enteredToast": "Verification code entered: {code}",
+      "verifiedToast": "Verified code: {code}",
+      "resentToast": "A new verification code has been sent to your email."
+    }
+  },
+  "errors": {
+    "401": {
+      "subtitle": "Unauthorized",
+      "description": "You are not authorized to access this page."
+    },
+    "403": {
+      "subtitle": "Forbidden",
+      "description": "You are not authorized to access this page."
+    },
+    "404": {
+      "subtitle": "Page Not Found",
+      "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable."
+    },
+    "500": {
+      "subtitle": "Internal Server Error",
+      "description": "The server encountered an unexpected condition which prevented it from fulfilling the request."
+    },
+    "503": {
+      "subtitle": "Service Unavailable",
+      "description": "The server is currently unable to handle the request due to a temporary overloading or maintenance of the server."
+    }
+  },
+  "helpCenter": {
+    "title": "Help Center",
+    "description": "Find documentation, community channels, and support resources.",
+    "alertTitle": "Heads up!",
+    "alertDescription": "You can find answers to your questions in our help center.",
+    "channels": {
+      "github": {
+        "title": "GitHub",
+        "description": "The source code of Shadcn Vue Admin is publicly available on GitHub."
+      },
+      "discussions": {
+        "title": "GitHub Discussions",
+        "description": "Join the community to ask questions, share your projects, and discuss ideas."
+      },
+      "bilibili": {
+        "title": "Bilibili",
+        "description": "Watch video tutorials and project updates on Bilibili."
+      }
+    }
+  },
+  "propComponents": {
+    "title": "Prop Components",
+    "description": "A collection of extended components for shadcn-vue.",
+    "docs": "Docs",
+    "moreComponents": "More components from kit.prop.show",
+    "items": {
+      "copy": {
+        "title": "Copy",
+        "description": "Copy button component, supports custom styles and tooltip text."
+      },
+      "fullScreenDialog": {
+        "title": "Full Screen Dialog",
+        "description": "Full-screen modal dialog component for focused workflows and rich content."
+      },
+      "inlineTip": {
+        "title": "Inline Tip",
+        "description": "Inline tip component, used to display different types of tip information."
+      },
+      "statusBadge": {
+        "title": "Status Badge",
+        "description": "Compact status indicator badge with semantic color variants."
+      }
+    }
+  },
   "premium": {
     "premium": "premium",
     "UpgradeNow": "Upgrade Now"
@@ -31,7 +698,15 @@
     },
     "evaluation": {
       "title": "Evaluation",
-      "subtitle": "These evaluations are simulated data, not actual data"
+      "subtitle": "These evaluations are simulated data, not actual data",
+      "reviews": {
+        "jack": "I've never seen anything like this before. It's amazing. I love it.",
+        "jill": "I don't know what to say. I'm speechless. This is amazing.",
+        "john": "I'm at a loss for words. This is amazing. I love it.",
+        "jane": "Clean architecture and great component polish. Really enjoyable to work with.",
+        "jenny": "Saved us weeks of boilerplate setup for our internal admin dashboard.",
+        "james": "Fast, modern, and easy to customize. Highly recommended!"
+      }
     },
     "setup": {
       "title": "Setup",
@@ -96,7 +771,7 @@
   "forgotPassword": "Forgot password?",
   "register": "Register",
   "forgotPasswordPage": {
-    "continue": "continue"
+    "continue": "Continue"
   },
   "homePage": {
     "searchKeyWords": "Search Menu"

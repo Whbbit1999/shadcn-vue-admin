@@ -1,24 +1,16 @@
 import type { App } from 'vue'
 
-import { createI18n } from 'vue-i18n'
+import { watch } from 'vue'
 
-import type { Language } from '.'
-
-import { appLocale, DEFAULT_LOCALE, validateAppLocale } from '.'
-import en from './en.json'
-import zh from './zh.json'
+import { appLocale, i18n, setAppLocale, validateAppLocale } from '.'
 
 export function setupI18n(app: App) {
   validateAppLocale()
+  setAppLocale(appLocale.value)
 
-  const i18n = createI18n({
-    legacy: false,
-    locale: appLocale.value,
-    fallbackLocale: DEFAULT_LOCALE,
-    messages: <Record<Language, Record<string, any>>>{
-      zh,
-      en,
-    },
+  watch(appLocale, (nextLocale) => {
+    setAppLocale(nextLocale)
   })
+
   app.use(i18n)
 }

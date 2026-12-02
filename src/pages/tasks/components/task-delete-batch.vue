@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
 import type { DataTableInstance } from '@/components/data-table'
@@ -19,15 +20,18 @@ const openModel = defineModel<boolean>('open', {
   default: false,
 })
 
+const { t } = useI18n()
+
 const CONFIRM_WORD = 'DELETE'
 
 const confirmValue = shallowRef('')
 
 const selectedRows = computed(() => table.getSelectedRowModel().rows)
 const selectedCount = computed(() => selectedRows.value.length || 0)
+
 function handleConfirm() {
   if (confirmValue.value !== CONFIRM_WORD) {
-    toast.error(`Please type "${CONFIRM_WORD}" to confirm deletion.`)
+    toast.error(t('tasks.bulkDelete.confirmError', { word: CONFIRM_WORD }))
     return
   }
 
@@ -35,12 +39,12 @@ function handleConfirm() {
   openModel.value = false
 
   toast.promise(new Promise(resolve => setTimeout(resolve, 2000)), {
-    loading: 'Deleting tasks...',
+    loading: t('tasks.bulkDelete.loading'),
     success: () => {
       table.resetRowSelection()
-      return `Successfully deleted ${deletedCount} tasks.`
+      return t('tasks.bulkDelete.success', { count: deletedCount })
     },
-    error: 'Failed to delete tasks.',
+    error: t('tasks.bulkDelete.error'),
   })
 }
 </script>
@@ -48,32 +52,32 @@ function handleConfirm() {
 <template>
   <ConfirmDialog
     v-model:open="openModel"
-    confirm-button-text="Delete"
+    :confirm-button-text="t('common.delete')"
     destructive
     :disabled="confirmValue.trim() !== CONFIRM_WORD"
     @confirm="handleConfirm"
   >
     <template #title>
-      Delete {{ selectedCount }} tasks?
+      {{ t('tasks.bulkDelete.title', { count: selectedCount }) }}
     </template>
     <template #description>
-      Are you sure you want to delete the selected tasks? <br>
-      This action cannot be undone.
+      {{ t('tasks.bulkDelete.descriptionLine1') }} <br>
+      {{ t('tasks.bulkDelete.descriptionLine2') }}
     </template>
 
     <template #default>
       <Label class="my-4 flex flex-col items-start gap-1.5">
-        <span>Confirm by typing {{ CONFIRM_WORD }}:</span>
+        <span>{{ t('tasks.bulkDelete.confirmLabel', { word: CONFIRM_WORD }) }}</span>
         <Input
           v-model="confirmValue"
-          :placeholder="`Type &quot;${CONFIRM_WORD}&quot; to confirm.`"
+          :placeholder="t('tasks.bulkDelete.confirmPlaceholder', { word: CONFIRM_WORD })"
         />
       </Label>
 
       <Alert variant="destructive">
-        <AlertTitle>Warning!</AlertTitle>
+        <AlertTitle>{{ t('tasks.bulkDelete.warningTitle') }}</AlertTitle>
         <AlertDescription>
-          Please be careful, this operation can not be rolled back.
+          {{ t('tasks.bulkDelete.warningDescription') }}
         </AlertDescription>
       </Alert>
     </template>

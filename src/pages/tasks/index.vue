@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Trash2Icon } from '@lucide/vue'
-import { shallowRef } from 'vue'
+import { computed, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import type { DataTableToolbarFilter } from '@/components/data-table'
 
@@ -16,18 +17,27 @@ import TaskImport from './components/task-import.vue'
 import { priorities, statuses } from './data/data'
 import tasks from './data/tasks.json'
 
+const { t } = useI18n()
 const taskDeleteBatchOpen = shallowRef(false)
 
-const filters = [
-  { column: 'status', title: 'Status', options: statuses },
-  { column: 'priority', title: 'Priority', options: priorities },
-] satisfies DataTableToolbarFilter[]
+const filters = computed<DataTableToolbarFilter[]>(() => [
+  {
+    column: 'status',
+    title: t('tasks.columns.status'),
+    options: statuses.map(status => ({ ...status, label: t(status.labelKey) })),
+  },
+  {
+    column: 'priority',
+    title: t('tasks.columns.priority'),
+    options: priorities.map(priority => ({ ...priority, label: t(priority.labelKey) })),
+  },
+])
 </script>
 
 <template>
   <BasicPage
-    title="Tasks"
-    description="Manage and track your team tasks, statuses, and priorities."
+    :title="t('tasks.title')"
+    :description="t('tasks.description')"
     sticky
   >
     <template #actions>
@@ -40,28 +50,28 @@ const filters = [
           :table="table"
           :filters="filters"
           search-column="title"
-          search-placeholder="Filter tasks..."
+          :search-placeholder="t('tasks.searchPlaceholder')"
         />
       </template>
 
       <template #bulk-actions="{ table }">
-        <DataTableBulkActions entity-name="task" :table="table">
+        <DataTableBulkActions :entity-name="t('tasks.entityName')" :table="table">
           <Tooltip>
             <TooltipTrigger as-child>
               <Button
                 variant="destructive"
                 size="icon"
                 class="size-8"
-                aria-label="Delete selected tasks"
-                title="Delete selected tasks"
+                :aria-label="t('tasks.bulkDelete.ariaLabel')"
+                :title="t('tasks.bulkDelete.ariaLabel')"
                 @click="taskDeleteBatchOpen = true"
               >
                 <Trash2Icon />
-                <span class="sr-only">Delete selected tasks</span>
+                <span class="sr-only">{{ t('tasks.bulkDelete.ariaLabel') }}</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Delete selected tasks</p>
+              <p>{{ t('tasks.bulkDelete.ariaLabel') }}</p>
             </TooltipContent>
           </Tooltip>
 

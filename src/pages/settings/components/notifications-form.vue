@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
 import { h } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import { toast } from 'vue-sonner'
 import z from 'zod'
@@ -13,6 +14,8 @@ import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
+
+const { t } = useI18n()
 
 const schema = z.object({
   type: z.enum(['all', 'mentions', 'none']),
@@ -38,7 +41,7 @@ const form = useForm({
     onSubmit: schema,
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
+    toast(t('common.submittedValues'), {
       description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(value, null, 2))),
     })
   },
@@ -48,10 +51,10 @@ const form = useForm({
 <template>
   <div>
     <h3 class="text-lg font-medium">
-      Notifications
+      {{ t('settings.notifications.title') }}
     </h3>
     <p class="text-sm text-muted-foreground">
-      Configure how you receive notifications.
+      {{ t('settings.notifications.description') }}
     </p>
   </div>
   <Separator class="my-4" />
@@ -59,7 +62,7 @@ const form = useForm({
     <form.Field name="type">
       <template #default="{ field, state }">
         <FormItem class="space-y-3">
-          <Label>Notify me about...</Label>
+          <Label>{{ t('settings.notifications.notifyAbout') }}</Label>
           <RadioGroup
             class="flex flex-col space-y-1"
             :model-value="field.state.value"
@@ -68,19 +71,19 @@ const form = useForm({
             <FormItem class="flex items-center space-y-0">
               <RadioGroupItem id="notify-type-all" value="all" />
               <Label for="notify-type-all" class="font-normal">
-                All new messages
+                {{ t('settings.notifications.types.all') }}
               </Label>
             </FormItem>
             <FormItem class="flex items-center space-y-0">
               <RadioGroupItem id="notify-type-mentions" value="mentions" />
               <Label for="notify-type-mentions" class="font-normal">
-                Direct messages and mentions
+                {{ t('settings.notifications.types.mentions') }}
               </Label>
             </FormItem>
             <FormItem class="flex items-center space-y-0">
               <RadioGroupItem id="notify-type-none" value="none" />
               <Label for="notify-type-none" class="font-normal">
-                Nothing
+                {{ t('settings.notifications.types.none') }}
               </Label>
             </FormItem>
           </RadioGroup>
@@ -91,7 +94,7 @@ const form = useForm({
 
     <div>
       <h3 class="mb-4 text-lg font-medium">
-        Email Notifications
+        {{ t('settings.notifications.emailNotifications') }}
       </h3>
       <div class="space-y-4">
         <form.Field name="communication_emails">
@@ -99,10 +102,10 @@ const form = useForm({
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
                 <Label for="notify-communication-emails" class="text-base">
-                  Communication emails
+                  {{ t('settings.notifications.communication.title') }}
                 </Label>
                 <p class="text-muted-foreground text-sm">
-                  Receive emails about your account activity.
+                  {{ t('settings.notifications.communication.description') }}
                 </p>
               </div>
               <Switch
@@ -119,10 +122,10 @@ const form = useForm({
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
                 <Label for="notify-marketing-emails" class="text-base">
-                  Marketing emails
+                  {{ t('settings.notifications.marketing.title') }}
                 </Label>
                 <FieldDescription>
-                  Receive emails about new products, features, and more.
+                  {{ t('settings.notifications.marketing.description') }}
                 </FieldDescription>
               </div>
               <Switch
@@ -139,10 +142,10 @@ const form = useForm({
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
                 <Label for="notify-social-emails" class="text-base">
-                  Social emails
+                  {{ t('settings.notifications.social.title') }}
                 </Label>
                 <FieldDescription>
-                  Receive emails for friend requests, follows, and more.
+                  {{ t('settings.notifications.social.description') }}
                 </FieldDescription>
               </div>
               <Switch
@@ -159,10 +162,10 @@ const form = useForm({
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
                 <Label for="notify-security-emails" class="text-base">
-                  Security emails
+                  {{ t('settings.notifications.security.title') }}
                 </Label>
                 <FieldDescription>
-                  Receive emails about your account activity and security.
+                  {{ t('settings.notifications.security.description') }}
                 </FieldDescription>
               </div>
               <Switch
@@ -186,13 +189,13 @@ const form = useForm({
           />
           <div class="space-y-1 leading-none">
             <Label for="notify-mobile">
-              Use different settings for my mobile devices
+              {{ t('settings.notifications.mobile.title') }}
             </Label>
             <FieldDescription>
-              You can manage your mobile notifications in the
+              {{ t('settings.notifications.mobile.descriptionPrefix') }}
               <RouterLink to="/settings/display" class="underline underline-offset-4 hover:text-primary">
-                mobile settings
-              </RouterLink> page.
+                {{ t('settings.notifications.mobile.linkText') }}
+              </RouterLink>{{ t('settings.notifications.mobile.descriptionSuffix') }}
             </FieldDescription>
           </div>
         </FormItem>
@@ -201,7 +204,7 @@ const form = useForm({
 
     <div class="flex justify-start">
       <Button type="submit">
-        Update notifications
+        {{ t('settings.notifications.submit') }}
       </Button>
     </div>
   </form>

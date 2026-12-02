@@ -60,7 +60,7 @@ function handleSelect(option: FacetedFilterOption) {
               variant="secondary"
               class="px-1 font-normal rounded-sm"
             >
-              {{ selectedValues.size }} selected
+              {{ $t('table.selectedCount', { count: selectedValues.size }) }}
             </Badge>
 
             <template v-else>
@@ -84,7 +84,7 @@ function handleSelect(option: FacetedFilterOption) {
       >
         <CommandInput :placeholder="title" />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>{{ $t('table.filterNoResults') }}</CommandEmpty>
           <CommandGroup>
             <CommandItem
               v-for="option in options"
@@ -114,11 +114,11 @@ function handleSelect(option: FacetedFilterOption) {
             <CommandSeparator />
             <CommandGroup>
               <CommandItem
-                :value="{ label: 'Clear filters' }"
+                :value="{ label: $t('table.clearFilters') }"
                 class="justify-center text-center"
                 @select="column?.setFilterValue(undefined)"
               >
-                Clear filters
+                {{ $t('table.clearFilters') }}
               </CommandItem>
             </CommandGroup>
           </template>

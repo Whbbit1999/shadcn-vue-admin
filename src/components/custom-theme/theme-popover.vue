@@ -23,11 +23,11 @@ import ToggleColorMode from './toggle-color-mode.vue'
       <Button
         variant="outline"
         size="icon-sm"
-        aria-label="Customize theme"
-        title="Customize theme"
+        :aria-label="$t('theme.customize')"
+        :title="$t('theme.customize')"
       >
         <PaintbrushIcon />
-        <span class="sr-only">Customize theme</span>
+        <span class="sr-only">{{ $t('theme.customize') }}</span>
       </Button>
     </PopoverTrigger>
     <PopoverContent align="end" class="max-h-(--reka-popover-content-available-height) overflow-y-auto">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ChevronsUpDownIcon } from '@lucide/vue'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute } from 'vue-router'
 
 import { Button } from '@/components/ui/button'
@@ -12,11 +13,18 @@ const props = defineProps<{
   nav: TwoColAsideNavItem[]
 }>()
 
+const { t, te } = useI18n()
 const route = useRoute()
 const currentPath = computed(() => route.path)
 const activeClass = 'text-primary font-semibold bg-primary/5'
 
 const currentLink = computed(() => props.nav.find(link => link.url === currentPath.value))
+
+function translateTitle(title?: string) {
+  if (!title)
+    return ''
+  return te(title) ? t(title) : title
+}
 </script>
 
 <template>
@@ -28,14 +36,14 @@ const currentLink = computed(() => props.nav.find(link => link.url === currentPa
       :class="link.url === currentPath ? activeClass : ''"
     >
       <component :is="link.icon" class="size-4 mr-1" />
-      <span>{{ link.title }}</span>
+      <span>{{ translateTitle(link.title) }}</span>
     </RouterLink>
 
     <DropdownMenu class="lg:hidden">
       <DropdownMenuTrigger as-child>
         <Button variant="outline" class="w-48 lg:hidden">
           <component :is="currentLink?.icon" class="size-4 mr-1" />
-          <span>{{ currentLink?.title }}</span>
+          <span>{{ translateTitle(currentLink?.title) }}</span>
           <ChevronsUpDownIcon class="size-4 ml-auto" />
         </Button>
       </DropdownMenuTrigger>
@@ -45,7 +53,7 @@ const currentLink = computed(() => props.nav.find(link => link.url === currentPa
           @click="$router.push(link.url)"
         >
           <component :is="link.icon" class="size-4 mr-1" />
-          {{ link.title }}
+          {{ translateTitle(link.title) }}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

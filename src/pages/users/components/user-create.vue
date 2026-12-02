@@ -15,7 +15,7 @@ const isOpen = shallowRef(false)
     <ModalTrigger as-child>
       <Button>
         <UserRoundPlusIcon />
-        Create User
+        {{ $t('users.createUser') }}
       </Button>
     </ModalTrigger>
 

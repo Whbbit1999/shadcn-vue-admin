@@ -1,3 +1,5 @@
+import { i18n } from '@/plugins/i18n'
+
 interface ErrorPage {
   code: number
   subtitle: string
@@ -5,35 +7,13 @@ interface ErrorPage {
 }
 
 type ErrorCode = '401' | '403' | '404' | '500' | '503'
-type ErrorPageContent = Omit<ErrorPage, 'code'>
 
 const FALLBACK_ERROR_CODE: ErrorCode = '404'
 
-const ERROR_PAGE_MAP: Record<ErrorCode, ErrorPageContent> = {
-  401: {
-    subtitle: 'Unauthorized',
-    error: 'You are not authorized to access this page.',
-  },
-  403: {
-    subtitle: 'Forbidden',
-    error: 'You are not authorized to access this page.',
-  },
-  404: {
-    subtitle: 'Page Not Found',
-    error: 'The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.',
-  },
-  500: {
-    subtitle: 'Internal Server Error',
-    error: 'The server encountered an unexpected condition which prevented it from fulfilling the request.',
-  },
-  503: {
-    subtitle: 'Service Unavailable',
-    error: 'The server is currently unable to handle the request due to a temporary overloading or maintenance of the server.',
-  },
-}
+const SUPPORTED_ERROR_CODES = new Set<ErrorCode>(['401', '403', '404', '500', '503'])
 
 function isErrorCode(code: string): code is ErrorCode {
-  return Object.hasOwn(ERROR_PAGE_MAP, code)
+  return SUPPORTED_ERROR_CODES.has(code as ErrorCode)
 }
 
 export function resolveErrorPage(code: string): ErrorPage {
@@ -41,6 +21,7 @@ export function resolveErrorPage(code: string): ErrorPage {
 
   return {
     code: Number(resolvedCode),
-    ...ERROR_PAGE_MAP[resolvedCode],
+    subtitle: i18n.global.t(`errors.${resolvedCode}.subtitle`),
+    error: i18n.global.t(`errors.${resolvedCode}.description`),
   }
 }

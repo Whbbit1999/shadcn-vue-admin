@@ -5,10 +5,10 @@
 <template>
   <div class="grid space-y-1">
     <h1 class="font-semibold text-md text-foreground">
-      Customize
+      {{ $t('theme.customizeTitle') }}
     </h1>
     <p class="text-xs text-muted-foreground">
-      Pick a style and color for your components.
+      {{ $t('theme.customizeDescription') }}
     </p>
   </div>
 </template>

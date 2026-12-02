@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -13,6 +15,7 @@ import PrivacyPolicyButton from './privacy-policy-button.vue'
 import TermsOfServiceButton from './terms-of-service-button.vue'
 import ToForgotPasswordLink from './to-forgot-password-link.vue'
 
+const { t } = useI18n()
 const { login, loading } = useAuth()
 </script>
 
@@ -20,30 +23,30 @@ const { login, loading } = useAuth()
   <Card class="w-full max-w-sm">
     <CardHeader>
       <CardTitle class="text-2xl">
-        Login
+        {{ t('login') }}
       </CardTitle>
       <CardDescription>
-        Enter your email and password below to log into your account.
-        Not have an account?
+        {{ t('auth.signIn.description') }}
+        {{ t('auth.signIn.noAccount') }}
         <Button
           variant="link" class="px-0 text-muted-foreground"
           @click="$router.push('/auth/sign-up')"
         >
-          Sign Up
+          {{ t('auth.signUp.title') }}
         </Button>
       </CardDescription>
     </CardHeader>
     <CardContent class="grid gap-4">
       <div class="grid gap-2">
         <Label for="email">
-          {{ $t('email') }}
+          {{ t('email') }}
         </Label>
         <Input id="email" type="email" placeholder="m@example.com" required />
       </div>
       <div class="grid gap-2">
         <div class="flex items-center justify-between">
           <Label for="password">
-            {{ $t('password') }}
+            {{ t('password') }}
           </Label>
           <ToForgotPasswordLink />
         </div>
@@ -52,10 +55,10 @@ const { login, loading } = useAuth()
 
       <Button class="w-full" @click="login">
         <Spinner v-if="loading" class="mr-2" />
-        {{ $t('login') }}
+        {{ t('login') }}
       </Button>
 
-      <Separator label="Or continue with" />
+      <Separator :label="t('auth.orContinueWith')" />
 
       <div class="flex flex-col items-center justify-between gap-4">
         <GitHubButton />
@@ -63,9 +66,9 @@ const { login, loading } = useAuth()
       </div>
 
       <CardDescription>
-        By clicking login, you agree to our
+        {{ t('auth.signIn.agreementPrefix') }}
         <TermsOfServiceButton />
-        and
+        {{ t('auth.agreementAnd') }}
         <PrivacyPolicyButton />
       </CardDescription>
     </CardContent>

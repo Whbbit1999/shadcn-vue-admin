@@ -5,6 +5,7 @@ import type { DataTableColumnDef } from '@/components/data-table'
 import { createSelectColumn, DataTableColumnHeader } from '@/components/data-table'
 import { Copy } from '@/components/prop-ui/copy'
 import Badge from '@/components/ui/badge/Badge.vue'
+import { i18n } from '@/plugins/i18n'
 
 import type { User } from '../data/schema'
 
@@ -15,7 +16,8 @@ export const columns: DataTableColumnDef<User>[] = [
   createSelectColumn<User>(),
   {
     accessorKey: 'username',
-    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'username' }),
+    meta: { label: () => i18n.global.t('users.columns.username') },
+    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: i18n.global.t('users.columns.username') }),
     cell: ({ row }) => h('div', { }, row.getValue('username')),
     enableSorting: false,
     enableHiding: false,
@@ -24,7 +26,8 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'email',
-    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Email' }),
+    meta: { label: () => i18n.global.t('users.columns.email') },
+    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: i18n.global.t('users.columns.email') }),
     cell: ({ row }) => h('div', { }, [
       h('span', {}, row.getValue('email')),
       h(Copy, { class: 'ml-2', size: 'icon-xs', content: (row.getValue('email') || '') as string }),
@@ -35,7 +38,8 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'phoneNumber',
-    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'PhoneNumber' }),
+    meta: { label: () => i18n.global.t('users.columns.phoneNumber') },
+    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: i18n.global.t('users.columns.phoneNumber') }),
     cell: ({ row }) => h('div', { }, row.getValue('phoneNumber')),
     enableSorting: false,
     enableResizing: true,
@@ -43,7 +47,8 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'status',
-    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Status' }),
+    meta: { label: () => i18n.global.t('users.columns.status') },
+    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: i18n.global.t('users.columns.status') }),
 
     cell: ({ row }) => {
       const callType = callTypes.find(callType => callType.value === row.getValue('status'))
@@ -51,7 +56,7 @@ export const columns: DataTableColumnDef<User>[] = [
       if (!callType)
         return null
 
-      return h(Badge, { class: `${callType.style || ''}`, variant: 'outline' }, () => callType.label)
+      return h(Badge, { class: `${callType.style || ''}`, variant: 'outline' }, () => i18n.global.t(callType.labelKey))
     },
     filterFn: 'arrHas',
     enableResizing: true,
@@ -59,18 +64,19 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'role',
-    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Role' }),
+    meta: { label: () => i18n.global.t('users.columns.role') },
+    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: i18n.global.t('users.columns.role') }),
     cell: ({ row }) => {
-      const priority = userTypes.find(
-        priority => priority.value === row.getValue('role'),
+      const userType = userTypes.find(
+        item => item.value === row.getValue('role'),
       )
 
-      if (!priority)
+      if (!userType)
         return null
 
       return h('div', { class: 'flex items-center' }, [
-        priority.icon && h(priority.icon, { class: 'mr-2 h-4 w-4 text-muted-foreground' }),
-        h('span', {}, priority.label),
+        userType.icon && h(userType.icon, { class: 'mr-2 h-4 w-4 text-muted-foreground' }),
+        h('span', {}, i18n.global.t(userType.labelKey)),
       ])
     },
     enableSorting: false,

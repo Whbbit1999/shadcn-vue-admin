@@ -1,51 +1,49 @@
 import { AwardIcon, BadgeDollarSignIcon, HandshakeIcon, ShieldIcon } from '@lucide/vue'
 
-import type { FacetedFilterOption } from '@/components/data-table'
-
 import type { UserRole, UserStatus } from './schema'
 
 export const callTypes = [
   {
-    label: 'Active',
-    value: 'active',
+    labelKey: 'users.statuses.active',
+    value: 'active' as UserStatus,
     style: 'bg-teal-100/30 text-teal-900 dark:text-teal-200 border-teal-200',
   },
   {
-    label: 'Inactive',
-    value: 'inactive',
+    labelKey: 'users.statuses.inactive',
+    value: 'inactive' as UserStatus,
     style: 'bg-neutral-300/40 border-neutral-300',
   },
   {
-    label: 'Invited',
-    value: 'invited',
+    labelKey: 'users.statuses.invited',
+    value: 'invited' as UserStatus,
     style: 'bg-sky-200/40 text-sky-900 dark:text-sky-100 border-sky-300',
   },
   {
-    label: 'Suspended',
-    value: 'suspended',
+    labelKey: 'users.statuses.suspended',
+    value: 'suspended' as UserStatus,
     style: 'bg-destructive/10 dark:bg-destructive/50 text-destructive dark:text-primary border-destructive/10',
   },
-] satisfies (FacetedFilterOption<UserStatus> & { style: string })[]
+] as const
 
 export const userTypes = [
   {
-    label: 'Superadmin',
-    value: 'superadmin',
+    labelKey: 'users.roles.superadmin',
+    value: 'superadmin' as UserRole,
     icon: BadgeDollarSignIcon,
   },
   {
-    label: 'Admin',
-    value: 'admin',
+    labelKey: 'users.roles.admin',
+    value: 'admin' as UserRole,
     icon: HandshakeIcon,
   },
   {
-    label: 'Manager',
-    value: 'manager',
+    labelKey: 'users.roles.manager',
+    value: 'manager' as UserRole,
     icon: AwardIcon,
   },
   {
-    label: 'Cashier',
-    value: 'cashier',
+    labelKey: 'users.roles.cashier',
+    value: 'cashier' as UserRole,
     icon: ShieldIcon,
   },
-] satisfies FacetedFilterOption<UserRole>[]
+] as const

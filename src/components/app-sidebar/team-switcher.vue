@@ -3,6 +3,7 @@ import type { Component } from 'vue'
 
 import { ChevronsUpDownIcon, PlusIcon } from '@lucide/vue'
 import { defineAsyncComponent, ref, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -14,7 +15,12 @@ const { teams } = defineProps<{
   teams: Team[]
 }>()
 
+const { t, te } = useI18n()
 const { isMobile } = useSidebar()
+
+function translatePlan(plan: string) {
+  return te(plan) ? t(plan) : plan
+}
 
 const activeTeam = ref<Team>(teams[0])
 function setActiveTeam(team: Team) {
@@ -52,7 +58,7 @@ function handleSelect(command: TComponent) {
               </div>
               <div class="grid flex-1 text-sm leading-tight text-left">
                 <span class="font-semibold truncate">{{ activeTeam.name }}</span>
-                <span class="text-xs truncate">{{ activeTeam.plan }}</span>
+                <span class="text-xs truncate">{{ translatePlan(activeTeam.plan) }}</span>
               </div>
               <ChevronsUpDownIcon class="ml-auto" />
             </SidebarMenuButton>
@@ -64,7 +70,7 @@ function handleSelect(command: TComponent) {
             :side-offset="4"
           >
             <DropdownMenuLabel class="text-xs text-muted-foreground">
-              Teams
+              {{ t('sidebar.teams') }}
             </DropdownMenuLabel>
             <DropdownMenuItem
               v-for="(team, index) in teams"
@@ -86,7 +92,7 @@ function handleSelect(command: TComponent) {
                   <PlusIcon class="size-4" />
                 </div>
                 <div class="font-medium text-muted-foreground">
-                  Add team
+                  {{ t('sidebar.addTeam') }}
                 </div>
               </DropdownMenuItem>
             </DialogTrigger>

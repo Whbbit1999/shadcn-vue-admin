@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { BoxesIcon } from '@lucide/vue'
 import { computed, ref, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
 import type { TSort } from '@/components/sort-select'
@@ -16,18 +17,20 @@ import initialApps from './data/apps'
 
 type AppType = 'all' | 'connected' | 'notConnected'
 
+const { t } = useI18n()
+
 const apps = ref(initialApps.map(app => ({ ...app })))
 const searchTerm = shallowRef('')
 const appType = shallowRef<AppType>('all')
 
-const appTypeOptions: Array<{ value: AppType, label: string }> = [
-  { value: 'all', label: 'All Apps' },
-  { value: 'connected', label: 'Connected' },
-  { value: 'notConnected', label: 'Not Connected' },
-]
+const appTypeOptions = computed<Array<{ value: AppType, label: string }>>(() => [
+  { value: 'all', label: t('apps.filter.all') },
+  { value: 'connected', label: t('apps.filter.connected') },
+  { value: 'notConnected', label: t('apps.filter.notConnected') },
+])
 
 const selectedAppTypeLabel = computed(() => {
-  return appTypeOptions.find(option => option.value === appType.value)?.label ?? 'All Apps'
+  return appTypeOptions.value.find(option => option.value === appType.value)?.label ?? t('apps.filter.all')
 })
 
 const sort = shallowRef<TSort>('asc')
@@ -57,21 +60,25 @@ function handleToggleConnect(name: string) {
     return
 
   target.connected = !target.connected
-  toast.success(target.connected ? `Connected to ${target.name}` : `Disconnected from ${target.name}`)
+  toast.success(
+    target.connected
+      ? t('apps.toast.connected', { name: target.name })
+      : t('apps.toast.disconnected', { name: target.name }),
+  )
 }
 </script>
 
 <template>
   <BasicPage
-    title="Apps"
-    description="Connect and manage third-party integrations for your workspace."
+    :title="t('apps.title')"
+    :description="t('apps.description')"
     sticky
   >
     <div class="flex items-end justify-between sm:items-center">
       <div class="flex flex-col gap-4 sm:flex-row">
         <Input
           v-model:model-value="searchTerm"
-          placeholder="Filter apps..."
+          :placeholder="t('apps.searchPlaceholder')"
           class="h-9 w-40 lg:w-[250px]"
         />
 
@@ -101,9 +108,9 @@ function handleToggleConnect(name: string) {
         <EmptyMedia variant="icon">
           <BoxesIcon />
         </EmptyMedia>
-        <EmptyTitle>No matching apps found</EmptyTitle>
+        <EmptyTitle>{{ t('apps.empty.title') }}</EmptyTitle>
         <EmptyDescription>
-          Try adjusting your search or filter criteria.
+          {{ t('apps.empty.description') }}
         </EmptyDescription>
       </EmptyHeader>
     </Empty>

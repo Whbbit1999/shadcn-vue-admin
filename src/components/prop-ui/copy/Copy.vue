@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'vue'
 import { CopyCheckIcon, CopyIcon } from '@lucide/vue'
 import { useClipboard } from '@vueuse/core'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import type { ButtonVariants } from '@/components/ui/button'
 
@@ -28,10 +29,9 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   size: 'default',
   variant: 'outline',
-  copyTooltipText: 'Copy',
-  copiedTooltipText: 'Copied',
 })
 
+const { t } = useI18n()
 const source = computed(() => props.content)
 
 const { copy, copied, isSupported } = useClipboard({ source })
@@ -53,11 +53,11 @@ const { copy, copied, isSupported } = useClipboard({ source })
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p v-if="!copied">{{ props.copyTooltipText }}: {{ props.content }}</p>
-          <p v-else>{{ props.copiedTooltipText }}: {{ props.content }}</p>
+          <p v-if="!copied">{{ props.copyTooltipText ?? t('common.copy') }}: {{ props.content }}</p>
+          <p v-else>{{ props.copiedTooltipText ?? t('common.copied') }}: {{ props.content }}</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
   </span>
-  <span v-else>Your browser does not support Clipboard API</span>
+  <span v-else>{{ t('common.clipboardUnsupported') }}</span>
 </template>

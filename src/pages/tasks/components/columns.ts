@@ -4,6 +4,7 @@ import type { DataTableColumnDef } from '@/components/data-table'
 
 import { createSelectColumn, DataTableColumnHeader } from '@/components/data-table'
 import { Badge } from '@/components/ui/badge'
+import { i18n } from '@/plugins/i18n'
 
 import type { Task } from '../data/schema'
 
@@ -14,27 +15,30 @@ export const columns: DataTableColumnDef<Task>[] = [
   createSelectColumn<Task>(),
   {
     accessorKey: 'id',
-    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Task' }),
+    meta: { label: () => i18n.global.t('tasks.columns.task') },
+    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: i18n.global.t('tasks.columns.task') }),
     cell: ({ row }) => h('div', { class: 'w-20' }, row.getValue('id')),
     enableSorting: false,
     enableHiding: false,
   },
   {
     accessorKey: 'title',
-    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Title' }),
+    meta: { label: () => i18n.global.t('tasks.columns.title') },
+    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: i18n.global.t('tasks.columns.title') }),
 
     cell: ({ row }) => {
       const label = labels.find(label => label.value === row.original.label)
 
       return h('div', { class: 'flex space-x-2' }, [
-        label ? h(Badge, { variant: 'outline' }, () => label.label) : null,
+        label ? h(Badge, { variant: 'outline' }, () => i18n.global.t(label.labelKey)) : null,
         h('span', { class: 'max-w-[500px] truncate font-medium' }, row.getValue('title')),
       ])
     },
   },
   {
     accessorKey: 'status',
-    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Status' }),
+    meta: { label: () => i18n.global.t('tasks.columns.status') },
+    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: i18n.global.t('tasks.columns.status') }),
 
     cell: ({ row }) => {
       const status = statuses.find(
@@ -46,14 +50,15 @@ export const columns: DataTableColumnDef<Task>[] = [
 
       return h('div', { class: 'flex w-[100px] items-center' }, [
         status.icon && h(status.icon, { class: 'mr-2 h-4 w-4 text-muted-foreground' }),
-        h('span', status.label),
+        h('span', i18n.global.t(status.labelKey)),
       ])
     },
     filterFn: 'arrHas',
   },
   {
     accessorKey: 'priority',
-    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Priority' }),
+    meta: { label: () => i18n.global.t('tasks.columns.priority') },
+    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: i18n.global.t('tasks.columns.priority') }),
     cell: ({ row }) => {
       const priority = priorities.find(
         priority => priority.value === row.getValue('priority'),
@@ -64,7 +69,7 @@ export const columns: DataTableColumnDef<Task>[] = [
 
       return h('div', { class: 'flex items-center' }, [
         priority.icon && h(priority.icon, { class: 'mr-2 h-4 w-4 text-muted-foreground' }),
-        h('span', {}, priority.label),
+        h('span', {}, i18n.global.t(priority.labelKey)),
       ])
     },
     filterFn: 'arrHas',

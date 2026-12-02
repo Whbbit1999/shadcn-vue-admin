@@ -11,7 +11,7 @@ import billings from './data/billings.json' with { type: 'json' }
   <DataTable :data="billings as unknown as Billing[]" :columns>
     <template #toolbar>
       <h2 class="my-2 mb-4 text-lg font-bold">
-        Billing History
+        {{ $t('billing.history.title') }}
       </h2>
     </template>
   </DataTable>

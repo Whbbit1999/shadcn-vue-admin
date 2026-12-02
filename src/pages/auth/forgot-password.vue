@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
 import AuthTitle from './components/auth-title.vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -14,32 +18,32 @@ import AuthTitle from './components/auth-title.vue'
       <Card>
         <CardHeader>
           <CardTitle class="text-2xl">
-            Forgot Password
+            {{ t('auth.forgotPassword.title') }}
           </CardTitle>
           <CardDescription>
-            Enter your registered email and we will send you a link to reset your password.
+            {{ t('auth.forgotPassword.description') }}
           </CardDescription>
         </CardHeader>
         <CardContent class="grid gap-4">
           <div class="grid gap-2">
             <Label for="email">
-              {{ $t('email') }}
+              {{ t('email') }}
             </Label>
             <Input id="email" type="email" placeholder="m@example.com" required />
           </div>
         </CardContent>
         <CardFooter class="flex flex-col gap-2">
           <Button class="w-full">
-            {{ $t('forgotPasswordPage.continue') }}
+            {{ t('forgotPasswordPage.continue') }}
           </Button>
 
           <div>
-            Don't have an account?
+            {{ t('auth.forgotPassword.noAccount') }}
             <Button
               variant="link" class="px-0 text-muted-foreground"
               @click="$router.push('/auth/sign-up')"
             >
-              Sign up.
+              {{ t('auth.forgotPassword.signUp') }}
             </Button>
           </div>
         </CardFooter>

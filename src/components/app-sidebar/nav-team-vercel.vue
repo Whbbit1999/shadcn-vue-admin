@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/vue'
+import { useI18n } from 'vue-i18n'
 
 import { SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarSeparator } from '@/components/ui/sidebar'
 import { useSidebarNavigation } from '@/composables/use-sidebar-navigation'
@@ -12,6 +13,12 @@ import MenuButton from './menu-button.vue'
 const { navMain } = defineProps<{
   navMain: NavGroup[]
 }>()
+
+const { t, te } = useI18n()
+
+function translateTitle(title: string) {
+  return te(title) ? t(title) : title
+}
 
 const {
   navigationPath,
@@ -36,7 +43,7 @@ function handleGoBack() {
       <!-- Root level: show all groups -->
       <div v-if="navigationPath.length === 0" key="root">
         <SidebarGroup v-for="group in navMain" :key="group.title">
-          <SidebarGroupLabel>{{ group.title }}</SidebarGroupLabel>
+          <SidebarGroupLabel>{{ translateTitle(group.title) }}</SidebarGroupLabel>
           <SidebarMenu>
             <template v-for="menu in group.items" :key="menu.title">
               <!-- Leaf item -->
@@ -53,12 +60,12 @@ function handleGoBack() {
               <SidebarMenuItem v-else>
                 <SidebarMenuButton
                   class="cursor-pointer"
-                  :tooltip="menu.title"
+                  :tooltip="translateTitle(menu.title)"
                   :is-active="isMenuItemActive(menu)"
                   @click="enterMenu(menu)"
                 >
                   <component :is="menu.icon" v-if="menu.icon" />
-                  <span>{{ menu.title }}</span>
+                  <span>{{ translateTitle(menu.title) }}</span>
                   <ChevronRightIcon class="ml-auto w-4 h-4" />
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -81,7 +88,7 @@ function handleGoBack() {
               >
                 <ChevronLeftIcon />
                 <div class="text-center w-full text-sm font-medium">
-                  {{ currentMenuTitle }}
+                  {{ translateTitle(currentMenuTitle) }}
                 </div>
                 <ChevronRightIcon class="invisible" />
               </SidebarMenuButton>
@@ -103,11 +110,11 @@ function handleGoBack() {
               <SidebarMenuItem v-else>
                 <SidebarMenuButton
                   class="cursor-pointer"
-                  :tooltip="item.title"
+                  :tooltip="translateTitle(item.title)"
                   @click="enterMenu(item)"
                 >
                   <component :is="item.icon" v-if="item.icon" />
-                  <span>{{ item.title }}</span>
+                  <span>{{ translateTitle(item.title) }}</span>
                   <ChevronRightIcon class="ml-auto w-4 h-4" />
                 </SidebarMenuButton>
               </SidebarMenuItem>

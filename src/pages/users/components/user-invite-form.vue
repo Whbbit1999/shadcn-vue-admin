@@ -2,6 +2,7 @@
 import { SendIcon } from '@lucide/vue'
 import { useForm } from '@tanstack/vue-form'
 import { h } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
 import Button from '@/components/ui/button/Button.vue'
@@ -21,6 +22,8 @@ const emits = defineEmits<{
   close: []
 }>()
 
+const { t } = useI18n()
+
 const defaultValues: UserInviteValidator = {
   email: '',
   role: 'cashier',
@@ -34,7 +37,7 @@ const form = useForm({
     onBlur: userInviteValidator,
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
+    toast(t('common.submittedValues'), {
       description: h(
         'pre',
         { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' },
@@ -54,7 +57,7 @@ const form = useForm({
       <template #default="{ field, state }">
         <FormItem>
           <Label for="invite-email" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Email address
+            {{ t('users.form.email') }}
           </Label>
           <Input
             id="invite-email"
@@ -72,7 +75,7 @@ const form = useForm({
       <template #default="{ field, state }">
         <FormItem>
           <Label for="invite-role" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Role
+            {{ t('users.form.role') }}
             <span class="text-destructive"> *</span>
           </Label>
           <Select
@@ -83,12 +86,12 @@ const form = useForm({
             }"
           >
             <SelectTrigger id="invite-role" class="w-full">
-              <SelectValue placeholder="Select a role" />
+              <SelectValue :placeholder="t('users.form.rolePlaceholder')" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectItem v-for="role in userRoles" :key="role" :value="role">
-                  {{ role }}
+                  {{ t(`users.roles.${role}`) }}
                 </SelectItem>
               </SelectGroup>
             </SelectContent>
@@ -102,7 +105,7 @@ const form = useForm({
       <template #default="{ field, state }">
         <FormItem>
           <Label for="invite-description" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Description(Optional)
+            {{ t('users.inviteDialog.descriptionOptional') }}
           </Label>
           <Textarea
             id="invite-description"
@@ -116,7 +119,7 @@ const form = useForm({
     </form.Field>
 
     <Button type="submit" class="w-full">
-      Invite
+      {{ t('users.inviteDialog.submit') }}
       <SendIcon />
     </Button>
   </form>

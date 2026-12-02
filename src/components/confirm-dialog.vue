@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -22,13 +24,15 @@ const {
   isLoading = false,
   disabled = false,
   destructive = false,
-  cancelButtonText = 'Cancel',
-  confirmButtonText = 'Continue',
+  cancelButtonText,
+  confirmButtonText,
 } = defineProps<ConfirmDialogProps>()
 
 const emits = defineEmits<{
   confirm: []
 }>()
+
+const { t } = useI18n()
 
 const openModel = defineModel<boolean>('open', {
   default: false,
@@ -56,7 +60,7 @@ function handleConfirm() {
 
       <AlertDialogFooter>
         <AlertDialogCancel :disabled="isLoading" @click="openModel = false">
-          {{ cancelButtonText }}
+          {{ cancelButtonText ?? t('common.cancel') }}
         </AlertDialogCancel>
 
         <Button
@@ -64,7 +68,7 @@ function handleConfirm() {
           :disabled="disabled || isLoading"
           @click="handleConfirm"
         >
-          {{ confirmButtonText }}
+          {{ confirmButtonText ?? t('common.continue') }}
         </Button>
       </AlertDialogFooter>
     </AlertDialogContent>
