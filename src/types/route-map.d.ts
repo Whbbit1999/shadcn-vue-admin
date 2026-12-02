@@ -156,13 +156,6 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/marketing/hello': RouteRecordInfo<
-      '/marketing/hello',
-      '/marketing/hello',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
     '/prop-components/': RouteRecordInfo<
       '/prop-components/',
       '/prop-components',
@@ -371,14 +364,6 @@ declare module 'vue-router/auto-routes' {
     'src/pages/marketing/index.vue': {
       routes:
         | '/marketing/'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/marketing/hello.vue': {
-      routes:
-        | '/marketing/hello'
       views:
         | never
       pathParamNames:
