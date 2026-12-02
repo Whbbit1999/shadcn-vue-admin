@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
 import { h } from 'vue'
+import { RouterLink } from 'vue-router'
 import { toast } from 'vue-sonner'
 import z from 'zod'
 
@@ -64,21 +65,21 @@ const form = useForm({
             :model-value="field.state.value"
             @update:model-value="(v: any) => field.handleChange(v)"
           >
-            <FormItem class="flex items-center  space-y-0">
-              <RadioGroupItem value="all" />
-              <Label class="font-normal">
+            <FormItem class="flex items-center space-y-0">
+              <RadioGroupItem id="notify-type-all" value="all" />
+              <Label for="notify-type-all" class="font-normal">
                 All new messages
               </Label>
             </FormItem>
-            <FormItem class="flex items-center  space-y-0">
-              <RadioGroupItem value="mentions" />
-              <Label class="font-normal">
+            <FormItem class="flex items-center space-y-0">
+              <RadioGroupItem id="notify-type-mentions" value="mentions" />
+              <Label for="notify-type-mentions" class="font-normal">
                 Direct messages and mentions
               </Label>
             </FormItem>
-            <FormItem class="flex items-center  space-y-0">
-              <RadioGroupItem value="none" />
-              <Label class="font-normal">
+            <FormItem class="flex items-center space-y-0">
+              <RadioGroupItem id="notify-type-none" value="none" />
+              <Label for="notify-type-none" class="font-normal">
                 Nothing
               </Label>
             </FormItem>
@@ -97,7 +98,7 @@ const form = useForm({
           <template #default="{ field }">
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
-                <Label class="text-base">
+                <Label for="notify-communication-emails" class="text-base">
                   Communication emails
                 </Label>
                 <p class="text-muted-foreground text-sm">
@@ -105,6 +106,7 @@ const form = useForm({
                 </p>
               </div>
               <Switch
+                id="notify-communication-emails"
                 :model-value="field.state.value"
                 @update:model-value="field.handleChange"
               />
@@ -116,7 +118,7 @@ const form = useForm({
           <template #default="{ field }">
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
-                <Label class="text-base">
+                <Label for="notify-marketing-emails" class="text-base">
                   Marketing emails
                 </Label>
                 <FieldDescription>
@@ -124,6 +126,7 @@ const form = useForm({
                 </FieldDescription>
               </div>
               <Switch
+                id="notify-marketing-emails"
                 :model-value="field.state.value"
                 @update:model-value="field.handleChange"
               />
@@ -135,7 +138,7 @@ const form = useForm({
           <template #default="{ field }">
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
-                <Label class="text-base">
+                <Label for="notify-social-emails" class="text-base">
                   Social emails
                 </Label>
                 <FieldDescription>
@@ -143,6 +146,7 @@ const form = useForm({
                 </FieldDescription>
               </div>
               <Switch
+                id="notify-social-emails"
                 :model-value="field.state.value"
                 @update:model-value="field.handleChange"
               />
@@ -154,7 +158,7 @@ const form = useForm({
           <template #default="{ field }">
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
-                <Label class="text-base">
+                <Label for="notify-security-emails" class="text-base">
                   Security emails
                 </Label>
                 <FieldDescription>
@@ -162,6 +166,7 @@ const form = useForm({
                 </FieldDescription>
               </div>
               <Switch
+                id="notify-security-emails"
                 :model-value="field.state.value"
                 @update:model-value="field.handleChange"
               />
@@ -175,18 +180,19 @@ const form = useForm({
       <template #default="{ field }">
         <FormItem class="flex flex-row items-start space-x-3 space-y-0">
           <Checkbox
+            id="notify-mobile"
             :model-value="field.state.value"
             @update:model-value="(v: any) => field.handleChange(v)"
           />
           <div class="space-y-1 leading-none">
-            <Label>
+            <Label for="notify-mobile">
               Use different settings for my mobile devices
             </Label>
             <FieldDescription>
               You can manage your mobile notifications in the
-              <a href="/examples/forms">
+              <RouterLink to="/settings/display" class="underline underline-offset-4 hover:text-primary">
                 mobile settings
-              </a> page.
+              </RouterLink> page.
             </FieldDescription>
           </div>
         </FormItem>

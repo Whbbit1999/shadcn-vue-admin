@@ -1,15 +1,42 @@
 <script setup lang="ts">
+import { useForm } from '@tanstack/vue-form'
+import { toast } from 'vue-sonner'
+
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { FieldError } from '@/components/ui/field'
+import { FormItem } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
+
+import type { SignUpValidator } from './validators/sign-up.validator'
 
 import AuthTitle from './components/auth-title.vue'
 import GitHubButton from './components/github-button.vue'
 import GoogleButton from './components/google-button.vue'
 import PrivacyPolicyButton from './components/privacy-policy-button.vue'
 import TermsOfServiceButton from './components/terms-of-service-button.vue'
+import { signUpValidator } from './validators/sign-up.validator'
+
+const defaultValues: SignUpValidator = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
+}
+
+const form = useForm({
+  defaultValues,
+  validators: {
+    onSubmit: signUpValidator,
+    onBlur: signUpValidator,
+  },
+  onSubmit: ({ value }) => {
+    toast.info(`Sign-up submitted for ${value.email} (demo form, not connected to a backend).`)
+  },
+})
 </script>
 
 <template>
@@ -33,44 +60,99 @@ import TermsOfServiceButton from './components/terms-of-service-button.vue'
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div class="grid gap-4">
-            <div class="grid grid-cols-2 gap-4">
-              <div class="grid gap-2">
-                <Label for="first-name">
-                  First name
-                </Label>
-                <Input id="first-name" placeholder="Max" required />
-              </div>
-              <div class="grid gap-2">
-                <Label for="last-name">
-                  Last name
-                </Label>
-                <Input id="last-name" placeholder="Robinson" required />
-              </div>
+          <form class="grid gap-4" @submit.prevent="form.handleSubmit">
+            <div class="grid grid-cols-2 gap-4 items-start">
+              <form.Field name="firstName">
+                <template #default="{ field, state }">
+                  <FormItem>
+                    <Label for="first-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                      First name
+                    </Label>
+                    <Input
+                      id="first-name"
+                      type="text"
+                      placeholder="Max"
+                      :model-value="field.state.value"
+                      @input="field.handleChange($event.target.value)"
+                      @blur="field.handleBlur"
+                    />
+                    <FieldError :errors="state.meta.errors" />
+                  </FormItem>
+                </template>
+              </form.Field>
+              <form.Field name="lastName">
+                <template #default="{ field, state }">
+                  <FormItem>
+                    <Label for="last-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                      Last name
+                    </Label>
+                    <Input
+                      id="last-name"
+                      type="text"
+                      placeholder="Robinson"
+                      :model-value="field.state.value"
+                      @input="field.handleChange($event.target.value)"
+                      @blur="field.handleBlur"
+                    />
+                    <FieldError :errors="state.meta.errors" />
+                  </FormItem>
+                </template>
+              </form.Field>
             </div>
-            <div class="grid gap-2">
-              <Label for="email">
-                Email
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="m@example.com"
-                required
-              />
-            </div>
-            <div class="grid gap-2">
-              <Label for="password">
-                Password
-              </Label>
-              <Input id="password" type="password" placeholder="******" />
-            </div>
-            <div class="grid gap-2">
-              <Label for="password">
-                Confirm Password
-              </Label>
-              <Input id="password" type="password" placeholder="******" />
-            </div>
+            <form.Field name="email">
+              <template #default="{ field, state }">
+                <FormItem>
+                  <Label for="email" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                    Email
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="m@example.com"
+                    :model-value="field.state.value"
+                    @input="field.handleChange($event.target.value)"
+                    @blur="field.handleBlur"
+                  />
+                  <FieldError :errors="state.meta.errors" />
+                </FormItem>
+              </template>
+            </form.Field>
+            <form.Field name="password">
+              <template #default="{ field, state }">
+                <FormItem>
+                  <Label for="password" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                    Password
+                  </Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="******"
+                    :model-value="field.state.value"
+                    @input="field.handleChange($event.target.value)"
+                    @blur="field.handleBlur"
+                  />
+                  <FieldError :errors="state.meta.errors" />
+                </FormItem>
+              </template>
+            </form.Field>
+            <form.Field name="confirmPassword">
+              <template #default="{ field, state }">
+                <FormItem>
+                  <Label for="confirm-password" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                    Confirm Password
+                  </Label>
+                  <Input
+                    id="confirm-password"
+                    type="password"
+                    placeholder="******"
+                    :model-value="field.state.value"
+                    @input="field.handleChange($event.target.value)"
+                    @blur="field.handleBlur"
+                  />
+                  <FieldError :errors="state.meta.errors" />
+                </FormItem>
+              </template>
+            </form.Field>
             <Button type="submit" class="w-full">
               Create Account
             </Button>
@@ -88,7 +170,7 @@ import TermsOfServiceButton from './components/terms-of-service-button.vue'
               and
               <PrivacyPolicyButton />
             </CardDescription>
-          </div>
+          </form>
         </CardContent>
       </Card>
     </main>

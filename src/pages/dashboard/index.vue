@@ -19,13 +19,13 @@ const defaultTab = tabs[0].value
 
 <template>
   <BasicPage
-    title="workspace"
-    description="workspace description"
+    title="Dashboard"
+    description="Overview of revenue, subscriptions, sales, and recent activity."
     sticky
   >
     <template #actions>
       <Button
-        @click="() => toast('hello', {
+        @click="() => toast.info('Dashboard report export is not connected to a backend yet.', {
           position: 'top-center',
         })"
       >

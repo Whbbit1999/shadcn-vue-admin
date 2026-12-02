@@ -75,13 +75,14 @@ const form = useForm({
           <div v-for="item in items" :key="item.id">
             <FormItem class="flex flex-row items-start space-x-3 space-y-0">
               <Checkbox
+                :id="`display-item-${item.id}`"
                 :model-value="(field.state.value as string[]).includes(item.id)"
                 @update:model-value="(checked: boolean | 'indeterminate') => {
                   const current = [...field.state.value as string[]]
                   field.handleChange(checked ? [...current, item.id] : current.filter(id => id !== item.id))
                 }"
               />
-              <Label class="font-normal">
+              <Label :for="`display-item-${item.id}`" class="font-normal">
                 {{ item.label }}
               </Label>
             </FormItem>

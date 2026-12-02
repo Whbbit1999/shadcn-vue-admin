@@ -67,10 +67,11 @@ watch(() => props.user, (user) => {
       <form.Field name="firstName">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+            <Label for="user-first-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
               First Name
             </Label>
             <Input
+              id="user-first-name"
               type="text"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
@@ -83,10 +84,11 @@ watch(() => props.user, (user) => {
       <form.Field name="lastName">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+            <Label for="user-last-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
               Last Name
             </Label>
             <Input
+              id="user-last-name"
               type="text"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
@@ -99,10 +101,11 @@ watch(() => props.user, (user) => {
       <form.Field name="username">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+            <Label for="user-username" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
               User Name
             </Label>
             <Input
+              id="user-username"
               type="text"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
@@ -116,11 +119,12 @@ watch(() => props.user, (user) => {
       <form.Field name="email">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+            <Label for="user-email" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
               Email address
             </Label>
             <Input
-              type="text"
+              id="user-email"
+              type="email"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
               @blur="field.handleBlur"
@@ -133,10 +137,11 @@ watch(() => props.user, (user) => {
       <form.Field name="phoneNumber">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+            <Label for="user-phone-number" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
               Phone Number
             </Label>
             <Input
+              id="user-phone-number"
               type="text"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
@@ -150,7 +155,7 @@ watch(() => props.user, (user) => {
       <form.Field name="status">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+            <Label for="user-status" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
               Status
             </Label>
             <Select
@@ -160,7 +165,7 @@ watch(() => props.user, (user) => {
                 field.handleBlur()
               }"
             >
-              <SelectTrigger class="w-full">
+              <SelectTrigger id="user-status" class="w-full">
                 <SelectValue placeholder="Select a status" />
               </SelectTrigger>
               <SelectContent>
@@ -178,7 +183,7 @@ watch(() => props.user, (user) => {
       <form.Field name="role">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+            <Label for="user-role" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
               Role
             </Label>
             <Select
@@ -188,7 +193,7 @@ watch(() => props.user, (user) => {
                 field.handleBlur()
               }"
             >
-              <SelectTrigger class="w-full">
+              <SelectTrigger id="user-role" class="w-full">
                 <SelectValue placeholder="Select a role" />
               </SelectTrigger>
               <SelectContent>
@@ -205,7 +210,7 @@ watch(() => props.user, (user) => {
       </form.Field>
 
       <Button type="submit" class="w-full">
-        SaveChanges
+        Save Changes
       </Button>
     </form>
   </div>

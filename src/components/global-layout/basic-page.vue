@@ -7,7 +7,7 @@ defineProps<LayoutHeaderProps>()
 </script>
 
 <template>
-  <main>
+  <div>
     <BasicHeader
       :title="title"
       :description="description"
@@ -18,8 +18,8 @@ defineProps<LayoutHeaderProps>()
       </template>
     </BasicHeader>
 
-    <main class="py-4">
+    <div class="py-4">
       <slot />
-    </main>
-  </main>
+    </div>
+  </div>
 </template>

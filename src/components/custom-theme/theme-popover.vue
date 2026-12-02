@@ -19,9 +19,15 @@ import ToggleColorMode from './toggle-color-mode.vue'
 
 <template>
   <Popover>
-    <PopoverTrigger>
-      <Button variant="outline" size="icon-sm">
+    <PopoverTrigger as-child>
+      <Button
+        variant="outline"
+        size="icon-sm"
+        aria-label="Customize theme"
+        title="Customize theme"
+      >
         <PaintbrushIcon />
+        <span class="sr-only">Customize theme</span>
       </Button>
     </PopoverTrigger>
     <PopoverContent align="end" class="max-h-(--reka-popover-content-available-height) overflow-y-auto">

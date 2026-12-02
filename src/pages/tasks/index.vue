@@ -27,7 +27,7 @@ const filters = [
 <template>
   <BasicPage
     title="Tasks"
-    description="Tasks description"
+    description="Manage and track your team tasks, statuses, and priorities."
     sticky
   >
     <template #actions>
