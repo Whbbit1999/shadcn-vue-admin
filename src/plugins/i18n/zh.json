@@ -33,68 +33,59 @@
       "title": "评价",
       "subtitle": "这些评价都是模拟数据，并非实际数据"
     },
-    "pricingPlans": {
-      "title": "定价计划",
-      "subtitle": "选择最适合你的计划",
-      "buy": "立即购买",
-      "hobby": {
-        "title": "业余爱好者",
-        "description": "三年提高技能",
-        "price": "399",
-        "discount": "599",
-        "unit": "¥",
-        "billing": {
-          "cycle": "",
-          "period": ""
-        },
-        "features": {
-          "feature1": "使用网站部分代码",
-          "feature2": "获取最新的技术更新",
-          "feature3": "超过 100 个组件",
-          "feature4": "超过 100 个页面"
-        }
-      },
-      "starter": {
-        "title": "入门计划",
-        "description": "五年提高技能",
-        "price": "599",
-        "discount": "899",
-        "unit": "¥",
-        "billing": {
-          "cycle": "",
-          "period": ""
-        },
-        "features": {
-          "feature1": "使用网站全部代码",
-          "feature2": "阅读精彩的在线文档",
-          "feature3": "获取最新的技术更新",
-          "feature4": "超过 200 个组件",
-          "feature5": "超过 200 个页面"
-        }
-      },
-      "business": {
-        "title": "商务计划",
-        "description": "十年提高技能",
-        "price": "199",
-        "discount": "399",
-        "unit": "$",
-        "billing": {
-          "cycle": "",
-          "period": ""
-        },
-        "features": {
-          "feature1": "使用网站全部代码",
-          "feature2": "阅读精彩的在线文档",
-          "feature3": "获取最新的技术更新",
-          "feature4": "超过 200 个组件",
-          "feature5": "超过 200 个页面",
-          "feature6": "私人助理支持"
-        }
-      }
-    },
     "setup": {
       "title": "快速开始",
       "subtitle": "只需 3 分钟即可开始使用"
+    }
+  },
+  "pricing": {
+    "title": "定价计划",
+    "subtitle": "选择最适合你的计划",
+    "currency": "$",
+    "billingPeriod": "/月",
+    "featureSeparator": "：",
+    "badges": {
+      "current": "当前方案",
+      "popular": "推荐"
+    },
+    "actions": {
+      "getStarted": "立即购买",
+      "currentPlan": "当前方案",
+      "switchPlan": "切换到此方案"
+    },
+    "tiers": {
+      "free": {
+        "title": "免费版",
+        "description": "零成本起步，体验所有基础功能。"
+      },
+      "pro": {
+        "title": "专业版",
+        "description": "满足成长中团队的全部需求，加速开发与扩展。"
+      },
+      "enterprise": {
+        "title": "企业版",
+        "description": "无上限配额与专属技术支持，助力大型组织落地。"
+      }
+    },
+    "features": {
+      "members": "团队成员",
+      "storage": "存储空间",
+      "components": "组件与页面",
+      "updates": "最新技术更新",
+      "docs": "在线文档",
+      "dedicatedSupport": "专属技术支持"
+    },
+    "values": {
+      "upTo3": "最多 3 人",
+      "upTo10": "最多 10 人",
+      "unlimited": "不限"
+    },
+    "table": {
+      "caption": "定价计划对比",
+      "sections": {
+        "usage": "配额与功能",
+        "support": "更新与支持"
+      }
     }
   },
   "login": "登录",
