@@ -9,28 +9,28 @@ import Setup from '@/components/marketing/setup.vue'
 
 <template>
   <div>
-    <main class="mt-18">
+    <section class="mt-18">
       <Hero />
-    </main>
+    </section>
 
-    <main class="mt-8">
+    <section class="mt-8">
       <Logos />
-    </main>
+    </section>
 
-    <main class="mt-18">
+    <section class="mt-18">
       <Features />
-    </main>
+    </section>
 
-    <main class="mt-18">
+    <section class="mt-18">
       <Evaluation />
-    </main>
-    <main class="mt-18">
+    </section>
+    <section class="mt-18">
       <PricingPlans />
-    </main>
+    </section>
 
-    <main class="mt-18">
+    <section class="mt-18">
       <Setup />
-    </main>
+    </section>
   </div>
 </template>
 

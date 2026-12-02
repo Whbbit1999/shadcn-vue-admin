@@ -32,7 +32,7 @@ function mockLoading() {
 <template>
   <BasicPage
     title="Users"
-    description="Users description"
+    description="Manage team members, roles, and account statuses."
     sticky
   >
     <template #actions>

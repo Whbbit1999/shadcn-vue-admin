@@ -9,16 +9,16 @@ interface ISocialMediaAccount {
 }
 
 const socialMediaAccounts: ISocialMediaAccount[] = [
-  { title: 'GitHub', desc: ' The source code of Shadcn UI is publicly available on GitHub.', url: 'https://github.com/Whbbit1999/shadcn-vue-admin' },
-  { title: 'Discord', desc: 'Join our Discord server to ask questions, share your projects, and get involved in the community.', url: '' },
-  { title: 'Bilibili', desc: '在哔哩哔哩上找到我们', url: 'https://space.bilibili.com/104376935' },
+  { title: 'GitHub', desc: 'The source code of Shadcn Vue Admin is publicly available on GitHub.', url: 'https://github.com/Whbbit1999/shadcn-vue-admin' },
+  { title: 'GitHub Discussions', desc: 'Join the community to ask questions, share your projects, and discuss ideas.', url: 'https://github.com/Whbbit1999/shadcn-vue-admin/discussions' },
+  { title: 'Bilibili', desc: 'Watch video tutorials and project updates on Bilibili.', url: 'https://space.bilibili.com/104376935' },
 ]
 </script>
 
 <template>
   <BasicPage
     title="Help Center"
-    description="Help Center description"
+    description="Find documentation, community channels, and support resources."
   >
     <Alert>
       <AlertTitle>Heads up!</AlertTitle>

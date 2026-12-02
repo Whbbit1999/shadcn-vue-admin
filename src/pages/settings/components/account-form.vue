@@ -75,10 +75,11 @@ const form = useForm({
     <form.Field name="name">
       <template #default="{ field, state }">
         <FormItem>
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="account-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Name
           </Label>
           <Input
+            id="account-name"
             type="text"
             placeholder="Your name"
             :model-value="field.state.value"

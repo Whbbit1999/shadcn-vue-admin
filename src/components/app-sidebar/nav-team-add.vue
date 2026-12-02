@@ -56,10 +56,11 @@ const form = useForm({
       <form.Field name="name">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive text-base">
+            <Label for="team-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive text-base">
               Name
             </Label>
             <Input
+              id="team-name"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
               @blur="field.handleBlur"
@@ -74,10 +75,11 @@ const form = useForm({
       <form.Field name="slug">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive text-base">
+            <Label for="team-slug" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive text-base">
               Slug
             </Label>
             <Input
+              id="team-slug"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
               @blur="field.handleBlur"
@@ -92,10 +94,11 @@ const form = useForm({
       <form.Field name="logo">
         <template #default="{ field, state }">
           <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive text-base">
+            <Label for="team-logo" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive text-base">
               Logo
             </Label>
             <Input
+              id="team-logo"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
               @blur="field.handleBlur"

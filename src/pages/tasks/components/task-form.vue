@@ -58,8 +58,9 @@ watch(() => props.task, (task) => {
       <form.Field name="title">
         <template #default="{ field, state }">
           <FormItem>
-            <Label>Title</Label>
+            <Label for="task-title">Title</Label>
             <Input
+              id="task-title"
               type="text"
               placeholder="shadcn"
               :model-value="field.state.value"
@@ -74,12 +75,12 @@ watch(() => props.task, (task) => {
       <form.Field name="status">
         <template #default="{ field, state }">
           <FormItem>
-            <Label>status</Label>
+            <Label for="task-status">Status</Label>
             <Select
               :model-value="field.state.value"
               @update:model-value="(v) => field.handleChange(v as string)"
             >
-              <SelectTrigger class="w-[180px]">
+              <SelectTrigger id="task-status" class="w-[180px]">
                 <SelectValue placeholder="Select a status" />
               </SelectTrigger>
               <SelectContent>
@@ -101,7 +102,7 @@ watch(() => props.task, (task) => {
       <form.Field name="label">
         <template #default="{ field, state }">
           <FormItem>
-            <Label>label</Label>
+            <Label>Label</Label>
             <RadioGroup
               class="flex flex-col space-y-1"
               :model-value="field.state.value"
@@ -111,8 +112,8 @@ watch(() => props.task, (task) => {
                 v-for="label in labels" :key="label.value"
                 class="flex items-center space-y-0 gap-x-3"
               >
-                <RadioGroupItem :value="label.value" />
-                <Label class="font-normal">
+                <RadioGroupItem :id="`task-label-${label.value}`" :value="label.value" />
+                <Label :for="`task-label-${label.value}`" class="font-normal">
                   {{ label.label }}
                 </Label>
               </FormItem>
@@ -124,7 +125,7 @@ watch(() => props.task, (task) => {
       <form.Field name="priority">
         <template #default="{ field, state }">
           <FormItem>
-            <Label>priority</Label>
+            <Label>Priority</Label>
             <RadioGroup
               class="flex flex-col space-y-1"
               :model-value="field.state.value"
@@ -134,8 +135,8 @@ watch(() => props.task, (task) => {
                 v-for="priority in priorities" :key="priority.value"
                 class="flex items-center space-y-0 gap-x-3"
               >
-                <RadioGroupItem :value="priority.value" />
-                <Label class="font-normal">
+                <RadioGroupItem :id="`task-priority-${priority.value}`" :value="priority.value" />
+                <Label :for="`task-priority-${priority.value}`" class="font-normal">
                   {{ priority.label }}
                 </Label>
               </FormItem>

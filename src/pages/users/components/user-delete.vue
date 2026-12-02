@@ -12,15 +12,15 @@ const { user } = defineProps<{
 }>()
 
 const emits = defineEmits<{
-  remove: []
+  close: []
 }>()
 
 function handleRemove() {
-  toast(`The following task has been deleted:`, {
+  toast('The following user has been deleted:', {
     description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(user, null, 2))),
   })
 
-  emits('remove')
+  emits('close')
 }
 </script>
 

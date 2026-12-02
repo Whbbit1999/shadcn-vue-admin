@@ -33,7 +33,7 @@ const isOpen = shallowRef(false)
         </ModalDescription>
       </ModalHeader>
 
-      <UserInviteForm />
+      <UserInviteForm @close="isOpen = false" />
 
       <ModalFooter v-if="!isDesktop" class="pt-2">
         <ModalClose as-child>

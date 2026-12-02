@@ -13,14 +13,14 @@ defineProps<LayoutHeaderProps>()
       sticky ? 'sticky top-14 z-40 bg-background' : '',
     )"
   >
-    <main>
+    <div>
       <h1 class="text-2xl font-bold">
         {{ title }}
       </h1>
       <p v-if="description" class="text-muted-foreground">
         {{ description }}
       </p>
-    </main>
+    </div>
 
     <aside class="flex items-center gap-2 flex-wrap">
       <slot name="actions" />

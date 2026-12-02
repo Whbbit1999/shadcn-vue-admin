@@ -9,22 +9,22 @@ const components = [
   {
     title: 'Copy',
     description: 'Copy button component, supports custom styles and tooltip text.',
-    link: 'https://kit.prop.show/en/components/copy',
+    link: 'https://kit.prop.show/components/copy',
   },
   {
     title: 'Full Screen Dialog',
-    description: '',
-    link: 'https://kit.prop.show/en/components/full-screen-dialog',
+    description: 'Full-screen modal dialog component for focused workflows and rich content.',
+    link: 'https://kit.prop.show/components/full-screen-dialog',
   },
   {
     title: 'Inline Tip',
     description: 'Inline tip component, used to display different types of tip information.',
-    link: 'https://kit.prop.show/en/components/inline-tip',
+    link: 'https://kit.prop.show/components/inline-tip',
   },
   {
     title: 'Status Badge',
-    description: '',
-    link: 'https://kit.prop.show/en/components/status-badge',
+    description: 'Compact status indicator badge with semantic color variants.',
+    link: 'https://kit.prop.show/components/status-badge',
   },
 ]
 </script>

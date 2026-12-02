@@ -5,6 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import type { IApp } from '../type'
 
 defineProps<{ app: IApp }>()
+
+const emits = defineEmits<{
+  toggleConnect: [name: string]
+}>()
 </script>
 
 <template>
@@ -19,6 +23,7 @@ defineProps<{ app: IApp }>()
         <Button
           :variant="app.connected ? 'secondary' : 'outline'"
           size="sm"
+          @click="emits('toggleConnect', app.name)"
         >
           {{ app.connected ? 'Connected' : 'Connect' }}
         </Button>

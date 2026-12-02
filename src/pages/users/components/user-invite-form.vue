@@ -17,6 +17,10 @@ import type { UserInviteValidator } from '../validators/user-invite.validator'
 import { userRoles } from '../data/schema'
 import { userInviteValidator } from '../validators/user-invite.validator'
 
+const emits = defineEmits<{
+  close: []
+}>()
+
 const defaultValues: UserInviteValidator = {
   email: '',
   role: 'cashier',
@@ -37,6 +41,9 @@ const form = useForm({
         h('code', { class: 'text-white' }, JSON.stringify(value, null, 2)),
       ),
     })
+
+    form.reset()
+    emits('close')
   },
 })
 </script>
@@ -46,11 +53,12 @@ const form = useForm({
     <form.Field name="email">
       <template #default="{ field, state }">
         <FormItem>
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="invite-email" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Email address
           </Label>
           <Input
-            type="text"
+            id="invite-email"
+            type="email"
             :model-value="field.state.value"
             @input="field.handleChange($event.target.value)"
             @blur="field.handleBlur"
@@ -63,7 +71,7 @@ const form = useForm({
     <form.Field name="role">
       <template #default="{ field, state }">
         <FormItem>
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="invite-role" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Role
             <span class="text-destructive"> *</span>
           </Label>
@@ -74,7 +82,7 @@ const form = useForm({
               field.handleBlur()
             }"
           >
-            <SelectTrigger class="w-full">
+            <SelectTrigger id="invite-role" class="w-full">
               <SelectValue placeholder="Select a role" />
             </SelectTrigger>
             <SelectContent>
@@ -93,10 +101,11 @@ const form = useForm({
     <form.Field name="description">
       <template #default="{ field, state }">
         <FormItem>
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="invite-description" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Description(Optional)
           </Label>
           <Textarea
+            id="invite-description"
             :model-value="field.state.value"
             @input="field.handleChange($event.target.value)"
             @blur="field.handleBlur"
