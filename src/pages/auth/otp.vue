@@ -1,17 +1,30 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { shallowRef } from 'vue'
+import { toast } from 'vue-sonner'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { PinInput, PinInputGroup, PinInputInput } from '@/components/ui/pin-input'
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 import { AUTH_CONFIG } from '@/config/auth'
 
 import AuthTitle from './components/auth-title.vue'
 
-const value = ref<string[]>([])
-function handleComplete(e: string[]) {
-  // eslint-disable-next-line no-alert
-  alert(e.join(''))
+const value = shallowRef('')
+
+function handleComplete(code: string) {
+  toast.success(`Verification code entered: ${code}`)
+}
+
+function handleVerify() {
+  if (value.value.length < 6)
+    return
+
+  toast.success(`Verified code: ${value.value}`)
+}
+
+function handleResend() {
+  value.value = ''
+  toast.info('A new verification code has been sent to your email.')
 }
 </script>
 
@@ -25,38 +38,37 @@ function handleComplete(e: string[]) {
             Two-Factor Authentication
           </CardTitle>
           <CardDescription>
-            Please enter the authentication code.We have sent the authentication code to your email.
+            Please enter the authentication code. We have sent the authentication code to your email.
           </CardDescription>
         </CardHeader>
         <CardContent class="grid gap-4">
-          <div class="grid items-center justify-center gap-2">
-            <PinInput
-              id="pin-input"
+          <div class="flex items-center justify-center gap-2">
+            <span v-if="AUTH_CONFIG.otpPrefix" class="text-xl">{{ AUTH_CONFIG.otpPrefix }}</span>
+            <span v-if="AUTH_CONFIG.otpPrefix">-</span>
+
+            <InputOTP
               v-model="value"
-              placeholder="○"
+              :maxlength="6"
               @complete="handleComplete"
             >
-              <span v-if="AUTH_CONFIG.otpPrefix" class="text-xl">{{ AUTH_CONFIG.otpPrefix }}</span>
-              <span v-if="AUTH_CONFIG.otpPrefix">-</span>
-
-              <PinInputGroup>
-                <PinInputInput
-                  v-for="(id, index) in 6"
-                  :key="id"
-                  :index="index"
+              <InputOTPGroup>
+                <InputOTPSlot
+                  v-for="index in 6"
+                  :key="index"
+                  :index="index - 1"
                 />
-              </PinInputGroup>
-            </PinInput>
+              </InputOTPGroup>
+            </InputOTP>
           </div>
         </CardContent>
         <CardFooter class="flex flex-col gap-2">
-          <Button class="w-full" :disabled="value.length < 6">
+          <Button class="w-full" :disabled="value.length < 6" @click="handleVerify">
             Verify
           </Button>
 
           <CardDescription>
             Haven't received it?
-            <Button variant="link" class="px-0 text-muted-foreground">
+            <Button variant="link" class="px-0 text-muted-foreground" @click="handleResend">
               Resend a new code.
             </Button>
           </CardDescription>

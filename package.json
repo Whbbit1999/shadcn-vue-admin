@@ -46,6 +46,7 @@
   },
   "dependencies": {
     "@formkit/auto-animate": "^0.10.3",
+    "@iconify/vue": "^5.0.5",
     "@internationalized/date": "^3.12.4",
     "@lucide/vue": "^1.78.0",
     "@tanstack/vue-form": "^1.33.5",
@@ -68,7 +69,6 @@
     "reka-ui": "^2.11.0",
     "universal-cookie": "^8.1.2",
     "vaul-vue": "^0.4.1",
-    "vee-validate": "^4.15.1",
     "vue": "^3.5.46",
     "vue-i18n": "^11.4.23",
     "vue-input-otp": "^0.4.0",
@@ -78,8 +78,6 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^9.5.1",
-    "@iconify-json/simple-icons": "^1.2.103",
-    "@iconify/vue": "^5.0.5",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/eslint-plugin-query": "^5.108.4",
     "@types/node": "^26.6.6",
