@@ -1,4 +1,671 @@
 {
+  "common": {
+    "cancel": "取消",
+    "continue": "继续",
+    "confirm": "确认",
+    "submit": "提交",
+    "save": "保存",
+    "reset": "重置",
+    "delete": "删除",
+    "edit": "编辑",
+    "create": "新建",
+    "add": "添加",
+    "close": "关闭",
+    "copy": "复制",
+    "copied": "已复制",
+    "clipboardUnsupported": "当前浏览器不支持剪贴板 API",
+    "search": "搜索",
+    "actions": "操作",
+    "openMenu": "打开菜单",
+    "goBack": "返回上一页",
+    "backToHome": "返回首页",
+    "ascending": "升序",
+    "descending": "降序",
+    "pleaseWait": "请稍候",
+    "notAvailable": "暂无",
+    "submittedValues": "你提交了以下内容：",
+    "systemConfigCreated": "已使用默认值创建系统配置。",
+    "envError": "环境变量错误：请检查你的 .env 文件"
+  },
+  "language": {
+    "changeLanguage": "切换语言"
+  },
+  "theme": {
+    "toggleTheme": "切换明暗主题",
+    "customize": "自定义主题",
+    "customizeTitle": "自定义外观",
+    "customizeDescription": "为你的组件选择合适的样式与配色。",
+    "color": "主题色",
+    "radius": "圆角",
+    "colorMode": "色彩模式",
+    "contentLayout": "内容布局",
+    "asideVariant": "侧边栏样式",
+    "menuStyle": "菜单风格",
+    "modes": {
+      "light": "浅色",
+      "dark": "深色",
+      "system": "跟随系统"
+    },
+    "colors": {
+      "zinc": "锌灰",
+      "red": "红色",
+      "rose": "玫瑰红",
+      "orange": "橙色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "yellow": "黄色",
+      "violet": "紫罗兰"
+    },
+    "layouts": {
+      "full": "铺满",
+      "centered": "居中"
+    },
+    "asideVariants": {
+      "sidebar": "默认",
+      "inset": "内嵌",
+      "floating": "悬浮"
+    },
+    "menuStyles": {
+      "collapsible": "折叠菜单",
+      "collapsibleDescription": "传统可展开折叠的多级菜单",
+      "vercel": "Vercel 风格",
+      "vercelDescription": "点击进入下一级菜单视图"
+    }
+  },
+  "nav": {
+    "groups": {
+      "general": "通用",
+      "pages": "页面",
+      "other": "其他"
+    },
+    "dashboard": "仪表盘",
+    "tasks": "任务管理",
+    "apps": "应用集成",
+    "users": "用户管理",
+    "auth": "身份认证",
+    "signIn": "登录",
+    "signIn2": "登录（双栏）",
+    "signUp": "注册",
+    "forgotPassword": "忘记密码",
+    "otp": "双重验证",
+    "errors": "错误页面",
+    "error401": "401 {'|'} 未授权",
+    "error403": "403 {'|'} 禁止访问",
+    "error404": "404 {'|'} 页面未找到",
+    "error500": "500 {'|'} 服务器错误",
+    "error503": "503 {'|'} 服务维护中",
+    "settings": "系统设置",
+    "profile": "个人资料",
+    "account": "账户设置",
+    "appearance": "外观设置",
+    "notifications": "通知设置",
+    "display": "显示设置",
+    "propComponents": "扩展组件",
+    "helpCenter": "帮助中心",
+    "github": "外部页面 (GitHub)",
+    "billing": "方案与账单"
+  },
+  "sidebar": {
+    "teams": "团队",
+    "addTeam": "新建团队",
+    "upgradeToPro": "升级到专业版",
+    "billing": "账单管理",
+    "profile": "个人资料",
+    "account": "账户设置",
+    "notifications": "通知设置",
+    "plans": {
+      "enterprise": "企业版",
+      "startup": "创业版",
+      "free": "免费版"
+    },
+    "addTeamDialog": {
+      "title": "新建团队",
+      "description": "创建一个属于你的新团队。",
+      "name": "名称",
+      "nameDescription": "设置团队的显示名称。",
+      "slug": "标识 (Slug)",
+      "slugDescription": "设置团队的唯一标识。",
+      "logo": "图标",
+      "logoDescription": "设置团队的 Logo 图标。",
+      "submit": "创建团队",
+      "validation": {
+        "nameRequired": "请输入团队名称。",
+        "nameMax": "团队名称不能超过 50 个字符。",
+        "slugRequired": "请输入团队标识。",
+        "slugMax": "团队标识不能超过 50 个字符。"
+      }
+    }
+  },
+  "commandMenu": {
+    "placeholder": "输入命令或搜索菜单...",
+    "noResults": "未找到匹配的菜单。",
+    "noResultsDescription": "请尝试其他关键词或检查拼写。",
+    "pages": "页面导航",
+    "theme": "主题模式"
+  },
+  "table": {
+    "noResults": "暂无匹配结果。",
+    "noResultsDescription": "请尝试其他搜索关键词或检查拼写。",
+    "reset": "重置",
+    "columnsView": "列显示",
+    "toggleColumns": "切换显示列",
+    "asc": "升序",
+    "desc": "降序",
+    "clearSorting": "清除排序",
+    "hide": "隐藏列",
+    "pinLeft": "固定到左侧",
+    "pinRight": "固定到右侧",
+    "unpin": "取消固定",
+    "rowsPerPage": "每页行数",
+    "pageOf": "第 {current} / {total} 页",
+    "goToFirstPage": "跳转到首页",
+    "goToPreviousPage": "上一页",
+    "goToNextPage": "下一页",
+    "goToLastPage": "跳转到末页",
+    "selectAll": "全选当前页",
+    "selectRow": "选择此行",
+    "clearSelection": "清除选择",
+    "clearSelectionShortcut": "清除选择 (Esc)",
+    "selectedCount": "已选 {count} 项",
+    "entitySelected": "已选择{entity}",
+    "filterNoResults": "未找到匹配选项。",
+    "clearFilters": "清除筛选"
+  },
+  "dashboard": {
+    "title": "仪表盘",
+    "description": "查看收入、订阅、销售与近期活跃数据总览。",
+    "exportNotConnected": "仪表盘报表导出功能尚未连接后端接口。",
+    "tabs": {
+      "overview": "总览",
+      "analytics": "数据分析",
+      "reports": "统计报表",
+      "notifications": "通知动态"
+    },
+    "stats": {
+      "totalRevenue": "总收入",
+      "subscriptions": "订阅数",
+      "sales": "销售额",
+      "activeNow": "当前活跃",
+      "fromLastMonth": "较上月 {value}",
+      "sinceLastHour": "较上一小时 {value}"
+    },
+    "chart": {
+      "title": "交互式面积图",
+      "description": "展示近 3 个月的总访问量趋势",
+      "selectRange": "选择时间范围",
+      "last3Months": "近 3 个月",
+      "last30Days": "近 30 天",
+      "last7Days": "近 7 天",
+      "mobile": "移动端",
+      "desktop": "桌面端"
+    },
+    "recentSales": {
+      "title": "近期销售",
+      "description": "本月共完成 {count} 笔订单。"
+    }
+  },
+  "tasks": {
+    "title": "任务管理",
+    "description": "管理并跟踪团队任务的进度、状态与优先级。",
+    "searchPlaceholder": "搜索任务标题...",
+    "entityName": "任务",
+    "columns": {
+      "task": "任务编号",
+      "title": "标题",
+      "status": "状态",
+      "priority": "优先级"
+    },
+    "labels": {
+      "bug": "缺陷",
+      "feature": "功能",
+      "documentation": "文档"
+    },
+    "statuses": {
+      "backlog": "待规划",
+      "todo": "待办",
+      "inProgress": "进行中",
+      "done": "已完成",
+      "canceled": "已取消"
+    },
+    "priorities": {
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "rowActions": {
+      "makeCopy": "创建副本",
+      "favorite": "收藏",
+      "labels": "标签"
+    },
+    "form": {
+      "title": "标题",
+      "titlePlaceholder": "请输入任务标题",
+      "status": "状态",
+      "statusPlaceholder": "请选择状态",
+      "label": "标签",
+      "priority": "优先级"
+    },
+    "resourceDialog": {
+      "editTitle": "编辑任务",
+      "newTitle": "新建任务",
+      "editDescription": "编辑任务 {id}",
+      "newDescription": "创建一个新任务"
+    },
+    "deleteDialog": {
+      "title": "确认删除任务：{id}？",
+      "description": "你即将删除编号为 {id} 的任务，此操作无法撤销。",
+      "toastTitle": "已删除以下任务："
+    },
+    "bulkDelete": {
+      "ariaLabel": "删除已选任务",
+      "title": "确认删除这 {count} 个任务？",
+      "descriptionLine1": "确定要删除所选的任务吗？",
+      "descriptionLine2": "此操作无法撤销。",
+      "confirmLabel": "请输入 {word} 以确认删除：",
+      "confirmPlaceholder": "输入 \"{word}\" 以确认。",
+      "confirmError": "请输入 \"{word}\" 以确认删除。",
+      "warningTitle": "警告！",
+      "warningDescription": "请谨慎操作，该操作无法回滚。",
+      "loading": "正在删除任务...",
+      "success": "已成功删除 {count} 个任务。",
+      "error": "删除任务失败。"
+    },
+    "importDialog": {
+      "trigger": "导入",
+      "title": "导入任务",
+      "description": "从 CSV 文件快速批量导入任务。",
+      "fileLabel": "文件",
+      "fileRequired": "请选择要导入的文件",
+      "submit": "开始导入"
+    },
+    "validation": {
+      "titleMin": "标题至少需要 2 个字符。",
+      "titleMax": "标题不能超过 50 个字符。"
+    }
+  },
+  "users": {
+    "title": "用户管理",
+    "description": "管理团队成员、角色权限与账号状态。",
+    "searchPlaceholder": "按用户名搜索...",
+    "createUser": "新建用户",
+    "mockLoading": "模拟加载",
+    "columns": {
+      "username": "用户名",
+      "email": "邮箱",
+      "phoneNumber": "手机号",
+      "status": "状态",
+      "role": "角色"
+    },
+    "statuses": {
+      "active": "正常",
+      "inactive": "未激活",
+      "invited": "已邀请",
+      "suspended": "已停用"
+    },
+    "roles": {
+      "superadmin": "超级管理员",
+      "admin": "管理员",
+      "manager": "经理",
+      "cashier": "收银员"
+    },
+    "form": {
+      "firstName": "名",
+      "lastName": "姓",
+      "username": "用户名",
+      "email": "邮箱地址",
+      "phoneNumber": "手机号",
+      "status": "状态",
+      "statusPlaceholder": "请选择状态",
+      "role": "角色",
+      "rolePlaceholder": "请选择角色",
+      "saveChanges": "保存更改"
+    },
+    "resourceDialog": {
+      "editTitle": "编辑用户",
+      "newTitle": "新建用户",
+      "editDescription": "编辑用户 {username}",
+      "newDescription": "创建一个新用户"
+    },
+    "deleteDialog": {
+      "title": "确认删除用户：{username}？",
+      "description": "你即将删除 ID 为 {id} 的用户，此操作无法撤销。",
+      "toastTitle": "已删除以下用户："
+    },
+    "inviteDialog": {
+      "trigger": "邀请用户",
+      "title": "邀请用户",
+      "description": "通过发送邮件邀请新成员加入你的团队，并为其分配相应的访问角色。",
+      "descriptionOptional": "备注说明（可选）",
+      "submit": "发送邀请"
+    },
+    "validation": {
+      "firstNameRequired": "请输入名。",
+      "lastNameRequired": "请输入姓。",
+      "usernameRequired": "请输入用户名。",
+      "emailRequired": "请输入邮箱地址。",
+      "emailInvalid": "请输入有效的邮箱地址。",
+      "phoneNumberRequired": "请输入手机号。"
+    }
+  },
+  "apps": {
+    "title": "应用集成",
+    "description": "连接并管理工作区的第三方应用集成。",
+    "searchPlaceholder": "搜索应用...",
+    "filter": {
+      "all": "全部应用",
+      "connected": "已连接",
+      "notConnected": "未连接"
+    },
+    "actions": {
+      "connect": "连接",
+      "connected": "已连接"
+    },
+    "toast": {
+      "connected": "已连接到 {name}",
+      "disconnected": "已断开与 {name} 的连接"
+    },
+    "empty": {
+      "title": "未找到匹配的应用",
+      "description": "请尝试调整搜索词或筛选条件。"
+    },
+    "items": {
+      "telegram": "连接 Telegram 以实现实时消息沟通。",
+      "notion": "轻松同步 Notion 页面，实现无缝协作。",
+      "figma": "在一处查看并协作处理 Figma 设计稿。",
+      "trello": "同步 Trello 看板卡片，简化项目管理。",
+      "slack": "集成 Slack 以提升团队沟通效率。",
+      "zoom": "直接从仪表盘发起和管理 Zoom 会议。",
+      "stripe": "轻松管理 Stripe 交易与收付款记录。",
+      "gmail": "便捷访问并处理 Gmail 邮件消息。",
+      "medium": "在仪表盘中浏览并分享 Medium 文章。",
+      "skype": "无缝连接 Skype 联系人与通话。",
+      "docker": "在仪表盘中轻松管理 Docker 容器。",
+      "github": "通过 GitHub 集成简化代码仓库管理。",
+      "gitlab": "通过 GitLab 集成高效管理研发项目。",
+      "discord": "连接 Discord 实现顺畅的团队社群交流。",
+      "whatsapp": "轻松集成 WhatsApp 以进行即时消息联络。"
+    }
+  },
+  "billing": {
+    "title": "方案与账单",
+    "description": "在此管理你的订阅方案与历史账单记录。",
+    "switchedToPlan": "已切换至 {title}",
+    "plans": {
+      "basic": "基础版",
+      "smallBusiness": "小型企业版",
+      "enterprise": "企业版"
+    },
+    "statuses": {
+      "paid": "已支付",
+      "unpaid": "待支付",
+      "overdue": "已逾期",
+      "cancelled": "已取消"
+    },
+    "history": {
+      "title": "账单记录",
+      "detail": "查看详情",
+      "columns": {
+        "id": "编号",
+        "amount": "金额",
+        "date": "账单日期",
+        "plan": "订阅方案",
+        "status": "状态",
+        "orderId": "订单号"
+      }
+    },
+    "transaction": {
+      "cardTitle": "账单卡 {cardNo}",
+      "lastUpdate": "最近更新",
+      "notes": "备注",
+      "invoiceNo": "发票编号 #{invoiceNo}"
+    }
+  },
+  "settings": {
+    "title": "系统设置",
+    "description": "管理你的工作区与个人偏好设置。",
+    "profile": {
+      "title": "个人资料",
+      "description": "这是其他用户在站点中看到的你的公开信息。",
+      "username": "用户名",
+      "usernameDescription": "这是你的公开显示名称，可以是真实姓名或昵称，每 30 天仅可修改一次。",
+      "email": "邮箱",
+      "emailPlaceholder": "请选择邮箱",
+      "emailDescription": "你可以在邮箱设置中管理已验证的邮箱地址。",
+      "bio": "个人简介",
+      "bioPlaceholder": "简单介绍一下你自己",
+      "bioDescription": "你可以使用 {'@'} 提及并关联其他用户或组织。",
+      "urls": "个人链接",
+      "urlsDescription": "添加你的网站、博客或社交媒体主页链接。",
+      "removeUrl": "移除链接",
+      "addUrl": "添加链接",
+      "submit": "更新资料",
+      "reset": "重置表单",
+      "validation": {
+        "usernameMin": "用户名至少需要 2 个字符。",
+        "usernameMax": "用户名不能超过 30 个字符。",
+        "emailRequired": "请选择一个用于展示的邮箱。",
+        "bioMin": "个人简介至少需要 4 个字符。",
+        "bioMax": "个人简介不能超过 160 个字符。",
+        "urlInvalid": "请输入有效的 URL 地址。"
+      }
+    },
+    "account": {
+      "title": "账户设置",
+      "description": "更新你的账户信息，并设置偏好语言与时区。",
+      "name": "姓名",
+      "namePlaceholder": "请输入你的姓名",
+      "nameDescription": "该名称将显示在你的个人资料和邮件通知中。",
+      "dob": "出生日期",
+      "pickDate": "选择日期",
+      "dobDescription": "出生日期将用于计算你的年龄。",
+      "language": "语言",
+      "selectLanguage": "选择语言...",
+      "searchLanguage": "搜索语言...",
+      "noLanguageFound": "未找到匹配的语言。",
+      "languageDescription": "设置仪表盘界面默认使用的显示语言。",
+      "submit": "更新账户",
+      "languages": {
+        "en": "英语 (English)",
+        "fr": "法语 (French)",
+        "de": "德语 (German)",
+        "es": "西班牙语 (Spanish)",
+        "pt": "葡萄牙语 (Portuguese)",
+        "ru": "俄语 (Russian)",
+        "ja": "日语 (Japanese)",
+        "ko": "韩语 (Korean)",
+        "zh": "中文"
+      },
+      "validation": {
+        "nameRequired": "此项为必填项。",
+        "nameMin": "姓名至少需要 2 个字符。",
+        "nameMax": "姓名不能超过 30 个字符。",
+        "dobRequired": "请选择有效的日期。",
+        "languageRequired": "请选择语言。"
+      }
+    },
+    "appearance": {
+      "title": "外观设置",
+      "description": "自定义应用的外观样式，支持在浅色与深色主题间切换。",
+      "font": "字体",
+      "fontPlaceholder": "选择字体",
+      "fontDescription": "设置仪表盘中使用的字体。",
+      "theme": "主题",
+      "themeDescription": "选择仪表盘的明暗主题。",
+      "submit": "保存偏好",
+      "validation": {
+        "themeRequired": "请选择一个主题。",
+        "fontRequired": "请选择一种字体。"
+      }
+    },
+    "notifications": {
+      "title": "通知设置",
+      "description": "配置你接收系统与邮件通知的方式。",
+      "notifyAbout": "通知范围",
+      "types": {
+        "all": "所有新消息",
+        "mentions": "私信与提及我的消息",
+        "none": "不接收通知"
+      },
+      "emailNotifications": "邮件通知",
+      "communication": {
+        "title": "沟通邮件",
+        "description": "接收与你的账户活动相关的邮件通知。"
+      },
+      "marketing": {
+        "title": "营销邮件",
+        "description": "接收有关新产品、新功能与活动资讯的邮件。"
+      },
+      "social": {
+        "title": "社交邮件",
+        "description": "接收好友请求、关注动态等社交提醒邮件。"
+      },
+      "security": {
+        "title": "安全邮件",
+        "description": "接收与账户安全及登录活动相关的重要邮件。"
+      },
+      "mobile": {
+        "title": "为移动设备使用单独的通知设置",
+        "descriptionPrefix": "你可以在",
+        "linkText": "移动设置",
+        "descriptionSuffix": "页面中管理移动端通知。"
+      },
+      "submit": "更新通知设置",
+      "validation": {
+        "typeRequired": "请选择一种通知类型。"
+      }
+    },
+    "display": {
+      "title": "显示设置",
+      "description": "开启或关闭各项模块，控制应用内显示的内容。",
+      "sidebar": "侧边栏",
+      "sidebarDescription": "选择希望在侧边栏中展示的菜单项。",
+      "items": {
+        "recents": "最近访问",
+        "home": "首页",
+        "applications": "应用程序",
+        "desktop": "桌面",
+        "downloads": "下载",
+        "documents": "文档"
+      },
+      "submit": "更新显示设置",
+      "validation": {
+        "itemsRequired": "请至少选择一项。"
+      }
+    }
+  },
+  "auth": {
+    "orContinueWith": "或使用以下方式继续",
+    "termsOfService": "服务条款",
+    "privacyPolicy": "隐私政策",
+    "agreementAnd": "和",
+    "signIn": {
+      "title": "登录",
+      "description": "请输入你的邮箱和密码以登录账户。",
+      "noAccount": "还没有账号？",
+      "agreementPrefix": "点击登录即表示你同意我们的"
+    },
+    "signUp": {
+      "title": "注册",
+      "description": "请输入你的邮箱和密码以创建新账户。",
+      "hasAccount": "已有账号？",
+      "firstName": "名",
+      "lastName": "姓",
+      "confirmPassword": "确认密码",
+      "submit": "创建账户",
+      "agreementPrefix": "创建账户即表示你同意我们的",
+      "submittedToast": "已提交 {email} 的注册申请（演示表单，尚未连接后端）。",
+      "validation": {
+        "firstNameRequired": "请输入名。",
+        "lastNameRequired": "请输入姓。",
+        "emailInvalid": "请输入有效的邮箱地址。",
+        "passwordMin": "密码长度至少为 6 位。",
+        "confirmPasswordRequired": "请再次输入密码以确认。",
+        "passwordsMismatch": "两次输入的密码不一致。"
+      }
+    },
+    "forgotPassword": {
+      "title": "忘记密码",
+      "description": "请输入你的注册邮箱，我们将向你发送重置密码的链接。",
+      "noAccount": "还没有账号？",
+      "signUp": "立即注册。"
+    },
+    "otp": {
+      "title": "双重身份验证",
+      "description": "请输入验证码，我们已将验证码发送至你的邮箱。",
+      "verify": "验证",
+      "notReceived": "没有收到验证码？",
+      "resend": "重新发送验证码。",
+      "enteredToast": "已输入验证码：{code}",
+      "verifiedToast": "验证码校验通过：{code}",
+      "resentToast": "新的验证码已发送至你的邮箱。"
+    }
+  },
+  "errors": {
+    "401": {
+      "subtitle": "未授权访问",
+      "description": "你没有权限访问此页面，请先登录或联系管理员。"
+    },
+    "403": {
+      "subtitle": "禁止访问",
+      "description": "你没有访问该资源的权限。"
+    },
+    "404": {
+      "subtitle": "页面未找到",
+      "description": "你访问的页面可能已被移除、更名或暂时不可用。"
+    },
+    "500": {
+      "subtitle": "服务器内部错误",
+      "description": "服务器遇到了意外情况，暂时无法完成你的请求。"
+    },
+    "503": {
+      "subtitle": "服务暂不可用",
+      "description": "服务器正在维护或负载过高，暂时无法处理你的请求。"
+    }
+  },
+  "helpCenter": {
+    "title": "帮助中心",
+    "description": "查看文档、社区交流渠道与技术支持资源。",
+    "alertTitle": "提示",
+    "alertDescription": "你可以在帮助中心找到常见问题的解答与社区支持。",
+    "channels": {
+      "github": {
+        "title": "GitHub",
+        "description": "Shadcn Vue Admin 的全部源代码均已在 GitHub 开源。"
+      },
+      "discussions": {
+        "title": "GitHub Discussions",
+        "description": "加入社区提问、分享你的项目并参与功能讨论。"
+      },
+      "bilibili": {
+        "title": "Bilibili",
+        "description": "在 Bilibili 观看视频教程与项目更新动态。"
+      }
+    }
+  },
+  "propComponents": {
+    "title": "扩展组件",
+    "description": "基于 shadcn-vue 的扩展组件集合。",
+    "docs": "文档",
+    "moreComponents": "在 kit.prop.show 查看更多组件",
+    "items": {
+      "copy": {
+        "title": "Copy 复制按钮",
+        "description": "一键复制按钮组件，支持自定义样式和提示文案。"
+      },
+      "fullScreenDialog": {
+        "title": "Full Screen Dialog 全屏弹窗",
+        "description": "适用于专注工作流和富内容展示的全屏模态对话框组件。"
+      },
+      "inlineTip": {
+        "title": "Inline Tip 行内提示",
+        "description": "用于展示不同语义类型的轻量级行内提示组件。"
+      },
+      "statusBadge": {
+        "title": "Status Badge 状态徽章",
+        "description": "支持语义化配色变体的紧凑型状态指示徽章。"
+      }
+    }
+  },
   "premium": {
     "premium": "会员计划",
     "UpgradeNow": "现在升级"
@@ -31,7 +698,15 @@
     },
     "evaluation": {
       "title": "评价",
-      "subtitle": "这些评价都是模拟数据，并非实际数据"
+      "subtitle": "这些评价都是模拟数据，并非实际数据",
+      "reviews": {
+        "jack": "我从未见过这么惊艳的模板，体验非常出色，我很喜欢！",
+        "jill": "简直让人惊叹，细节打磨得非常到位。",
+        "john": "设计简洁又现代，开箱即用，非常满意！",
+        "jane": "架构清晰，组件质感一流，二次开发体验非常顺滑。",
+        "jenny": "帮我们团队省去了数周的后台基础搭建时间。",
+        "james": "速度快、技术栈新、定制自由度高，强烈推荐！"
+      }
     },
     "setup": {
       "title": "快速开始",

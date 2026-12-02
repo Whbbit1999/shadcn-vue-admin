@@ -3,6 +3,7 @@ import type { RowData } from '@tanstack/vue-table'
 import { h } from 'vue'
 
 import { Checkbox } from '@/components/ui/checkbox'
+import { i18n } from '@/plugins/i18n'
 
 import type { DataTableColumnDef } from './table'
 
@@ -22,12 +23,12 @@ export function createSelectColumn<T extends RowData>(): DataTableColumnDef<T> {
     header: ({ table }) => h(Checkbox, {
       'modelValue': table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && 'indeterminate'),
       'onUpdate:modelValue': value => table.toggleAllPageRowsSelected(!!value),
-      'ariaLabel': 'Select all',
+      'ariaLabel': i18n.global.t('table.selectAll'),
     }),
     cell: ({ row }) => h(Checkbox, {
       'modelValue': row.getIsSelected(),
       'onUpdate:modelValue': value => row.toggleSelected(!!value),
-      'ariaLabel': 'Select row',
+      'ariaLabel': i18n.global.t('table.selectRow'),
     }),
     enableSorting: false,
     enableHiding: false,

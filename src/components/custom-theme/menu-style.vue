@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ChevronRightIcon, LayoutListIcon } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 
 import type { NavigationMode } from '@/stores/sidebar-config'
 
@@ -10,24 +11,25 @@ import { useSidebarConfigStore } from '@/stores/sidebar-config'
 
 const sidebarConfigStore = useSidebarConfigStore()
 const { navigationMode } = storeToRefs(sidebarConfigStore)
+const { t } = useI18n()
 
 const menuStyles: Array<{
   value: NavigationMode
-  label: string
+  labelKey: string
   icon: any
-  description: string
+  descriptionKey: string
 }> = [
   {
     value: 'collapsible',
-    label: 'Collapsible',
+    labelKey: 'theme.menuStyles.collapsible',
     icon: LayoutListIcon,
-    description: 'Traditional collapsible menu',
+    descriptionKey: 'theme.menuStyles.collapsibleDescription',
   },
   {
     value: 'vercel',
-    label: 'Vercel Style',
+    labelKey: 'theme.menuStyles.vercel',
     icon: ChevronRightIcon,
-    description: 'Click to navigate to the next level',
+    descriptionKey: 'theme.menuStyles.vercelDescription',
   },
 ]
 
@@ -39,7 +41,7 @@ function handleMenuStyleChange(style: NavigationMode) {
 <template>
   <div class="space-y-1.5 pt-6">
     <Label for="menu-style" class="text-xs">
-      Menu Style
+      {{ t('theme.menuStyle') }}
     </Label>
     <div class="grid grid-cols-2 gap-2 py-1.5">
       <Button
@@ -48,11 +50,11 @@ function handleMenuStyleChange(style: NavigationMode) {
         variant="outline"
         class="justify-center h-8 px-3"
         :class="navigationMode === style.value ? 'border-foreground border-2' : ''"
-        :title="style.description"
+        :title="t(style.descriptionKey)"
         @click="handleMenuStyleChange(style.value)"
       >
         <component :is="style.icon" class="w-4 h-4" />
-        {{ style.label }}
+        {{ t(style.labelKey) }}
       </Button>
     </div>
   </div>

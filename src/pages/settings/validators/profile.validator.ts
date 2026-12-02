@@ -1,26 +1,28 @@
 import { z } from 'zod'
 
+import { i18n } from '@/plugins/i18n'
+
 export const profileValidator = z.object({
   username: z
     .string()
     .min(2, {
-      error: 'Username must be at least 2 characters.',
+      error: () => i18n.global.t('settings.profile.validation.usernameMin'),
     })
     .max(30, {
-      error: 'Username must not be longer than 30 characters.',
+      error: () => i18n.global.t('settings.profile.validation.usernameMax'),
     }),
   email: z
     .email({
-      error: 'Please select an email to display.',
+      error: () => i18n.global.t('settings.profile.validation.emailRequired'),
     }),
   bio: z
     .string()
-    .max(160, { error: 'Bio must not be longer than 160 characters.' })
-    .min(4, { error: 'Bio must be at least 2 characters.' }),
+    .max(160, { error: () => i18n.global.t('settings.profile.validation.bioMax') })
+    .min(4, { error: () => i18n.global.t('settings.profile.validation.bioMin') }),
   urls: z
     .array(
       z.object({
-        value: z.url({ error: 'Please enter a valid URL.' }),
+        value: z.url({ error: () => i18n.global.t('settings.profile.validation.urlInvalid') }),
       }),
     )
     .optional(),

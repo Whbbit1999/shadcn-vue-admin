@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { VisArea, VisAxis, VisLine, VisXYContainer } from '@unovis/vue'
 import { computed, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+import type { ChartConfig } from '@/components/ui/chart'
 
 import {
   Card,
@@ -27,7 +30,22 @@ import {
 
 import type { OverviewChartData } from './overview-chart.data'
 
-import { chartConfig, chartData, overviewChartSvgDefs } from './overview-chart.data'
+import { chartConfig as baseChartConfig, chartData, overviewChartSvgDefs } from './overview-chart.data'
+
+const { locale, t } = useI18n()
+
+const dateLocale = computed(() => locale.value === 'zh' ? 'zh-CN' : 'en-US')
+
+const localizedChartConfig = computed<ChartConfig>(() => ({
+  mobile: {
+    ...baseChartConfig.mobile,
+    label: t('dashboard.chart.mobile'),
+  },
+  desktop: {
+    ...baseChartConfig.desktop,
+    label: t('dashboard.chart.desktop'),
+  },
+}))
 
 const timeRange = shallowRef('90d')
 const filterRange = computed(() => {
@@ -47,43 +65,50 @@ const filterRange = computed(() => {
   })
 })
 
+function formatChartDate(d: number | Date) {
+  return new Date(d).toLocaleDateString(dateLocale.value, {
+    month: 'short',
+    day: 'numeric',
+  })
+}
+
 // Hoisted out of the template: vue-tsc (3.3.13) mis-emits `.value` for identifiers
 // indexed inline inside template prop expressions.
-const lineColor = (_d: OverviewChartData, i: number) => [chartConfig.mobile.color, chartConfig.desktop.color][i]
-const crosshairColor = (_d: OverviewChartData, i: number) => [chartConfig.mobile.color, chartConfig.desktop.color][i % 2]
+const lineColor = (_d: OverviewChartData, i: number) => [baseChartConfig.mobile.color, baseChartConfig.desktop.color][i]
+const crosshairColor = (_d: OverviewChartData, i: number) => [baseChartConfig.mobile.color, baseChartConfig.desktop.color][i % 2]
 </script>
 
 <template>
   <Card class="pt-0">
     <CardHeader class="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
       <div class="grid flex-1 gap-1">
-        <CardTitle>Area Chart - Interactive</CardTitle>
+        <CardTitle>{{ t('dashboard.chart.title') }}</CardTitle>
         <CardDescription>
-          Showing total visitors for the last 3 months
+          {{ t('dashboard.chart.description') }}
         </CardDescription>
       </div>
       <Select v-model="timeRange">
         <SelectTrigger
           class="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
-          aria-label="Select a value"
+          :aria-label="t('dashboard.chart.selectRange')"
         >
-          <SelectValue placeholder="Last 3 months" />
+          <SelectValue :placeholder="t('dashboard.chart.last3Months')" />
         </SelectTrigger>
         <SelectContent class="rounded-xl">
           <SelectItem value="90d" class="rounded-lg">
-            Last 3 months
+            {{ t('dashboard.chart.last3Months') }}
           </SelectItem>
           <SelectItem value="30d" class="rounded-lg">
-            Last 30 days
+            {{ t('dashboard.chart.last30Days') }}
           </SelectItem>
           <SelectItem value="7d" class="rounded-lg">
-            Last 7 days
+            {{ t('dashboard.chart.last7Days') }}
           </SelectItem>
         </SelectContent>
       </Select>
     </CardHeader>
     <CardContent class="px-2 pt-4 sm:px-6 sm:pt-6 pb-4">
-      <ChartContainer :config="chartConfig" class="aspect-auto h-[250px] w-full" :cursor="false">
+      <ChartContainer :key="locale" :config="localizedChartConfig" class="aspect-auto h-[250px] w-full" :cursor="false">
         <VisXYContainer
           :data="filterRange"
           :svg-defs="overviewChartSvgDefs"
@@ -109,13 +134,7 @@ const crosshairColor = (_d: OverviewChartData, i: number) => [chartConfig.mobile
             :domain-line="false"
             :grid-line="false"
             :num-ticks="6"
-            :tick-format="(d: number, _index: number) => {
-              const date = new Date(d)
-              return date.toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-              })
-            }"
+            :tick-format="(d: number, _index: number) => formatChartDate(d)"
           />
           <VisAxis
             type="y"
@@ -125,13 +144,8 @@ const crosshairColor = (_d: OverviewChartData, i: number) => [chartConfig.mobile
           />
           <ChartTooltip />
           <ChartCrosshair
-            :template="componentToString(chartConfig, ChartTooltipContent, {
-              labelFormatter: (d) => {
-                return new Date(d).toLocaleDateString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                })
-              },
+            :template="componentToString(localizedChartConfig, ChartTooltipContent, {
+              labelFormatter: (d) => formatChartDate(d),
             })"
             :color="crosshairColor"
           />

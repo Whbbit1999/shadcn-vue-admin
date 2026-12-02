@@ -4,27 +4,14 @@ import type { AcceptableValue } from 'reka-ui'
 import { Icon } from '@iconify/vue'
 import { useI18n } from 'vue-i18n'
 
-import type { Language } from '@/plugins/i18n'
-
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { appLocale, DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@/plugins/i18n'
+import { LOCALE_OPTIONS, setAppLocale } from '@/plugins/i18n'
 
-const { locale } = useI18n()
-
-function setDefaultLanguage() {
-  locale.value = DEFAULT_LOCALE
-  appLocale.value = DEFAULT_LOCALE
-}
+const { locale, t } = useI18n()
 
 function handleLocaleChange(val: AcceptableValue) {
-  if (typeof val !== 'string' || !SUPPORTED_LOCALES.has(val as Language)) {
-    setDefaultLanguage()
-    return
-  }
-
-  locale.value = val as Language
-  appLocale.value = val as Language
+  setAppLocale(val)
 }
 </script>
 
@@ -34,25 +21,25 @@ function handleLocaleChange(val: AcceptableValue) {
       <Button
         variant="outline"
         size="icon-sm"
-        aria-label="Change language"
-        title="Change language"
+        :aria-label="t('language.changeLanguage')"
+        :title="t('language.changeLanguage')"
       >
         <Icon icon="mdi:translate" />
-        <span class="sr-only">Change language</span>
+        <span class="sr-only">{{ t('language.changeLanguage') }}</span>
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
       <DropdownMenuRadioGroup
-        v-model="locale"
+        :model-value="locale"
         @update:model-value="handleLocaleChange"
       >
-        <DropdownMenuRadioItem value="en">
-          <Icon icon="flag:us-4x3" />
-          <span>English</span>
-        </DropdownMenuRadioItem>
-        <DropdownMenuRadioItem value="zh">
-          <Icon icon="flag:cn-4x3" />
-          <span>中文</span>
+        <DropdownMenuRadioItem
+          v-for="option in LOCALE_OPTIONS"
+          :key="option.value"
+          :value="option.value"
+        >
+          <Icon :icon="option.icon" />
+          <span>{{ option.label }}</span>
         </DropdownMenuRadioItem>
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>

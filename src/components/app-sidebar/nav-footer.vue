@@ -63,7 +63,7 @@ const { isMobile } = useSidebar()
           <DropdownMenuGroup>
             <DropdownMenuItem @click="$router.push('/billing/')">
               <SparklesIcon />
-              Upgrade to Pro
+              {{ $t('sidebar.upgradeToPro') }}
             </DropdownMenuItem>
           </DropdownMenuGroup>
 
@@ -71,7 +71,7 @@ const { isMobile } = useSidebar()
           <DropdownMenuGroup>
             <DropdownMenuItem @click="$router.push('/billing?type=billing')">
               <CreditCardIcon />
-              Billing
+              {{ $t('sidebar.billing') }}
             </DropdownMenuItem>
           </DropdownMenuGroup>
 
@@ -79,15 +79,15 @@ const { isMobile } = useSidebar()
           <DropdownMenuGroup>
             <DropdownMenuItem @click="$router.push('/settings/')">
               <UserRoundCogIcon />
-              Profile
+              {{ $t('sidebar.profile') }}
             </DropdownMenuItem>
             <DropdownMenuItem @click="$router.push('/settings/account')">
               <BadgeCheckIcon />
-              Account
+              {{ $t('sidebar.account') }}
             </DropdownMenuItem>
             <DropdownMenuItem @click="$router.push('/settings/notifications')">
               <BellIcon />
-              Notifications
+              {{ $t('sidebar.notifications') }}
             </DropdownMenuItem>
           </DropdownMenuGroup>
 

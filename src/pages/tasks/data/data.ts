@@ -3,60 +3,60 @@ import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, CircleCheckIcon, CircleHelp
 export const labels = [
   {
     value: 'bug',
-    label: 'Bug',
+    labelKey: 'tasks.labels.bug',
   },
   {
     value: 'feature',
-    label: 'Feature',
+    labelKey: 'tasks.labels.feature',
   },
   {
     value: 'documentation',
-    label: 'Documentation',
+    labelKey: 'tasks.labels.documentation',
   },
-]
+] as const
 
 export const statuses = [
   {
     value: 'backlog',
-    label: 'Backlog',
+    labelKey: 'tasks.statuses.backlog',
     icon: CircleHelpIcon,
   },
   {
     value: 'todo',
-    label: 'Todo',
+    labelKey: 'tasks.statuses.todo',
     icon: CircleIcon,
   },
   {
     value: 'in progress',
-    label: 'In Progress',
+    labelKey: 'tasks.statuses.inProgress',
     icon: TimerOffIcon,
   },
   {
     value: 'done',
-    label: 'Done',
+    labelKey: 'tasks.statuses.done',
     icon: CircleCheckIcon,
   },
   {
     value: 'canceled',
-    label: 'Canceled',
+    labelKey: 'tasks.statuses.canceled',
     icon: CirclePlusIcon,
   },
-]
+] as const
 
 export const priorities = [
   {
     value: 'low',
-    label: 'Low',
+    labelKey: 'tasks.priorities.low',
     icon: ArrowDownIcon,
   },
   {
     value: 'medium',
-    label: 'Medium',
+    labelKey: 'tasks.priorities.medium',
     icon: ArrowRightIcon,
   },
   {
     value: 'high',
-    label: 'High',
+    labelKey: 'tasks.priorities.high',
     icon: ArrowUpIcon,
   },
-]
+] as const

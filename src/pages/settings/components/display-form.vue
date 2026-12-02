@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
 import { h } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
 import { Button } from '@/components/ui/button'
@@ -10,31 +11,15 @@ import { FormItem } from '@/components/ui/form'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 
+const { t } = useI18n()
+
 const items = [
-  {
-    id: 'recents',
-    label: 'Recents',
-  },
-  {
-    id: 'home',
-    label: 'Home',
-  },
-  {
-    id: 'applications',
-    label: 'Applications',
-  },
-  {
-    id: 'desktop',
-    label: 'Desktop',
-  },
-  {
-    id: 'downloads',
-    label: 'Downloads',
-  },
-  {
-    id: 'documents',
-    label: 'Documents',
-  },
+  { id: 'recents', labelKey: 'settings.display.items.recents' },
+  { id: 'home', labelKey: 'settings.display.items.home' },
+  { id: 'applications', labelKey: 'settings.display.items.applications' },
+  { id: 'desktop', labelKey: 'settings.display.items.desktop' },
+  { id: 'downloads', labelKey: 'settings.display.items.downloads' },
+  { id: 'documents', labelKey: 'settings.display.items.documents' },
 ] as const
 
 const form = useForm({
@@ -42,7 +27,7 @@ const form = useForm({
     items: ['recents', 'home'] as string[],
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
+    toast(t('common.submittedValues'), {
       description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(value, null, 2))),
     })
   },
@@ -52,10 +37,10 @@ const form = useForm({
 <template>
   <div>
     <h3 class="text-lg font-medium">
-      Display
+      {{ t('settings.display.title') }}
     </h3>
     <p class="text-sm text-muted-foreground">
-      Turn items on or off to control what's displayed in the app.
+      {{ t('settings.display.description') }}
     </p>
   </div>
   <Separator class="my-4" />
@@ -65,10 +50,10 @@ const form = useForm({
         <FormItem>
           <div class="mb-4">
             <Label class="text-base">
-              Sidebar
+              {{ t('settings.display.sidebar') }}
             </Label>
             <FieldDescription>
-              Select the items you want to display in the sidebar.
+              {{ t('settings.display.sidebarDescription') }}
             </FieldDescription>
           </div>
 
@@ -83,7 +68,7 @@ const form = useForm({
                 }"
               />
               <Label :for="`display-item-${item.id}`" class="font-normal">
-                {{ item.label }}
+                {{ t(item.labelKey) }}
               </Label>
             </FormItem>
           </div>
@@ -94,7 +79,7 @@ const form = useForm({
 
     <div class="flex justify-start mt-4">
       <Button type="submit">
-        Update display
+        {{ t('settings.display.submit') }}
       </Button>
     </div>
   </form>

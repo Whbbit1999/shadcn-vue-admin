@@ -14,17 +14,17 @@ const teams: Team[] = [
   {
     name: 'Acme Inc',
     logo: GalleryVerticalEndIcon,
-    plan: 'Enterprise',
+    plan: 'sidebar.plans.enterprise',
   },
   {
     name: 'Acme Corp.',
     logo: AudioWaveformIcon,
-    plan: 'Startup',
+    plan: 'sidebar.plans.startup',
   },
   {
     name: 'Evil Corp.',
     logo: CommandIcon,
-    plan: 'Free',
+    plan: 'sidebar.plans.free',
   },
 ]
 

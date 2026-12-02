@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { h } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
 import { ModalClose, ModalDescription, ModalFooter, ModalHeader, ModalTitle } from '@/components/prop-ui/modal'
@@ -15,8 +16,10 @@ const emits = defineEmits<{
   close: []
 }>()
 
+const { t } = useI18n()
+
 function handleRemove() {
-  toast('The following user has been deleted:', {
+  toast(t('users.deleteDialog.toastTitle'), {
     description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(user, null, 2))),
   })
 
@@ -28,24 +31,24 @@ function handleRemove() {
   <div>
     <ModalHeader>
       <ModalTitle>
-        Delete this user: {{ user.username }} ?
+        {{ t('users.deleteDialog.title', { username: user.username }) }}
       </ModalTitle>
 
       <ModalDescription>
-        You are about to delete a user with the ID {{ user.id }}. This action cannot be undone.
+        {{ t('users.deleteDialog.description', { id: user.id }) }}
       </ModalDescription>
     </ModalHeader>
 
     <ModalFooter>
       <ModalClose as-child>
         <Button variant="outline">
-          Cancel
+          {{ t('common.cancel') }}
         </Button>
       </ModalClose>
 
       <ModalClose as-child>
         <Button variant="destructive" @click="handleRemove">
-          Delete
+          {{ t('common.delete') }}
         </Button>
       </ModalClose>
     </ModalFooter>

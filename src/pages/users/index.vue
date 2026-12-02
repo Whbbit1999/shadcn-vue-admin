@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { LoaderIcon } from '@lucide/vue'
-import { shallowRef } from 'vue'
+import { computed, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import type { DataTableToolbarFilter } from '@/components/data-table'
 
@@ -14,12 +15,21 @@ import UserInvite from './components/user-invite.vue'
 import { callTypes, userTypes } from './data/data'
 import { users } from './data/users'
 
+const { t } = useI18n()
 const loading = shallowRef(false)
 
-const filters = [
-  { column: 'status', title: 'Status', options: callTypes },
-  { column: 'role', title: 'Role', options: userTypes },
-] satisfies DataTableToolbarFilter[]
+const filters = computed<DataTableToolbarFilter[]>(() => [
+  {
+    column: 'status',
+    title: t('users.columns.status'),
+    options: callTypes.map(item => ({ ...item, label: t(item.labelKey) })),
+  },
+  {
+    column: 'role',
+    title: t('users.columns.role'),
+    options: userTypes.map(item => ({ ...item, label: t(item.labelKey) })),
+  },
+])
 
 function mockLoading() {
   loading.value = true
@@ -31,15 +41,15 @@ function mockLoading() {
 
 <template>
   <BasicPage
-    title="Users"
-    description="Manage team members, roles, and account statuses."
+    :title="t('users.title')"
+    :description="t('users.description')"
     sticky
   >
     <template #actions>
       <UserInvite />
       <UserCreate />
       <Button variant="outline" @click="mockLoading">
-        <LoaderIcon />Mock Loading
+        <LoaderIcon />{{ t('users.mockLoading') }}
       </Button>
     </template>
     <DataTable :loading :data="users" :columns="columns">
@@ -48,7 +58,7 @@ function mockLoading() {
           :table="table"
           :filters="filters"
           search-column="username"
-          search-placeholder="Filter users by username..."
+          :search-placeholder="t('users.searchPlaceholder')"
         />
       </template>
     </DataTable>

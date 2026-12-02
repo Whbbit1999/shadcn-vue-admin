@@ -1,13 +1,19 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import Error from '@/components/custom-error.vue'
+
+import { resolveErrorPage } from './errors/data/error-pages'
+
+const errorPage = computed(() => resolveErrorPage('404'))
 </script>
 
 <template>
   <div class="flex items-center justify-center h-screen">
     <Error
-      :code="404"
-      subtitle="Page Not Found"
-      error="The page you are looking for might have been removed, had its name changed, or is temporarily unavailable."
+      :code="errorPage.code"
+      :subtitle="errorPage.subtitle"
+      :error="errorPage.error"
     />
   </div>
 </template>

@@ -1,24 +1,26 @@
 import { z } from 'zod'
 
+import { i18n } from '@/plugins/i18n'
+
 export const accountValidator = z.object({
   name: z
     .string({
-      error: 'Required.',
+      error: () => i18n.global.t('settings.account.validation.nameRequired'),
     })
     .min(2, {
-      error: 'Name must be at least 2 characters.',
+      error: () => i18n.global.t('settings.account.validation.nameMin'),
     })
     .max(30, {
-      error: 'Name must not be longer than 30 characters.',
+      error: () => i18n.global.t('settings.account.validation.nameMax'),
     }),
   dob: z
     .iso
     .datetime()
     .optional()
-    .refine(date => date !== undefined, 'Please select a valid date.'),
+    .refine(date => date !== undefined, { error: () => i18n.global.t('settings.account.validation.dobRequired') }),
   language: z
     .string()
-    .min(1, 'Please select a language.'),
+    .min(1, { error: () => i18n.global.t('settings.account.validation.languageRequired') }),
 })
 
 export type AccountValidator = z.infer<typeof accountValidator>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import { Button } from '@/components/ui/button'
 import { FieldDescription, FieldError } from '@/components/ui/field'
 import { FormItem } from '@/components/ui/form'
@@ -10,6 +12,8 @@ import { Spinner } from '@/components/ui/spinner'
 import { useSystemConfig } from '@/composables/use-system-config'
 
 import { appearanceValidator } from '../validators/appearance.validator'
+
+const { t } = useI18n()
 
 const KEY = 'appearance_config'
 const DESCRIPTION = 'Customize the appearance of the app. Automatically switch between day and night themes.'
@@ -29,10 +33,10 @@ const { isGetting, isPending, form } = useSystemConfig({
 <template>
   <div>
     <h3 class="text-lg font-medium">
-      Appearance
+      {{ t('settings.appearance.title') }}
     </h3>
     <p class="text-sm text-muted-foreground">
-      Customize the appearance of the app. Automatically switch between day and night themes.
+      {{ t('settings.appearance.description') }}
     </p>
   </div>
   <Separator class="my-4" />
@@ -40,7 +44,7 @@ const { isGetting, isPending, form } = useSystemConfig({
   <div v-if="isGetting">
     <Button variant="secondary" disabled size="sm">
       <Spinner />
-      Please wait
+      {{ t('common.pleaseWait') }}
     </Button>
   </div>
 
@@ -49,7 +53,7 @@ const { isGetting, isPending, form } = useSystemConfig({
       <template #default="{ field, state }">
         <FormItem>
           <Label for="appearance-font" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Font
+            {{ t('settings.appearance.font') }}
           </Label>
           <Select
             :model-value="field.state.value"
@@ -59,7 +63,7 @@ const { isGetting, isPending, form } = useSystemConfig({
             }"
           >
             <SelectTrigger id="appearance-font">
-              <SelectValue placeholder="Select a font" />
+              <SelectValue :placeholder="t('settings.appearance.fontPlaceholder')" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -70,13 +74,13 @@ const { isGetting, isPending, form } = useSystemConfig({
                   Manrope
                 </SelectItem>
                 <SelectItem value="system">
-                  System
+                  {{ t('theme.modes.system') }}
                 </SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
           <FieldDescription>
-            Set the font you want to use in the dashboard.
+            {{ t('settings.appearance.fontDescription') }}
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
         </FormItem>
@@ -87,10 +91,10 @@ const { isGetting, isPending, form } = useSystemConfig({
       <template #default="{ field, state }">
         <FormItem class="space-y-1">
           <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Theme
+            {{ t('settings.appearance.theme') }}
           </Label>
           <FieldDescription>
-            Select the theme for the dashboard.
+            {{ t('settings.appearance.themeDescription') }}
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
 
@@ -122,7 +126,7 @@ const { isGetting, isPending, form } = useSystemConfig({
                   </div>
                 </div>
                 <span class="block w-full p-2 font-normal text-center">
-                  Light
+                  {{ t('theme.modes.light') }}
                 </span>
               </Label>
             </FormItem>
@@ -144,7 +148,7 @@ const { isGetting, isPending, form } = useSystemConfig({
                   </div>
                 </div>
                 <span class="block w-full p-2 font-normal text-center">
-                  Dark
+                  {{ t('theme.modes.dark') }}
                 </span>
               </Label>
             </FormItem>
@@ -156,7 +160,7 @@ const { isGetting, isPending, form } = useSystemConfig({
     <div class="flex justify-start">
       <Button type="submit" :disabled="isPending">
         <Spinner v-if="isPending" size="sm" />
-        Update preferences
+        {{ t('settings.appearance.submit') }}
       </Button>
     </div>
   </form>

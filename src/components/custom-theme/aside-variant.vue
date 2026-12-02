@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 
 import type { SidebarProps } from '@/components/ui/sidebar'
 
@@ -8,17 +9,19 @@ import { useSidebarConfigStore } from '@/stores/sidebar-config'
 
 const sidebarConfigStore = useSidebarConfigStore()
 const { asideVariant } = storeToRefs(sidebarConfigStore)
+const { t } = useI18n()
+
 const variants = [
-  { value: 'sidebar', label: 'Sidebar' },
-  { value: 'inset', label: 'Inset' },
-  { value: 'floating', label: 'Floating' },
-] satisfies { value: SidebarProps['variant'], label: string }[]
+  { value: 'sidebar', labelKey: 'theme.asideVariants.sidebar' },
+  { value: 'inset', labelKey: 'theme.asideVariants.inset' },
+  { value: 'floating', labelKey: 'theme.asideVariants.floating' },
+] satisfies { value: SidebarProps['variant'], labelKey: string }[]
 </script>
 
 <template>
   <div class="space-y-1.5 pt-6">
     <div id="aside-variant-label" class="text-xs font-medium">
-      Aside Variant
+      {{ t('theme.asideVariant') }}
     </div>
     <div role="group" aria-labelledby="aside-variant-label" class="grid grid-cols-3 gap-2 py-1.5">
       <Button
@@ -30,7 +33,7 @@ const variants = [
         :aria-pressed="asideVariant === variant.value"
         @click="sidebarConfigStore.setAsideVariant(variant.value)"
       >
-        {{ variant.label }}
+        {{ t(variant.labelKey) }}
       </Button>
     </div>
   </div>

@@ -4,19 +4,22 @@ import type { Component } from 'vue'
 
 import { MoonIcon, SunIcon, SunMoonIcon } from '@lucide/vue'
 import { useColorMode } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
 
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 
 const mode = useColorMode()
+const { t } = useI18n()
 
 const colorModes: {
   colorMode: BasicColorSchema
+  labelKey: string
   icon: Component
 }[] = [
-  { colorMode: 'light', icon: SunIcon },
-  { colorMode: 'dark', icon: MoonIcon },
-  { colorMode: 'auto', icon: SunMoonIcon },
+  { colorMode: 'light', labelKey: 'theme.modes.light', icon: SunIcon },
+  { colorMode: 'dark', labelKey: 'theme.modes.dark', icon: MoonIcon },
+  { colorMode: 'auto', labelKey: 'theme.modes.system', icon: SunMoonIcon },
 ]
 
 function setColorMode(colorMode: BasicColorSchema) {
@@ -27,7 +30,7 @@ function setColorMode(colorMode: BasicColorSchema) {
 <template>
   <div class="space-y-1.5 pt-6">
     <Label for="radius" class="text-xs">
-      Color Mode
+      {{ t('theme.colorMode') }}
     </Label>
     <div class="grid grid-cols-3 gap-2 py-1.5">
       <Button
@@ -38,7 +41,7 @@ function setColorMode(colorMode: BasicColorSchema) {
         @click="setColorMode(item.colorMode)"
       >
         <component :is="item.icon" />
-        <span class="text-xs">{{ item.colorMode }}</span>
+        <span class="text-xs">{{ t(item.labelKey) }}</span>
       </Button>
     </div>
   </div>

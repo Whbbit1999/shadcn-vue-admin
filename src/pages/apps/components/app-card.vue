@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
@@ -9,6 +11,8 @@ defineProps<{ app: IApp }>()
 const emits = defineEmits<{
   toggleConnect: [name: string]
 }>()
+
+const { t, te } = useI18n()
 </script>
 
 <template>
@@ -25,7 +29,7 @@ const emits = defineEmits<{
           size="sm"
           @click="emits('toggleConnect', app.name)"
         >
-          {{ app.connected ? 'Connected' : 'Connect' }}
+          {{ app.connected ? t('apps.actions.connected') : t('apps.actions.connect') }}
         </Button>
       </div>
     </CardHeader>
@@ -34,7 +38,7 @@ const emits = defineEmits<{
         {{ app.name }}
       </CardTitle>
       <CardDescription class="mt-2">
-        {{ app.desc }}
+        {{ te(app.desc) ? t(app.desc) : app.desc }}
       </CardDescription>
     </CardContent>
   </Card>

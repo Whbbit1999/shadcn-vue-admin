@@ -49,16 +49,16 @@ function handleClearSelection() {
             variant="outline"
             size="icon"
             class="size-6 rounded-full"
-            aria-label="Clear selection"
-            title="Clear selection (Escape)"
+            :aria-label="$t('table.clearSelection')"
+            :title="$t('table.clearSelectionShortcut')"
             @click="handleClearSelection"
           >
             <XIcon />
-            <span class="sr-only">Clear selection</span>
+            <span class="sr-only">{{ $t('table.clearSelection') }}</span>
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Clear selection (Escape)</p>
+          <p>{{ $t('table.clearSelectionShortcut') }}</p>
         </TooltipContent>
       </Tooltip>
 
@@ -71,11 +71,11 @@ function handleClearSelection() {
       <section id="bulk-actions-description" class="flex items-center gap-x-1 text-sm">
         <Badge
           class="min-w-8 rounded-lg"
-          :aria-label="`${selectedCount} selected`"
+          :aria-label="$t('table.selectedCount', { count: selectedCount })"
         >
           {{ selectedCount }}
         </Badge>
-        {{ entityName }} selected
+        {{ $t('table.entitySelected', { entity: entityName }) }}
       </section>
 
       <Separator

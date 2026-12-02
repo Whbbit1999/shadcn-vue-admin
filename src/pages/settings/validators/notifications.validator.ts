@@ -1,9 +1,11 @@
 import { z } from 'zod'
 
+import { i18n } from '@/plugins/i18n'
+
 export const notificationsValidator = z.object({
   type: z
     .enum(['all', 'mentions', 'none'], {
-      error: 'You need to select a notification type.',
+      error: () => i18n.global.t('settings.notifications.validation.typeRequired'),
     }),
   mobile: z
     .boolean()

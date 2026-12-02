@@ -1,59 +1,62 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import Marquee from '@/components/inspira-ui/marquee/index.vue'
 import MarqueeReviewCard from '@/components/inspira-ui/marquee/review-card.vue'
 
-const reviews = [
+const { t } = useI18n()
+
+const reviews = computed(() => [
   {
     name: 'Jack',
     username: '@jack',
-    body: 'I\'ve never seen anything like this before. It\'s amazing. I love it.',
+    body: t('marketing.evaluation.reviews.jack'),
     img: 'https://avatar.vercel.sh/jack',
   },
   {
     name: 'Jill',
     username: '@jill',
-    body: 'I don\'t know what to say. I\'m speechless. This is amazing.',
+    body: t('marketing.evaluation.reviews.jill'),
     img: 'https://avatar.vercel.sh/jill',
   },
   {
     name: 'John',
     username: '@john',
-    body: 'I\'m at a loss for words. This is amazing. I love it.',
+    body: t('marketing.evaluation.reviews.john'),
     img: 'https://avatar.vercel.sh/john',
   },
   {
     name: 'Jane',
     username: '@jane',
-    body: 'I\'m at a loss for words. This is amazing. I love it.',
+    body: t('marketing.evaluation.reviews.jane'),
     img: 'https://avatar.vercel.sh/jane',
   },
   {
     name: 'Jenny',
     username: '@jenny',
-    body: 'I\'m at a loss for words. This is amazing. I love it.',
+    body: t('marketing.evaluation.reviews.jenny'),
     img: 'https://avatar.vercel.sh/jenny',
   },
   {
     name: 'James',
     username: '@james',
-    body: 'I\'m at a loss for words. This is amazing. I love it.',
+    body: t('marketing.evaluation.reviews.james'),
     img: 'https://avatar.vercel.sh/james',
   },
-]
+])
 
 // Split reviews into two rows
-const firstRow = ref(reviews.slice(0, reviews.length / 2))
-const secondRow = ref(reviews.slice(reviews.length / 2))
+const firstRow = computed(() => reviews.value.slice(0, reviews.value.length / 2))
+const secondRow = computed(() => reviews.value.slice(reviews.value.length / 2))
 </script>
 
 <template>
   <h2 class="text-4xl font-black my-4 text-center">
-    {{ $t('marketing.evaluation.title') }}
+    {{ t('marketing.evaluation.title') }}
   </h2>
   <h4 class="text-center mb-4">
-    {{ $t('marketing.evaluation.subtitle') }}
+    {{ t('marketing.evaluation.subtitle') }}
   </h4>
   <div
     class="relative flex w-full flex-col items-center justify-center overflow-hidden"

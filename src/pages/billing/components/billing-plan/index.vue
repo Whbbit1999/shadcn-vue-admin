@@ -27,7 +27,7 @@ function handleSelectPlan(tierId: PricingTierId, title: string) {
     return
 
   activePlan.value = tierId
-  toast.success(`Switched to ${title}`)
+  toast.success(t('billing.switchedToPlan', { title }))
 }
 
 const plans = computed(() =>

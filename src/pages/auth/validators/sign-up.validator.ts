@@ -1,13 +1,15 @@
 import { z } from 'zod'
 
+import { i18n } from '@/plugins/i18n'
+
 export const signUpValidator = z.object({
-  firstName: z.string().trim().min(1, { error: 'First name is required.' }),
-  lastName: z.string().trim().min(1, { error: 'Last name is required.' }),
-  email: z.email({ error: 'Please enter a valid email address.' }),
-  password: z.string().min(6, { error: 'Password must be at least 6 characters.' }),
-  confirmPassword: z.string().min(1, { error: 'Please confirm your password.' }),
+  firstName: z.string().trim().min(1, { error: () => i18n.global.t('auth.signUp.validation.firstNameRequired') }),
+  lastName: z.string().trim().min(1, { error: () => i18n.global.t('auth.signUp.validation.lastNameRequired') }),
+  email: z.email({ error: () => i18n.global.t('auth.signUp.validation.emailInvalid') }),
+  password: z.string().min(6, { error: () => i18n.global.t('auth.signUp.validation.passwordMin') }),
+  confirmPassword: z.string().min(1, { error: () => i18n.global.t('auth.signUp.validation.confirmPasswordRequired') }),
 }).refine(data => data.password === data.confirmPassword, {
-  error: 'Passwords do not match.',
+  error: () => i18n.global.t('auth.signUp.validation.passwordsMismatch'),
   path: ['confirmPassword'],
 })
 

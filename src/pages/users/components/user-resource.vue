@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { ModalDescription, ModalHeader, ModalTitle } from '@/components/prop-ui/modal'
 
@@ -14,9 +15,15 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const { t } = useI18n()
+
 const user = computed(() => props.user)
-const title = computed(() => user.value?.id ? `Edit User` : 'New User')
-const description = computed(() => user.value?.id ? `Edit user ${user.value.username}` : 'Create new user')
+const title = computed(() => user.value?.id ? t('users.resourceDialog.editTitle') : t('users.resourceDialog.newTitle'))
+const description = computed(() =>
+  user.value?.id
+    ? t('users.resourceDialog.editDescription', { username: user.value.username })
+    : t('users.resourceDialog.newDescription'),
+)
 </script>
 
 <template>

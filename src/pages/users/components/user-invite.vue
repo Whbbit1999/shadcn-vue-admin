@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { MailPlusIcon } from '@lucide/vue'
 import { shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { Modal, ModalClose, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle, ModalTrigger, useModal } from '@/components/prop-ui/modal'
 import { Button } from '@/components/ui/button'
 
 import UserInviteForm from './user-invite-form.vue'
 
+const { t } = useI18n()
 const { isDesktop } = useModal()
 const isOpen = shallowRef(false)
 </script>
@@ -16,7 +18,7 @@ const isOpen = shallowRef(false)
     <ModalTrigger as-child>
       <Button variant="outline">
         <MailPlusIcon />
-        Invite User
+        {{ t('users.inviteDialog.trigger') }}
       </Button>
     </ModalTrigger>
 
@@ -25,11 +27,11 @@ const isOpen = shallowRef(false)
         <ModalTitle as-child>
           <div class="flex items-center gap-2">
             <MailPlusIcon />
-            <span>Invite User</span>
+            <span>{{ t('users.inviteDialog.title') }}</span>
           </div>
         </ModalTitle>
         <ModalDescription>
-          Invite new user to join your team by sending them an email invitation. Assign a role to define their access level.
+          {{ t('users.inviteDialog.description') }}
         </ModalDescription>
       </ModalHeader>
 
@@ -38,7 +40,7 @@ const isOpen = shallowRef(false)
       <ModalFooter v-if="!isDesktop" class="pt-2">
         <ModalClose as-child>
           <Button variant="outline">
-            Cancel
+            {{ t('common.cancel') }}
           </Button>
         </ModalClose>
       </ModalFooter>
