@@ -1,64 +1,40 @@
 <script setup lang="ts">
-import PlanCard from './plan-card.vue'
+import { computed, shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
+import { toast } from 'vue-sonner'
 
-const plans = [
-  {
-    title: 'Free',
-    price: 0,
-    billingCycle: 'month',
-    description: 'Get started with the free plan and explore all the features.',
-    features: [
-      'Feature 1',
-      'Feature 2',
-      'Feature 3',
-    ],
-    buttonLabel: 'Current Plan',
-    active: true,
-  },
-  {
-    title: 'Small Business',
-    price: 19.99,
-    discount: 49.99,
-    billingCycle: 'month',
-    description: 'Start growing your business with our small business plan.',
-    features: [
-      'Every free plan feature',
-      '10 users',
-      '10G storage',
-    ],
-    buttonLabel: 'Switch to this plan',
-  },
-  {
-    title: 'Enterprise',
-    price: 199.99,
-    discount: 499.99,
-    billingCycle: 'month',
-    description: 'Get the best of everything with our enterprise plan.',
-    features: [
-      'Every small business plan feature',
-      'Unlimited users',
-      'Unlimited storage',
-    ],
-    buttonLabel: 'Switch to this plan',
-  },
-]
+import type { PricingTierId } from '@/constants/pricing-plans'
+
+import { PricingPlans } from '@/components/pricing-plans'
+import { buildBillingPricingPlans, DEFAULT_ACTIVE_PLAN_ID, PRICING_PLANS } from '@/constants/pricing-plans'
+
+const { t } = useI18n()
+const route = useRoute()
+
+function resolveInitialPlan(): PricingTierId {
+  const queryPlan = route.query.plan
+  if (typeof queryPlan === 'string' && PRICING_PLANS.some(plan => plan.id === queryPlan))
+    return queryPlan as PricingTierId
+
+  return DEFAULT_ACTIVE_PLAN_ID
+}
+
+const activePlan = shallowRef<PricingTierId>(resolveInitialPlan())
+
+function handleSelectPlan(tierId: PricingTierId, title: string) {
+  if (activePlan.value === tierId)
+    return
+
+  activePlan.value = tierId
+  toast.success(`Switched to ${title}`)
+}
+
+const plans = computed(() =>
+  buildBillingPricingPlans(t, activePlan.value, handleSelectPlan),
+)
 </script>
 
 <template>
-  <div class="p-2 rounded-md bg-secondary">
-    <div class="grid grid-cols-1 gap-2 md:grid-cols-1 lg:grid-cols-3">
-      <PlanCard
-        v-for="(plan, index) in plans"
-        :key="index"
-        :title="plan.title"
-        :price="plan.price"
-        :discount="plan.discount"
-        :billing-cycle="plan.billingCycle"
-        :description="plan.description"
-        :features="plan.features"
-        :button-label="plan.buttonLabel"
-        :active="plan.active"
-      />
-    </div>
-  </div>
+  <PricingPlans :plans="plans" />
 </template>

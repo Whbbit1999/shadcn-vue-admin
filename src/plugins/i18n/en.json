@@ -33,68 +33,59 @@
       "title": "Evaluation",
       "subtitle": "These evaluations are simulated data, not actual data"
     },
-    "pricingPlans": {
-      "title": "Pricing Plans",
-      "subtitle": "Choose the plan that suits you",
-      "buy": "Get it now",
-      "hobby": {
-        "title": "Hobby",
-        "description": "Suitable for beginners",
-        "price": "399",
-        "discount": "599",
-        "unit": "$",
-        "billing": {
-          "cycle": "",
-          "period": ""
-        },
-        "features": {
-          "feature1": "Use part of the website code",
-          "feature2": "Get the latest technology updates",
-          "feature3": "More than 100 components",
-          "feature4": "More than 100 pages"
-        }
-      },
-      "starter": {
-        "title": "Starter",
-        "description": "Suitable for beginners",
-        "price": "599",
-        "discount": "899",
-        "unit": "$",
-        "billing": {
-          "cycle": "",
-          "period": ""
-        },
-        "features": {
-          "feature1": "Use the entire site's code",
-          "feature2": "Read the excellent online documentation",
-          "feature3": "Get the latest technical updates",
-          "feature4": "Over 200 components",
-          "feature5": "Over 200 pages"
-        }
-      },
-      "business": {
-        "title": "Business",
-        "description": "Suitable for beginners",
-        "price": "199",
-        "discount": "399",
-        "unit": "$",
-        "billing": {
-          "cycle": "",
-          "period": ""
-        },
-        "features": {
-          "feature1": "Use the entire site's code",
-          "feature2": "Read the excellent online documentation",
-          "feature3": "Get the latest technical updates",
-          "feature4": "Over 200 components",
-          "feature5": "Over 200 pages",
-          "feature6": "Private assistant support"
-        }
-      }
-    },
     "setup": {
       "title": "Setup",
       "subtitle": "Just 3 minutes to start using"
+    }
+  },
+  "pricing": {
+    "title": "Pricing Plans",
+    "subtitle": "Choose the plan that suits you",
+    "currency": "$",
+    "billingPeriod": "/month",
+    "featureSeparator": ": ",
+    "badges": {
+      "current": "Current",
+      "popular": "Popular"
+    },
+    "actions": {
+      "getStarted": "Get it now",
+      "currentPlan": "Current Plan",
+      "switchPlan": "Switch to this plan"
+    },
+    "tiers": {
+      "free": {
+        "title": "Free",
+        "description": "Get started with the free plan and explore all core features."
+      },
+      "pro": {
+        "title": "Pro",
+        "description": "Everything growing teams need to build and scale faster."
+      },
+      "enterprise": {
+        "title": "Enterprise",
+        "description": "Unlimited scale with dedicated support for larger organizations."
+      }
+    },
+    "features": {
+      "members": "Team members",
+      "storage": "Storage",
+      "components": "Components & pages",
+      "updates": "Latest technical updates",
+      "docs": "Online documentation",
+      "dedicatedSupport": "Dedicated support"
+    },
+    "values": {
+      "upTo3": "Up to 3",
+      "upTo10": "Up to 10",
+      "unlimited": "Unlimited"
+    },
+    "table": {
+      "caption": "Pricing plan comparison",
+      "sections": {
+        "usage": "Usage & Limits",
+        "support": "Updates & Support"
+      }
     }
   },
   "login": "Login",
