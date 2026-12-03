@@ -2,10 +2,10 @@
 import type { Component } from 'vue'
 
 import { ChevronsUpDownIcon, PlusIcon } from '@lucide/vue'
-import { defineAsyncComponent, ref, shallowRef } from 'vue'
+import { ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { Modal, ModalContent } from '@/components/prop-ui/modal'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/components/ui/sidebar'
 
@@ -32,11 +32,18 @@ const isOpen = shallowRef(false)
 const showComponent = shallowRef<Component | null>(null)
 type TComponent = 'team-add'
 
-function handleSelect(command: TComponent) {
-  switch (command) {
-    case 'team-add':
-      showComponent.value = defineAsyncComponent(() => import('./nav-team-add.vue'))
-      break
+const componentLoader: Record<TComponent, () => Promise<{ default: Component }>> = {
+  'team-add': () => import('./nav-team-add.vue'),
+}
+
+async function handleSelect(command: TComponent) {
+  try {
+    const { default: component } = await componentLoader[command]()
+    showComponent.value = component
+    isOpen.value = true
+  }
+  catch (e) {
+    console.error(`Failed to load component for "${command}"`, e)
   }
 }
 </script>
@@ -44,7 +51,7 @@ function handleSelect(command: TComponent) {
 <template>
   <SidebarMenu>
     <SidebarMenuItem>
-      <Dialog v-model:open="isOpen">
+      <Modal v-model:open="isOpen">
         <DropdownMenu>
           <DropdownMenuTrigger as-child>
             <SidebarMenuButton
@@ -86,23 +93,21 @@ function handleSelect(command: TComponent) {
             </DropdownMenuItem>
             <DropdownMenuSeparator />
 
-            <DialogTrigger as-child>
-              <DropdownMenuItem class="gap-2 p-2" @click.stop="handleSelect('team-add')">
-                <div class="flex items-center justify-center border rounded-md size-6 bg-background">
-                  <PlusIcon class="size-4" />
-                </div>
-                <div class="font-medium text-muted-foreground">
-                  {{ t('sidebar.addTeam') }}
-                </div>
-              </DropdownMenuItem>
-            </DialogTrigger>
+            <DropdownMenuItem class="gap-2 p-2" @select.stop="handleSelect('team-add')">
+              <div class="flex items-center justify-center border rounded-md size-6 bg-background">
+                <PlusIcon class="size-4" />
+              </div>
+              <div class="font-medium text-muted-foreground">
+                {{ t('sidebar.addTeam') }}
+              </div>
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <DialogContent>
+        <ModalContent>
           <component :is="showComponent" @close="isOpen = false" />
-        </DialogContent>
-      </Dialog>
+        </ModalContent>
+      </Modal>
     </SidebarMenuItem>
   </SidebarMenu>
 </template>

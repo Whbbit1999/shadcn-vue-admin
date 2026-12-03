@@ -2,14 +2,14 @@
 import { useI18n } from 'vue-i18n'
 
 import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+  Modal,
+  ModalClose,
+  ModalContent,
+  ModalDescription,
+  ModalFooter,
+  ModalHeader,
+  ModalTitle,
+} from '@/components/prop-ui/modal'
 import { Button } from '@/components/ui/button'
 
 interface ConfirmDialogProps {
@@ -45,23 +45,27 @@ function handleConfirm() {
 </script>
 
 <template>
-  <AlertDialog :open="openModel">
-    <AlertDialogContent>
-      <AlertDialogHeader class="text-start">
-        <AlertDialogTitle>
+  <Modal v-model:open="openModel">
+    <ModalContent>
+      <ModalHeader class="text-start">
+        <ModalTitle>
           <slot name="title" />
-        </AlertDialogTitle>
-        <AlertDialogDescription as-child>
+        </ModalTitle>
+        <ModalDescription>
           <slot name="description" />
-        </AlertDialogDescription>
-      </AlertDialogHeader>
+        </ModalDescription>
+      </ModalHeader>
 
-      <slot />
+      <div v-if="$slots.default">
+        <slot />
+      </div>
 
-      <AlertDialogFooter>
-        <AlertDialogCancel :disabled="isLoading" @click="openModel = false">
-          {{ cancelButtonText ?? t('common.cancel') }}
-        </AlertDialogCancel>
+      <ModalFooter>
+        <ModalClose as-child>
+          <Button variant="outline" :disabled="isLoading">
+            {{ cancelButtonText ?? t('common.cancel') }}
+          </Button>
+        </ModalClose>
 
         <Button
           :variant="destructive ? 'destructive' : 'default'"
@@ -70,7 +74,7 @@ function handleConfirm() {
         >
           {{ confirmButtonText ?? t('common.continue') }}
         </Button>
-      </AlertDialogFooter>
-    </AlertDialogContent>
-  </AlertDialog>
+      </ModalFooter>
+    </ModalContent>
+  </Modal>
 </template>

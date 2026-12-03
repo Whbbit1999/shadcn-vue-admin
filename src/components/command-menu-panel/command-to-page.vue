@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { ExternalLinkIcon } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { CommandGroup, CommandItem } from '@/components/ui/command'
 import { navData, otherPages } from '@/constants/sidebar-data'
+import { isExternalUrl } from '@/utils/is-external-url'
 
 import type { NavGroup, NavItem } from '../app-sidebar/types'
 
@@ -40,6 +42,10 @@ const router = useRouter()
 const route = useRoute()
 function commandItemClick(url: string) {
   emit('click')
+  if (isExternalUrl(url)) {
+    window.open(url, '_blank', 'noopener,noreferrer')
+    return
+  }
   if (route.fullPath !== url) {
     router.push(url)
   }
@@ -52,9 +58,10 @@ function commandItemClick(url: string) {
       v-for="command in commands"
       :key="command.title"
       :value="translateTitle(command.title)"
-      @click="commandItemClick(command.url!)"
+      @select="commandItemClick(command.url!)"
     >
       <CommandItemHasIcon :name="translateTitle(command.title)" :icon="command.icon" />
+      <ExternalLinkIcon v-if="isExternalUrl(command.url)" class="ml-auto size-4" />
     </CommandItem>
   </CommandGroup>
 </template>
