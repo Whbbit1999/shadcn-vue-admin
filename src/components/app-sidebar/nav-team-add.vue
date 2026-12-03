@@ -4,8 +4,8 @@ import { h } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
+import { ModalDescription, ModalHeader, ModalTitle } from '@/components/prop-ui/modal'
 import { Button } from '@/components/ui/button'
-import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { FieldDescription, FieldError } from '@/components/ui/field'
 import { FormItem } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
@@ -46,14 +46,14 @@ const form = useForm({
 
 <template>
   <div>
-    <DialogHeader>
-      <DialogTitle>
+    <ModalHeader>
+      <ModalTitle>
         {{ t('sidebar.addTeamDialog.title') }}
-      </DialogTitle>
-      <DialogDescription>
+      </ModalTitle>
+      <ModalDescription>
         {{ t('sidebar.addTeamDialog.description') }}
-      </DialogDescription>
-    </DialogHeader>
+      </ModalDescription>
+    </ModalHeader>
 
     <form class="space-y-4" @submit.prevent="form.handleSubmit">
       <form.Field name="name">

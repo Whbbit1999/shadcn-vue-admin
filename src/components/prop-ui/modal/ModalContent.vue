@@ -2,6 +2,7 @@
 import type { DialogContentEmits, DialogContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 
+import { reactiveOmit } from '@vueuse/core'
 import { useForwardPropsEmits } from 'reka-ui'
 import { computed } from 'vue'
 
@@ -14,7 +15,8 @@ const emits = defineEmits<DialogContentEmits>()
 
 const { Modal, contentClass } = useModal()
 
-const forwarded = useForwardPropsEmits(props, emits)
+const delegatedProps = reactiveOmit(props, 'class')
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
 const mergedClass = computed(() => cn(contentClass.value, props.class))
 </script>
