@@ -109,7 +109,7 @@ pnpm release         # Bump version with bumpp
 ### Dependency Maintenance
 
 - Dependency ranges are declared in `package.json`; `pnpm-lock.yaml` records the resolved versions. CI installs with `pnpm install --frozen-lockfile`.
-- Git hooks use `simple-git-hooks`: pre-commit runs `nano-staged` to fix lint issues in staged files, and pre-push runs `pnpm build`.
+- Git hooks use `simple-git-hooks`: pre-commit runs `nano-staged` to fix lint issues in staged files, and pre-push runs `pnpm test:run && pnpm build`.
 - Pull request CI runs lint, build and test coverage checks for changes beyond Markdown files.
 
 ### Theme Customization

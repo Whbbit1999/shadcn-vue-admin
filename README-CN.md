@@ -109,7 +109,7 @@ pnpm release         # 使用 bumpp 升级版本
 ### 依赖维护
 
 - `package.json` 声明依赖版本范围，`pnpm-lock.yaml` 记录解析后的版本。CI 使用 `pnpm install --frozen-lockfile` 安装依赖。
-- 通过 `simple-git-hooks` 配置 Git 钩子：pre-commit 使用 `nano-staged` 修复暂存文件的 lint 问题，pre-push 执行 `pnpm build`。
+- 通过 `simple-git-hooks` 配置 Git 钩子：pre-commit 使用 `nano-staged` 修复暂存文件的 lint 问题，pre-push 执行 `pnpm test:run && pnpm build`。
 - PR 包含 Markdown 以外的文件变更时，CI 执行 lint、构建和测试覆盖率检查。
 
 ### 主题定制

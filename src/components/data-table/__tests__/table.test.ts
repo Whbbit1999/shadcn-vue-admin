@@ -10,7 +10,7 @@ import { DEFAULT_LOCALE, i18n, setAppLocale } from '@/plugins/i18n'
 import type { DataTableColumnDef } from '../table'
 
 import DataTable from '../data-table.vue'
-import { useDataTable } from '../table'
+import { clampServerPageIndex, useDataTable } from '../table'
 
 interface Person {
   id: number
@@ -95,5 +95,109 @@ describe('useDataTable', () => {
     expect(table.getPageCount()).toBe(5)
 
     scope.stop()
+  })
+
+  it('renders server-paginated total from rowCount without re-slicing and invokes onChange', async () => {
+    setAppLocale(DEFAULT_LOCALE)
+    const pagination = shallowRef({ pageIndex: 0, pageSize: 2 })
+    const rowCount = shallowRef(9)
+    const pageRows: Person[] = [
+      { id: 1, name: 'Ada', status: 'active' },
+      { id: 2, name: 'Grace', status: 'inactive' },
+    ]
+
+    const wrapper = mount(DataTable<Person>, {
+      props: {
+        columns,
+        data: pageRows,
+        serverPagination: {
+          state: pagination.value,
+          rowCount: rowCount.value,
+          onChange: (next) => {
+            pagination.value = typeof next === 'function' ? next(pagination.value) : next
+          },
+        },
+      },
+      global: {
+        plugins: [i18n],
+      },
+    })
+
+    // 9 total rows / pageSize 2 => 5 pages (must not use data.length = 2 => 1 page)
+    expect(wrapper.text()).toContain('Page 1 of 5')
+    expect(wrapper.findAll('tbody tr')).toHaveLength(2)
+
+    const nextButton = wrapper.findAll('button').find(btn => btn.text().includes('Go to next page'))
+    expect(nextButton).toBeDefined()
+    await nextButton!.trigger('click')
+    expect(pagination.value).toEqual({ pageIndex: 1, pageSize: 2 })
+
+    await wrapper.setProps({ loading: true })
+    expect(wrapper.find('table').attributes('aria-busy')).toBe('true')
+    expect(wrapper.text()).not.toContain('Page 1 of 5')
+
+    wrapper.unmount()
+  })
+
+  it('hides pagination on empty server results without mutating controlled pageIndex from stale totals', async () => {
+    setAppLocale(DEFAULT_LOCALE)
+    const pagination = shallowRef({ pageIndex: 0, pageSize: 10 })
+    let changeCalls = 0
+    const onChange = (next: any) => {
+      changeCalls++
+      pagination.value = typeof next === 'function' ? next(pagination.value) : next
+    }
+
+    const wrapper = mount(DataTable<Person>, {
+      props: {
+        columns,
+        data,
+        serverPagination: {
+          state: pagination.value,
+          rowCount: 12,
+          onChange,
+        },
+      },
+      global: { plugins: [i18n] },
+    })
+
+    // Changing pageIndex + pageSize while rowCount is still stale (omitting loading)
+    // must NOT trigger a premature onChange clamp from DataTable.
+    pagination.value = { pageIndex: 4, pageSize: 20 }
+    await wrapper.setProps({
+      serverPagination: {
+        state: pagination.value,
+        rowCount: 12,
+        onChange,
+      },
+    })
+    await nextTick()
+    expect(changeCalls).toBe(0)
+    expect(pagination.value).toEqual({ pageIndex: 4, pageSize: 20 })
+
+    // Empty server result (rowCount = 0) hides pagination and shows empty state
+    await wrapper.setProps({
+      data: [],
+      serverPagination: {
+        state: { pageIndex: 0, pageSize: 10 },
+        rowCount: 0,
+        onChange,
+      },
+    })
+    await nextTick()
+    expect(wrapper.text()).not.toContain('Page ')
+    expect(wrapper.text()).toContain('No result found.')
+
+    wrapper.unmount()
+  })
+
+  it('clampServerPageIndex clamps out-of-range pageIndex using a confirmed response total', () => {
+    expect(clampServerPageIndex({ pageIndex: 4, pageSize: 10 }, 12)).toEqual({ pageIndex: 1, pageSize: 10 })
+    expect(clampServerPageIndex({ pageIndex: 4, pageSize: 10 }, 120)).toEqual({ pageIndex: 4, pageSize: 10 })
+    expect(clampServerPageIndex({ pageIndex: 2, pageSize: 10 }, 15)).toEqual({ pageIndex: 1, pageSize: 10 })
+
+    const unchanged = { pageIndex: 1, pageSize: 10 }
+    expect(clampServerPageIndex(unchanged, 25)).toBe(unchanged)
+    expect(clampServerPageIndex(unchanged, 0)).toBe(unchanged)
   })
 })
