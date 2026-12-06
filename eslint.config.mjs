@@ -5,9 +5,10 @@ export default antfu({
   type: 'app',
   vue: {
     overrides: {
-      'vue/block-lang': ['warn', {
+      'vue/block-lang': ['error', {
         script: { lang: ['ts', 'tsx'] },
       }],
+      'vue/component-api-style': ['error', ['script-setup', 'composition']],
     },
   },
   typescript: true,

@@ -46,6 +46,21 @@ export interface DataTableServerPagination {
   onChange: OnChangeFn<PaginationState>
 }
 
+/**
+ * Clamp a controlled server pagination state against a confirmed response total.
+ * Call this in the query owner once a response resolves, rather than from the table UI,
+ * so stale totals during in-flight requests never overwrite an incoming page change.
+ */
+export function clampServerPageIndex(state: PaginationState, rowCount: number): PaginationState {
+  if (rowCount <= 0 || state.pageSize <= 0)
+    return state
+
+  const maxPageIndex = Math.max(0, Math.ceil(rowCount / state.pageSize) - 1)
+  return state.pageIndex > maxPageIndex
+    ? { ...state, pageIndex: maxPageIndex }
+    : state
+}
+
 export const dataTableFeatures = tableFeatures({
   columnFacetingFeature,
   facetedRowModel: createFacetedRowModel(),

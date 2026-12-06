@@ -36,6 +36,7 @@
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
     "build:analyze": "ANALYZE=true vite build",
+    "check": "pnpm lint && pnpm test:run && pnpm build",
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -101,7 +102,7 @@
   },
   "simple-git-hooks": {
     "pre-commit": "./node_modules/.bin/nano-staged",
-    "pre-push": "pnpm build"
+    "pre-push": "pnpm test:run && pnpm build"
   },
   "nano-staged": {
     "*": "eslint --fix"
