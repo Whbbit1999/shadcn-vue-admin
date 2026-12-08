@@ -22,6 +22,7 @@
     "ascending": "Ascending",
     "descending": "Descending",
     "pleaseWait": "Please wait",
+    "loading": "Loading...",
     "notAvailable": "N/A",
     "submittedValues": "You submitted the following values:",
     "systemConfigCreated": "System config created with default value.",

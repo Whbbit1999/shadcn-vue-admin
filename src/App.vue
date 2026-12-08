@@ -38,7 +38,7 @@ onMounted(() => {
     </RouterView>
 
     <template #fallback>
-      <Loading />
+      <Loading fullscreen />
     </template>
   </Suspense>
 </template>
