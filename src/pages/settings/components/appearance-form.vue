@@ -12,6 +12,7 @@ import { Spinner } from '@/components/ui/spinner'
 import { useSystemConfig } from '@/composables/use-system-config'
 
 import { appearanceValidator } from '../validators/appearance.validator'
+import ThemePreviewSvg from './theme-preview-svg.vue'
 
 const { t } = useI18n()
 
@@ -107,23 +108,10 @@ const { isGetting, isPending, form } = useSystemConfig({
             }"
           >
             <FormItem>
-              <Label class="[&:has([data-state=checked])>div]:border-primary flex flex-col">
+              <Label class="[&:has([data-state=checked])>div]:border-primary flex flex-col cursor-pointer">
                 <RadioGroupItem value="light" class="sr-only" />
-                <div class="items-center p-1 border-2 rounded-md border-muted hover:border-accent">
-                  <div class="space-y-2 rounded-sm bg-[#ecedef] p-2">
-                    <div class="p-2 space-y-2 bg-white rounded-md shadow-xs">
-                      <div class="h-2 w-20 rounded-lg bg-[#ecedef]" />
-                      <div class="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
-                    </div>
-                    <div class="flex items-center p-2 space-x-2 bg-white rounded-md shadow-xs">
-                      <div class="h-4 w-4 rounded-full bg-[#ecedef]" />
-                      <div class="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
-                    </div>
-                    <div class="flex items-center p-2 space-x-2 bg-white rounded-md shadow-xs">
-                      <div class="h-4 w-4 rounded-full bg-[#ecedef]" />
-                      <div class="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
-                    </div>
-                  </div>
+                <div class="items-center p-1 border-2 rounded-[22px] border-muted hover:border-accent transition-colors">
+                  <ThemePreviewSvg theme="light" class="block w-full h-auto" />
                 </div>
                 <span class="block w-full p-2 font-normal text-center">
                   {{ t('theme.modes.light') }}
@@ -131,21 +119,10 @@ const { isGetting, isPending, form } = useSystemConfig({
               </Label>
             </FormItem>
             <FormItem>
-              <Label class="[&:has([data-state=checked])>div]:border-primary flex flex-col">
+              <Label class="[&:has([data-state=checked])>div]:border-primary flex flex-col cursor-pointer">
                 <RadioGroupItem value="dark" class="sr-only" />
-                <div class="items-center p-2 space-y-2 border-2 rounded-md border-muted bg-popover hover:bg-accent hover:text-accent-foreground">
-                  <div class="p-2 space-y-2 rounded-md shadow-xs bg-slate-950">
-                    <div class="w-20 h-2 rounded-lg bg-slate-400" />
-                    <div class="h-2 w-[100px] rounded-lg bg-slate-400" />
-                  </div>
-                  <div class="flex items-center p-2 space-x-2 rounded-md shadow-xs bg-slate-800">
-                    <div class="size-4 rounded-full bg-slate-400" />
-                    <div class="h-2 w-[100px] rounded-lg bg-slate-400" />
-                  </div>
-                  <div class="flex items-center p-2 space-x-2 rounded-md shadow-xs bg-slate-800">
-                    <div class="size-4 rounded-full bg-slate-400" />
-                    <div class="h-2 w-[100px] rounded-lg bg-slate-400" />
-                  </div>
+                <div class="items-center p-1 border-2 rounded-[22px] border-muted hover:border-accent transition-colors">
+                  <ThemePreviewSvg theme="dark" class="block w-full h-auto" />
                 </div>
                 <span class="block w-full p-2 font-normal text-center">
                   {{ t('theme.modes.dark') }}
