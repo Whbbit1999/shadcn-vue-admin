@@ -116,6 +116,32 @@ pnpm release         # 使用 bumpp 升级版本
 
 可参考 [tweakcn](https://tweakcn.com/editor/theme) 生成自定义主题。在 `src/assets/index.css` 的 `:root` 和 `.dark` 中调整基础 CSS 变量，按需修改 `@theme inline` 映射。主题选择器中的配色在 `src/assets/themes.css` 中还有独立覆盖；定制这些配色时，需要同步修改对应变量。
 
+### 全局加载动画
+
+`src/components/loading.vue` 提供了跟随主题色的品牌脉冲加载组件（默认用于 `src/App.vue` 的 `<Suspense #fallback>`）。组件会通过 CSS `mask` 自动读取 `SITE_CONFIG.logo`（`src/config/site.ts`）并随 `--primary` 主题色变色，同时支持 `prefers-reduced-motion` 无障碍降级。
+
+```vue
+<script setup lang="ts">
+import Loading from '@/components/loading.vue'
+</script>
+
+<template>
+  <!-- 内联使用 -->
+  <Loading size="sm" text="加载中..." />
+
+  <!-- 全屏毛玻璃遮罩 -->
+  <Loading fullscreen text="正在同步数据..." />
+
+  <!-- 通过默认插槽传入自定义图标或彩色 Logo -->
+  <Loading>
+    <img src="/custom-logo.png" alt="Logo" class="size-5.5">
+  </Loading>
+</template>
+```
+
+- **Props**：`fullscreen`（`boolean`，默认 `false`）、`backdrop`（`boolean`，默认 `true`）、`size`（`'sm' | 'md' | 'lg'`，默认 `'md'`）、`text`（`string`）、`class`。
+- **替换 Logo**：直接替换 `public/logo.svg` / `public/logo-dark.svg`（或修改 `SITE_CONFIG.logo`）即可自动生效；如果使用多色 Logo，可通过默认插槽传入以避免被 CSS `mask` 统一染成单色。
+
 ### 布局定制
 
 如果希望 `pages/errors/` 和 `pages/auth/` 等目录下的页面不使用默认布局，可按以下步骤操作：

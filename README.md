@@ -116,6 +116,32 @@ pnpm release         # Bump version with bumpp
 
 Use [tweakcn](https://tweakcn.com/editor/theme) as a starting point for custom themes. Update the base CSS variables in `src/assets/index.css` under `:root` and `.dark`, and adjust the `@theme inline` mappings when needed. The selectable color themes have their own overrides in `src/assets/themes.css`; update those too when customizing a selectable theme.
 
+### Global Loading Component
+
+`src/components/loading.vue` provides a theme-aware brand pulse loader (used by `<Suspense #fallback>` in `src/App.vue`). It automatically renders the logo from `SITE_CONFIG.logo` (`src/config/site.ts`) via CSS `mask` tinted with `--primary`, and respects `prefers-reduced-motion`.
+
+```vue
+<script setup lang="ts">
+import Loading from '@/components/loading.vue'
+</script>
+
+<template>
+  <!-- Inline usage -->
+  <Loading size="sm" text="Loading..." />
+
+  <!-- Fullscreen overlay with blurred backdrop -->
+  <Loading fullscreen text="Syncing data..." />
+
+  <!-- Custom or multicolor logo via default slot -->
+  <Loading>
+    <img src="/custom-logo.png" alt="Logo" class="size-5.5">
+  </Loading>
+</template>
+```
+
+- **Props**: `fullscreen` (`boolean`, default `false`), `backdrop` (`boolean`, default `true`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `text` (`string`), `class`.
+- **Logo customization**: Replacing `public/logo.svg` / `public/logo-dark.svg` (or updating `SITE_CONFIG.logo`) updates the loader automatically. For multicolor logos, pass them through the default slot so CSS masking does not tint them to a single color.
+
 ### Layout Customization
 
 For pages in `pages/errors/` and `pages/auth/` that you don’t want to use the default layout:
