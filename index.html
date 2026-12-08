@@ -23,13 +23,14 @@
     </style>
     <script>
       ;(function () {
+        let scheme = null
         try {
-          const scheme = localStorage.getItem('vueuse-color-scheme')
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-          if (scheme === 'dark' || ((!scheme || scheme === 'auto') && prefersDark)) {
-            document.documentElement.classList.add('dark')
-          }
+          scheme = localStorage.getItem('vueuse-color-scheme')
         } catch {}
+        const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+        if (scheme === 'dark' || ((!scheme || scheme === 'auto') && prefersDark)) {
+          document.documentElement.classList.add('dark')
+        }
       })()
     </script>
   </head>
