@@ -41,6 +41,7 @@
     "contentLayout": "内容布局",
     "asideVariant": "侧边栏样式",
     "menuStyle": "菜单风格",
+    "userMenuPosition": "用户菜单位置",
     "modes": {
       "light": "浅色",
       "dark": "深色",
@@ -70,6 +71,10 @@
       "collapsibleDescription": "传统可展开折叠的多级菜单",
       "vercel": "Vercel 风格",
       "vercelDescription": "点击进入下一级菜单视图"
+    },
+    "userMenuPositions": {
+      "header": "顶栏",
+      "sidebar": "侧边栏"
     }
   },
   "nav": {

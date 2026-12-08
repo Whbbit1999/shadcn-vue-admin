@@ -41,6 +41,7 @@
     "contentLayout": "Content Layout",
     "asideVariant": "Aside Variant",
     "menuStyle": "Menu Style",
+    "userMenuPosition": "User Menu",
     "modes": {
       "light": "Light",
       "dark": "Dark",
@@ -70,6 +71,10 @@
       "collapsibleDescription": "Traditional collapsible menu",
       "vercel": "Vercel Style",
       "vercelDescription": "Click to navigate to the next level"
+    },
+    "userMenuPositions": {
+      "header": "Header",
+      "sidebar": "Sidebar"
     }
   },
   "nav": {

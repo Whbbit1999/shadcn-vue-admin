@@ -1,12 +1,17 @@
+// @vitest-environment happy-dom
+
 import { createPinia, setActivePinia } from 'pinia'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { createApp } from 'vue'
 
 import { useAuthStore } from '../auth'
-import { useSidebarConfigStore } from '../sidebar-config'
+import { resolveUserMenuPosition, useSidebarConfigStore } from '../sidebar-config'
 import { useThemeStore } from '../theme'
 
 describe('stores', () => {
   beforeEach(() => {
+    localStorage.clear()
     setActivePinia(createPinia())
   })
 
@@ -51,5 +56,36 @@ describe('stores', () => {
     sidebarConfigStore.setNavigationMode('vercel')
 
     expect(sidebarConfigStore.navigationMode).toBe('vercel')
+  })
+
+  it.each(['sidebar', 'header'] as const)('updates user menu position to %s', (position) => {
+    const sidebarConfigStore = useSidebarConfigStore()
+
+    expect(sidebarConfigStore.userMenuPosition).toBe('sidebar')
+
+    sidebarConfigStore.setUserMenuPosition(position)
+
+    expect(sidebarConfigStore.userMenuPosition).toBe(position)
+  })
+
+  it.each([null, undefined, '', 'invalid', 123])('resolves invalid user menu position %o to sidebar', (invalid) => {
+    expect(resolveUserMenuPosition(invalid)).toBe('sidebar')
+  })
+
+  it.each([
+    ['{"userMenuPosition":null}', 'sidebar'],
+    ['{"userMenuPosition":"invalid"}', 'sidebar'],
+    ['{"userMenuPosition":"header"}', 'header'],
+  ])('hydrates persisted sidebar config %s as %s', (persisted, expected) => {
+    localStorage.setItem('sidebar-config', persisted)
+
+    const pinia = createPinia()
+    pinia.use(piniaPluginPersistedstate)
+    createApp({}).use(pinia)
+    setActivePinia(pinia)
+
+    const sidebarConfigStore = useSidebarConfigStore()
+
+    expect(sidebarConfigStore.userMenuPosition).toBe(expected)
   })
 })
