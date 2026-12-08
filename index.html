@@ -14,6 +14,24 @@
       name="keywords"
       content="vue,vue-router,vite,typescript,tailwindcss,shadcn-vue,tanstack-vue-query,tanstack-table,eslint,pinia,pnpm"
     />
+    <style>
+      html.dark {
+        background-color: #0a0a0a;
+        background-color: oklch(0.145 0 0);
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      ;(function () {
+        try {
+          const scheme = localStorage.getItem('vueuse-color-scheme')
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (scheme === 'dark' || ((!scheme || scheme === 'auto') && prefersDark)) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch {}
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>
