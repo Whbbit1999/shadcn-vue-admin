@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 
+import { useColorMode } from '@vueuse/core'
 import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { SITE_CONFIG } from '@/config/site'
 import { cn } from '@/lib/utils'
 
 interface Props {
@@ -21,7 +23,17 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const { t } = useI18n()
+const mode = useColorMode()
 const gradientId = `arc-grad-${useId()}`
+
+const logoMaskStyle = computed(() => {
+  const src = mode.value === 'dark' ? SITE_CONFIG.logo.dark : SITE_CONFIG.logo.light
+  const maskValue = `url("${src}") center / contain no-repeat`
+  return {
+    mask: maskValue,
+    WebkitMask: maskValue,
+  }
+})
 
 const sizeClasses = computed(() => {
   switch (props.size) {
@@ -128,23 +140,11 @@ const ariaLabel = computed(() => props.text || t('common.loading'))
         )"
       >
         <slot>
-          <!-- Project Satellite Logo (matches public/logo.svg) -->
-          <svg
-            :class="cn('logo-satellite text-primary', sizeClasses.icon)"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+          <span
+            :class="cn('logo-mark block bg-primary', sizeClasses.icon)"
+            :style="logoMaskStyle"
             aria-hidden="true"
-          >
-            <path d="M13 7 9 3 5 7l4 4" />
-            <path d="m17 11 4 4-4 4-4-4" />
-            <path d="m8 12 4 4 6-6-4-4Z" />
-            <path d="m16 8 3-3" />
-            <path class="logo-signal" d="M9 21a6 6 0 0 0-6-6" />
-          </svg>
+          />
         </slot>
       </div>
     </div>
@@ -196,12 +196,8 @@ const ariaLabel = computed(() => props.text || t('common.loading'))
   animation: core-breathe 2.2s ease-in-out infinite;
 }
 
-.logo-satellite {
-  animation: satellite-float 2.4s ease-in-out infinite;
-}
-
-.logo-signal {
-  animation: signal-pulse 1.6s ease-in-out infinite;
+.logo-mark {
+  animation: logo-float 2.4s ease-in-out infinite;
 }
 
 @keyframes arc-spin {
@@ -263,7 +259,7 @@ const ariaLabel = computed(() => props.text || t('common.loading'))
   }
 }
 
-@keyframes satellite-float {
+@keyframes logo-float {
   0%,
   100% {
     transform: translateY(0.5px) rotate(-3deg);
@@ -273,24 +269,13 @@ const ariaLabel = computed(() => props.text || t('common.loading'))
   }
 }
 
-@keyframes signal-pulse {
-  0%,
-  100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .loader-aura,
   .loader-ripple,
   .loader-arc-primary,
   .loader-arc-secondary,
   .loader-core,
-  .logo-satellite,
-  .logo-signal {
+  .logo-mark {
     animation: none;
   }
 
