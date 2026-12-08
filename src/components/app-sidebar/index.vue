@@ -9,7 +9,7 @@ import NavFooter from './nav-footer.vue'
 import NavTeam from './nav-team.vue'
 import TeamSwitcher from './team-switcher.vue'
 
-const { asideVariant } = storeToRefs(useSidebarConfigStore())
+const { asideVariant, userMenuPosition } = storeToRefs(useSidebarConfigStore())
 </script>
 
 <template>
@@ -22,7 +22,10 @@ const { asideVariant } = storeToRefs(useSidebarConfigStore())
       <NavTeam :nav-main="sidebarData.navMain" />
     </SidebarContent>
 
-    <SidebarFooter class="border-t h-14 py-1 group-data-[collapsible=icon]:justify-center">
+    <SidebarFooter
+      v-if="userMenuPosition === 'sidebar'"
+      class="border-t h-14 py-1 group-data-[collapsible=icon]:justify-center"
+    >
       <NavFooter :user="sidebarData.user" />
     </SidebarFooter>
 

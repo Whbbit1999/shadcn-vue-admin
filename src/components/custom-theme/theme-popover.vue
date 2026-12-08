@@ -15,6 +15,7 @@ import CustomRadius from './custom-radius.vue'
 import CustomThemeTitle from './custom-theme-title.vue'
 import MenuStyle from './menu-style.vue'
 import ToggleColorMode from './toggle-color-mode.vue'
+import UserMenuPosition from './user-menu-position.vue'
 </script>
 
 <template>
@@ -38,6 +39,7 @@ import ToggleColorMode from './toggle-color-mode.vue'
       <ContentLayout />
       <AsideVariant />
       <MenuStyle />
+      <UserMenuPosition />
     </PopoverContent>
   </Popover>
 </template>
