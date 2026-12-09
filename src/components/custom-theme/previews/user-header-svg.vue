@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 withDefaults(defineProps<{
   theme?: 'light' | 'dark' | 'auto'
@@ -24,7 +24,7 @@ withDefaults(defineProps<{
     />
 
     <!-- Miniature app window -->
-    <g :filter="`url(#${prefix}-shadow)`">
+    <g class="cp-shadow">
       <rect x="18" y="21" width="124" height="82" rx="11" fill="var(--surface)" />
 
       <g :clip-path="`url(#${prefix}-win-clip)`">
@@ -47,7 +47,7 @@ withDefaults(defineProps<{
         <rect x="67" y="77" width="68" height="19" rx="5" fill="var(--slot)" />
 
         <!-- User avatar anchored in top header -->
-        <g :class="`${prefix}-cta`">
+        <g class="cp-cta">
           <circle cx="131" cy="30" r="5.5" fill="var(--accent)" />
           <!-- Remix user-line -->
           <path
@@ -71,7 +71,7 @@ withDefaults(defineProps<{
     </g>
 
     <!-- Floating user dropdown card under header avatar -->
-    <g :filter="`url(#${prefix}-shadow-sm)`">
+    <g class="cp-shadow-sm">
       <rect
         x="104"
         y="38"

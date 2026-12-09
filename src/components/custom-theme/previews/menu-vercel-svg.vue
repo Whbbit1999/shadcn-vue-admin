@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 withDefaults(defineProps<{
   theme?: 'light' | 'dark' | 'auto'
@@ -24,7 +24,7 @@ withDefaults(defineProps<{
     />
 
     <!-- Miniature app window -->
-    <g :filter="`url(#${prefix}-shadow)`">
+    <g class="cp-shadow">
       <rect x="18" y="21" width="124" height="82" rx="11" fill="var(--surface)" />
 
       <g :clip-path="`url(#${prefix}-win-clip)`">
@@ -54,7 +54,7 @@ withDefaults(defineProps<{
         <line x1="22" y1="60" x2="72" y2="60" stroke="var(--card-stroke)" stroke-width="1" />
 
         <!-- Flat drilled-in menu items -->
-        <rect :class="`${prefix}-cta`" x="24" y="65" width="46" height="8" rx="3" fill="var(--accent)" />
+        <rect class="cp-cta" x="24" y="65" width="46" height="8" rx="3" fill="var(--accent)" />
         <rect x="24" y="77" width="32" height="4" rx="2" fill="var(--bar)" />
         <!-- Remix arrow-right-s-line -->
         <path
