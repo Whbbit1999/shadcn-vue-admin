@@ -26,7 +26,7 @@ import RecentSales from './recent-sales.vue'
         </svg>
       </CardHeader>
       <CardContent>
-        <div class="text-2xl font-bold">
+        <div class="text-2xl font-bold tabular-nums">
           $45,231.89
         </div>
         <p class="text-xs text-muted-foreground">
@@ -55,8 +55,8 @@ import RecentSales from './recent-sales.vue'
         </svg>
       </CardHeader>
       <CardContent>
-        <div class="text-2xl font-bold">
-          +2350
+        <div class="text-2xl font-bold tabular-nums">
+          +2,350
         </div>
         <p class="text-xs text-muted-foreground">
           {{ $t('dashboard.stats.fromLastMonth', { value: '+180.1%' }) }}
@@ -83,7 +83,7 @@ import RecentSales from './recent-sales.vue'
         </svg>
       </CardHeader>
       <CardContent>
-        <div class="text-2xl font-bold">
+        <div class="text-2xl font-bold tabular-nums">
           +12,234
         </div>
         <p class="text-xs text-muted-foreground">
@@ -110,7 +110,7 @@ import RecentSales from './recent-sales.vue'
         </svg>
       </CardHeader>
       <CardContent>
-        <div class="text-2xl font-bold">
+        <div class="text-2xl font-bold tabular-nums">
           +573
         </div>
         <p class="text-xs text-muted-foreground">
