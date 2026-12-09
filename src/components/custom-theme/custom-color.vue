@@ -2,38 +2,50 @@
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+import { useColorModeConfig } from '@/composables/use-color-mode-config'
 import { THEME_PRIMARY_COLORS } from '@/constants/themes'
 import { useThemeStore } from '@/stores/theme'
+
+import ThemeColorSvg from './previews/theme-color-svg.vue'
 
 const themeStore = useThemeStore()
 const { setTheme } = themeStore
 const { theme: activeTheme } = storeToRefs(themeStore)
+const { resolvedColorMode } = useColorModeConfig()
 const { t } = useI18n()
 </script>
 
 <template>
   <div class="space-y-1.5 pt-6">
-    <Label for="radius" class="text-xs">
+    <div id="theme-color-label" class="text-xs font-medium">
       {{ t('theme.color') }}
-    </Label>
-    <div class="grid grid-cols-2 gap-2 py-1.5">
-      <Button
-        v-for="theme in THEME_PRIMARY_COLORS" :key="theme.theme"
-        variant="outline"
-        class="justify-center h-8 px-3"
-        :class="activeTheme === theme.theme ? 'border-foreground border-2' : ''"
-        @click="setTheme(theme.theme)"
+    </div>
+    <div role="group" aria-labelledby="theme-color-label" class="grid grid-cols-4 gap-2 py-1.5">
+      <button
+        v-for="item in THEME_PRIMARY_COLORS"
+        :key="item.theme"
+        type="button"
+        class="group flex flex-col items-center gap-1.5 text-left cursor-pointer focus-visible:outline-none"
+        :aria-pressed="activeTheme === item.theme"
+        @click="setTheme(item.theme)"
       >
+        <div
+          class="w-full p-1 rounded-[14px] border-2 transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring"
+          :class="activeTheme === item.theme ? 'border-primary' : 'border-muted hover:border-accent-foreground/30'"
+        >
+          <ThemeColorSvg
+            :theme-name="item.theme"
+            :theme="resolvedColorMode"
+            class="block w-full h-auto"
+          />
+        </div>
         <span
-          :style="{
-            '--theme-primary': theme.primaryColor,
-          }"
-          class="size-2 rounded-full bg-(--theme-primary)"
-        />
-        <span class="text-xs">{{ t(`theme.colors.${theme.theme}`) }}</span>
-      </Button>
+          class="text-xs transition-colors"
+          :class="activeTheme === item.theme ? 'font-medium text-foreground' : 'text-muted-foreground group-hover:text-foreground'"
+        >
+          {{ t(`theme.colors.${item.theme}`) }}
+        </span>
+      </button>
     </div>
   </div>
 </template>

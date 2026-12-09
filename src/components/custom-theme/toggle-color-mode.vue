@@ -2,47 +2,51 @@
 import type { BasicColorSchema } from '@vueuse/core'
 import type { Component } from 'vue'
 
-import { MoonIcon, SunIcon, SunMoonIcon } from '@lucide/vue'
-import { useColorMode } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+import { useColorModeConfig } from '@/composables/use-color-mode-config'
 
-const mode = useColorMode()
+import ColorDarkSvg from './previews/color-dark-svg.vue'
+import ColorLightSvg from './previews/color-light-svg.vue'
+import ColorSystemSvg from './previews/color-system-svg.vue'
+
+const { options, setColorMode, isActive } = useColorModeConfig()
 const { t } = useI18n()
 
-const colorModes: {
-  colorMode: BasicColorSchema
-  labelKey: string
-  icon: Component
-}[] = [
-  { colorMode: 'light', labelKey: 'theme.modes.light', icon: SunIcon },
-  { colorMode: 'dark', labelKey: 'theme.modes.dark', icon: MoonIcon },
-  { colorMode: 'auto', labelKey: 'theme.modes.system', icon: SunMoonIcon },
-]
-
-function setColorMode(colorMode: BasicColorSchema) {
-  mode.value = colorMode
+const previewMap: Record<BasicColorSchema, Component> = {
+  auto: ColorSystemSvg,
+  light: ColorLightSvg,
+  dark: ColorDarkSvg,
 }
 </script>
 
 <template>
   <div class="space-y-1.5 pt-6">
-    <Label for="radius" class="text-xs">
+    <div id="color-mode-label" class="text-xs font-medium">
       {{ t('theme.colorMode') }}
-    </Label>
-    <div class="grid grid-cols-3 gap-2 py-1.5">
-      <Button
-        v-for="item in colorModes" :key="item.colorMode"
-        variant="outline"
-        class="justify-center items-center h-8 px-3"
-        :class="item.colorMode === mode ? 'border-foreground border-2' : ''"
-        @click="setColorMode(item.colorMode)"
+    </div>
+    <div role="group" aria-labelledby="color-mode-label" class="grid grid-cols-3 gap-2.5 py-1.5">
+      <button
+        v-for="item in options"
+        :key="item.value"
+        type="button"
+        class="group flex flex-col items-center gap-1.5 text-left cursor-pointer focus-visible:outline-none"
+        :aria-pressed="isActive(item.value)"
+        @click="setColorMode(item.value)"
       >
-        <component :is="item.icon" />
-        <span class="text-xs">{{ t(item.labelKey) }}</span>
-      </Button>
+        <div
+          class="w-full p-1 rounded-[14px] border-2 transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring"
+          :class="isActive(item.value) ? 'border-primary' : 'border-muted hover:border-accent-foreground/30'"
+        >
+          <component :is="previewMap[item.value]" class="block w-full h-auto" />
+        </div>
+        <span
+          class="text-xs transition-colors"
+          :class="isActive(item.value) ? 'font-medium text-foreground' : 'text-muted-foreground group-hover:text-foreground'"
+        >
+          {{ t(item.labelKey) }}
+        </span>
+      </button>
     </div>
   </div>
 </template>

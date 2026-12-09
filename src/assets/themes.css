@@ -1,3 +1,14 @@
+/* theme zinc */
+.theme-zinc {
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+}
+
+.theme-zinc.dark {
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+}
+
 /* theme yellow */
 .theme-yellow {
   --radius: 0.625rem;
