@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
-import { useClipboard } from '@vueuse/core'
 import { computed } from 'vue'
 
 import FlickeringGrid from '@/components/inspira-ui/flickering-grid.vue'
@@ -8,6 +6,7 @@ import FlickeringGrid from '@/components/inspira-ui/flickering-grid.vue'
 import type { PayState } from '../billing-history/data/data'
 
 import { statuses } from '../billing-history/data/data'
+import CopyOrderId from '../copy-order-id.vue'
 
 interface Props {
   cardNo: number
@@ -23,7 +22,6 @@ const props = defineProps<Props>()
 
 const orderId = computed(() => props.orderId || '')
 const cardNo = computed(() => `**${props.cardNo.toString().slice(2)}`)
-const { copy, copied } = useClipboard({ source: orderId })
 
 const state = computed(() => props.state)
 const currentState = computed(() => {
@@ -37,14 +35,8 @@ const currentState = computed(() => {
       <h1 class="text-lg">
         {{ $t('billing.transaction.cardTitle', { cardNo }) }}
       </h1>
-      <div class="flex items-center gap-2 mt-1">
-        <p class="text-stone-600">
-          {{ orderId }}
-        </p>
-        <button @click="copy(orderId)">
-          <Icon v-if="!copied" icon="carbon:copy" class="duration-300 hover:scale-105" />
-          <Icon v-else icon="carbon:checkmark" class="text-green-500 duration-300" />
-        </button>
+      <div v-if="orderId" class="flex items-center gap-2 mt-1">
+        <CopyOrderId :order-id="orderId" />
       </div>
 
       <div class="mt-6 text-4xl">

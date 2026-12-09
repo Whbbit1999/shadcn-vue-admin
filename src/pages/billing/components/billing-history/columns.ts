@@ -8,6 +8,7 @@ import { i18n } from '@/plugins/i18n'
 
 import type { Billing } from './data/schema'
 
+import CopyOrderId from '../copy-order-id.vue'
 import DataTableRowActions from './data-table-row-actions.vue'
 import { plans, statuses } from './data/data'
 
@@ -78,7 +79,12 @@ export const columns: DataTableColumnDef<Billing>[] = [
     accessorKey: 'orderId',
     meta: { label: () => i18n.global.t('billing.history.columns.orderId') },
     header: ({ column }) => h(DataTableColumnHeader<Billing>, { column, title: i18n.global.t('billing.history.columns.orderId') }),
-    cell: ({ row }) => h('div', { }, row.getValue('orderId') || i18n.global.t('common.notAvailable')),
+    cell: ({ row }) => {
+      const orderId = row.getValue<string | undefined>('orderId')
+      return orderId
+        ? h(CopyOrderId, { orderId })
+        : h('div', i18n.global.t('common.notAvailable'))
+    },
     enableSorting: false,
     enableHiding: false,
   },
