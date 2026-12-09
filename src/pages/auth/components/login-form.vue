@@ -20,7 +20,7 @@ const { login, loading } = useAuth()
 </script>
 
 <template>
-  <Card class="w-full max-w-sm">
+  <Card class="w-full max-w-sm sm:min-w-sm">
     <CardHeader>
       <CardTitle class="text-2xl">
         {{ t('login') }}

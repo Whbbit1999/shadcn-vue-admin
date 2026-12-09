@@ -16,8 +16,8 @@ import LoginForm from './components/login-form.vue'
       <AuthTitle class="absolute z-10 left-8 top-8" />
     </div>
 
-    <div class="flex items-center justify-center py-12">
-      <div class="mx-auto grid w-[350px] gap-6">
+    <div class="flex items-center justify-center p-4 py-12">
+      <div class="mx-auto grid w-full max-w-sm gap-6">
         <LoginForm class="border-0 shadow-none" />
       </div>
     </div>
