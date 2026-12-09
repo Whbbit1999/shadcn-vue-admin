@@ -1,13 +1,26 @@
 <script setup lang="ts">
-import { MoonIcon, SunIcon, SunMoonIcon } from '@lucide/vue'
-import { useColorMode } from '@vueuse/core'
+import type { AcceptableValue } from 'reka-ui'
+
+import { CheckIcon } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { useColorModeConfig } from '@/composables/use-color-mode-config'
 
-const mode = useColorMode()
+const { colorMode, options, activeIcon, setColorMode } = useColorModeConfig()
 const { t } = useI18n()
+
+function handleModeChange(value: AcceptableValue) {
+  if (value === 'light' || value === 'dark' || value === 'auto')
+    setColorMode(value)
+}
 </script>
 
 <template>
@@ -19,24 +32,24 @@ const { t } = useI18n()
         :aria-label="t('theme.toggleTheme')"
         :title="t('theme.toggleTheme')"
       >
-        <SunIcon class="rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-        <MoonIcon class="absolute rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+        <component :is="activeIcon" />
         <span class="sr-only">{{ t('theme.toggleTheme') }}</span>
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
-      <DropdownMenuItem @click="mode = 'light'">
-        <SunIcon />
-        {{ t('theme.modes.light') }}
-      </DropdownMenuItem>
-      <DropdownMenuItem @click="mode = 'dark'">
-        <MoonIcon />
-        {{ t('theme.modes.dark') }}
-      </DropdownMenuItem>
-      <DropdownMenuItem @click="mode = 'auto'">
-        <SunMoonIcon />
-        {{ t('theme.modes.system') }}
-      </DropdownMenuItem>
+      <DropdownMenuRadioGroup :model-value="colorMode" @update:model-value="handleModeChange">
+        <DropdownMenuRadioItem
+          v-for="item in options"
+          :key="item.value"
+          :value="item.value"
+        >
+          <template #indicator-icon>
+            <CheckIcon class="size-3.5" />
+          </template>
+          <component :is="item.icon" />
+          <span>{{ t(item.labelKey) }}</span>
+        </DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenu>
 </template>
