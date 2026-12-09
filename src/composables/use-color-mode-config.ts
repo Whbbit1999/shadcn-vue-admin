@@ -12,9 +12,9 @@ export interface ColorModeOption {
 }
 
 export const COLOR_MODE_OPTIONS: readonly ColorModeOption[] = [
+  { value: 'auto', labelKey: 'theme.modes.system', icon: SunMoonIcon },
   { value: 'light', labelKey: 'theme.modes.light', icon: SunIcon },
   { value: 'dark', labelKey: 'theme.modes.dark', icon: MoonIcon },
-  { value: 'auto', labelKey: 'theme.modes.system', icon: SunMoonIcon },
 ]
 
 export function useColorModeConfig() {
@@ -22,7 +22,7 @@ export function useColorModeConfig() {
   const colorMode = mode.store
 
   const activeOption = computed<ColorModeOption>(() => {
-    return COLOR_MODE_OPTIONS.find(option => option.value === colorMode.value) ?? COLOR_MODE_OPTIONS[2]!
+    return COLOR_MODE_OPTIONS.find(option => option.value === colorMode.value) ?? COLOR_MODE_OPTIONS[0]!
   })
 
   const activeIcon = computed<Component>(() => activeOption.value.icon)

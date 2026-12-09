@@ -14,9 +14,9 @@ const { options, setColorMode, isActive } = useColorModeConfig()
 const { t } = useI18n()
 
 const previewMap: Record<BasicColorSchema, Component> = {
+  auto: ColorSystemSvg,
   light: ColorLightSvg,
   dark: ColorDarkSvg,
-  auto: ColorSystemSvg,
 }
 </script>
 

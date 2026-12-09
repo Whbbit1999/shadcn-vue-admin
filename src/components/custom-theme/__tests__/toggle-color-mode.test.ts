@@ -21,16 +21,16 @@ describe('toggleColorMode', () => {
     const buttons = wrapper.findAll('button')
     expect(buttons).toHaveLength(3)
 
-    // Switch to dark first
-    await buttons[1]!.trigger('click')
-    expect(buttons[0]!.attributes('aria-pressed')).toBe('false')
-    expect(buttons[1]!.attributes('aria-pressed')).toBe('true')
-    expect(buttons[2]!.attributes('aria-pressed')).toBe('false')
-
-    // Switch to system (auto)
+    // Switch to dark first (index 2: auto, light, dark)
     await buttons[2]!.trigger('click')
     expect(buttons[0]!.attributes('aria-pressed')).toBe('false')
     expect(buttons[1]!.attributes('aria-pressed')).toBe('false')
     expect(buttons[2]!.attributes('aria-pressed')).toBe('true')
+
+    // Switch to system (auto, index 0)
+    await buttons[0]!.trigger('click')
+    expect(buttons[0]!.attributes('aria-pressed')).toBe('true')
+    expect(buttons[1]!.attributes('aria-pressed')).toBe('false')
+    expect(buttons[2]!.attributes('aria-pressed')).toBe('false')
   })
 })
