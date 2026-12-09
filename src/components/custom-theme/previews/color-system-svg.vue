@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 withDefaults(defineProps<{
   theme?: 'light' | 'dark' | 'auto'
@@ -34,7 +34,7 @@ withDefaults(defineProps<{
       />
 
       <!-- Split miniature app window -->
-      <g :filter="`url(#${prefix}-shadow)`">
+      <g class="cp-shadow">
         <rect x="18" y="21" width="124" height="82" rx="11" fill="#ffffff" />
 
         <g :clip-path="`url(#${prefix}-win-clip)`">
@@ -95,7 +95,7 @@ withDefaults(defineProps<{
       </g>
 
       <!-- Single accent badge: Remix contrast-2-line -->
-      <g :class="`${prefix}-cta`" :filter="`url(#${prefix}-shadow-sm)`">
+      <g class="cp-cta cp-shadow-sm">
         <circle cx="132" cy="95" r="11" fill="var(--accent)" />
         <path
           d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20V4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20Z"

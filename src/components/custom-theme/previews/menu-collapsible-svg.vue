@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 withDefaults(defineProps<{
   theme?: 'light' | 'dark' | 'auto'
@@ -24,7 +24,7 @@ withDefaults(defineProps<{
     />
 
     <!-- Miniature app window -->
-    <g :filter="`url(#${prefix}-shadow)`">
+    <g class="cp-shadow">
       <rect x="18" y="21" width="124" height="82" rx="11" fill="var(--surface)" />
 
       <g :clip-path="`url(#${prefix}-win-clip)`">
@@ -55,7 +55,7 @@ withDefaults(defineProps<{
         <line x1="28" y1="54" x2="28" y2="79" stroke="var(--bar-title)" stroke-width="1.5" stroke-linecap="round" />
 
         <!-- Indented child items -->
-        <rect :class="`${prefix}-cta`" x="33" y="55" width="35" height="7" rx="3" fill="var(--accent)" />
+        <rect class="cp-cta" x="33" y="55" width="35" height="7" rx="3" fill="var(--accent)" />
         <rect x="33" y="65" width="28" height="4" rx="2" fill="var(--bar)" />
         <rect x="33" y="73" width="24" height="4" rx="2" fill="var(--bar)" />
 

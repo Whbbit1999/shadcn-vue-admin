@@ -2,7 +2,7 @@
 import type { Component } from 'vue'
 
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { RADIUS, THEME_PRIMARY_COLORS } from '@/constants/themes'
 
@@ -37,6 +37,12 @@ const ALL_PREVIEWS: Array<[string, Component]> = [
 ]
 
 describe('customize preview SVGs', () => {
+  beforeAll(async () => {
+    const wrapper = mount(ColorLightSvg)
+    await vi.dynamicImportSettled()
+    wrapper.unmount()
+  })
+
   it.each(ALL_PREVIEWS)('renders %s with compliant inline SVG structure', (_name, Comp) => {
     const wrapper = mount(Comp)
 
@@ -46,26 +52,17 @@ describe('customize preview SVGs', () => {
     expect(svg.attributes('id')).toBeTruthy()
     expect(svg.attributes('aria-hidden')).toBe('true')
 
-    // No external resources, <image>, <use>, or feDropShadow
+    // No external resources, <image>, <use>, dynamic per-instance <style>, or heavy SVG <filter>
     expect(wrapper.find('image').exists()).toBe(false)
     expect(wrapper.find('use').exists()).toBe(false)
+    expect(wrapper.find('style').exists()).toBe(false)
+    expect(wrapper.find('filter').exists()).toBe(false)
     expect(wrapper.html().toLowerCase()).not.toContain('fedropshadow')
 
-    // Composite filter primitives present
-    expect(wrapper.find('feGaussianBlur').exists()).toBe(true)
-    expect(wrapper.find('feOffset').exists()).toBe(true)
-    expect(wrapper.find('feFlood').exists()).toBe(true)
-    expect(wrapper.find('feComposite').exists()).toBe(true)
-    expect(wrapper.find('feMerge').exists()).toBe(true)
-
-    // Scoped <style> with light, dark, auto, and reduced-motion animation
-    const style = wrapper.find('style').text()
-    const svgId = svg.attributes('id')!
-    expect(style).toContain(`#${svgId}`)
-    expect(style).toContain(`#${svgId}[data-theme="dark"]`)
-    expect(style).toContain('@media (prefers-color-scheme: dark)')
-    expect(style).toContain('transform-box: fill-box')
-    expect(style).toContain('@media (prefers-reduced-motion: no-preference)')
+    // Shared frame class, lightweight shadow class, and CTA animation hook
+    expect(svg.classes()).toContain('preview-svg-frame')
+    expect(wrapper.find('.cp-shadow').exists()).toBe(true)
+    expect(wrapper.find('.cp-cta').exists()).toBe(true)
   })
 
   it('uses fixed light/dark themes on color preview SVGs and forwards theme prop on layout SVGs', () => {

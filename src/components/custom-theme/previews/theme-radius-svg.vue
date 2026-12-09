@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 import type { Radius } from '@/constants/themes'
 
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 const props = withDefaults(defineProps<{
   radius: Radius
@@ -34,9 +34,9 @@ const buttonRx = computed(() => BUTTON_RX_MAP[props.radius])
 </script>
 
 <template>
-  <PreviewSvgFrame v-slot="{ prefix }" id-prefix="cp-theme-radius" :theme="theme" :aria-label="ariaLabel">
+  <PreviewSvgFrame id-prefix="cp-theme-radius" :theme="theme" :aria-label="ariaLabel">
     <!-- Miniature card demonstrating corner radius -->
-    <g :filter="`url(#${prefix}-shadow)`">
+    <g class="cp-shadow">
       <rect
         x="20"
         y="20"
@@ -49,7 +49,7 @@ const buttonRx = computed(() => BUTTON_RX_MAP[props.radius])
       />
 
       <!-- Inner accent UI element with proportional radius -->
-      <g :class="`${prefix}-cta`">
+      <g class="cp-cta">
         <rect
           x="38"
           y="42"

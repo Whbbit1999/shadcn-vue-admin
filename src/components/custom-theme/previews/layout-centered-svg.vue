@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 withDefaults(defineProps<{
   theme?: 'light' | 'dark' | 'auto'
@@ -24,7 +24,7 @@ withDefaults(defineProps<{
     />
 
     <!-- Miniature app window -->
-    <g :filter="`url(#${prefix}-shadow)`">
+    <g class="cp-shadow">
       <rect x="18" y="21" width="124" height="82" rx="11" fill="var(--surface)" />
 
       <g :clip-path="`url(#${prefix}-win-clip)`">
@@ -52,7 +52,7 @@ withDefaults(defineProps<{
         <line x1="123" y1="44" x2="123" y2="98" stroke="var(--card-stroke)" stroke-width="1" stroke-dasharray="2 2" />
 
         <!-- Single accent centered hero banner -->
-        <g :class="`${prefix}-cta`">
+        <g class="cp-cta">
           <rect x="67" y="45" width="52" height="16" rx="5" fill="var(--accent)" />
           <rect x="73" y="51" width="26" height="4" rx="2" fill="var(--accent-fg)" />
         </g>

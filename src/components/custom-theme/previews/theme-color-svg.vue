@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Theme } from '@/constants/themes'
 
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 withDefaults(defineProps<{
   themeName: Theme
@@ -14,7 +14,6 @@ withDefaults(defineProps<{
 
 <template>
   <PreviewSvgFrame
-    v-slot="{ prefix }"
     :id-prefix="`cp-theme-color-${themeName}`"
     :theme="theme"
     :aria-label="ariaLabel"
@@ -33,7 +32,7 @@ withDefaults(defineProps<{
     />
 
     <!-- Miniature UI card highlighting theme primary & primary-foreground -->
-    <g :filter="`url(#${prefix}-shadow)`">
+    <g class="cp-shadow">
       <rect x="20" y="22" width="120" height="78" rx="12" fill="var(--surface)" />
 
       <!-- Header row -->
@@ -45,7 +44,7 @@ withDefaults(defineProps<{
       <rect x="35" y="55" width="52" height="4" rx="2" fill="var(--bar)" />
 
       <!-- Single theme-primary CTA pill -->
-      <g :class="`${prefix}-cta`">
+      <g class="cp-cta">
         <rect x="29" y="71" width="102" height="19" rx="6" fill="var(--primary)" />
         <rect x="58" y="78.5" width="44" height="4" rx="2" fill="var(--primary-foreground)" />
       </g>

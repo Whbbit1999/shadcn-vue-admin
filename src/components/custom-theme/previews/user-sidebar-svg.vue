@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 withDefaults(defineProps<{
   theme?: 'light' | 'dark' | 'auto'
@@ -24,7 +24,7 @@ withDefaults(defineProps<{
     />
 
     <!-- Miniature app window -->
-    <g :filter="`url(#${prefix}-shadow)`">
+    <g class="cp-shadow">
       <rect x="18" y="21" width="124" height="82" rx="11" fill="var(--surface)" />
 
       <g :clip-path="`url(#${prefix}-win-clip)`">
@@ -48,7 +48,7 @@ withDefaults(defineProps<{
 
         <!-- User menu card anchored in sidebar footer -->
         <line x1="18" y1="81" x2="60" y2="81" stroke="var(--card-stroke)" stroke-width="1" />
-        <g :class="`${prefix}-cta`">
+        <g class="cp-cta">
           <rect
             x="22"
             y="84"

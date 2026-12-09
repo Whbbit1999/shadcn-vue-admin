@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PreviewSvgFrame from './preview-svg-frame.vue'
+import PreviewSvgFrame from './preview-svg-frame'
 
 withDefaults(defineProps<{
   theme?: 'light' | 'dark' | 'auto'
@@ -24,7 +24,7 @@ withDefaults(defineProps<{
     />
 
     <!-- Miniature app window -->
-    <g :filter="`url(#${prefix}-shadow)`">
+    <g class="cp-shadow">
       <rect x="18" y="21" width="124" height="82" rx="11" fill="var(--tabbar)" />
 
       <g :clip-path="`url(#${prefix}-win-clip)`">
@@ -40,7 +40,7 @@ withDefaults(defineProps<{
         <rect x="38" y="28" width="24" height="4" rx="2" fill="var(--bar)" />
 
         <!-- Flush sidebar items on muted background -->
-        <rect :class="`${prefix}-cta`" x="23" y="46" width="26" height="8" rx="3" fill="var(--accent)" />
+        <rect class="cp-cta" x="23" y="46" width="26" height="8" rx="3" fill="var(--accent)" />
         <rect x="23" y="58" width="22" height="4" rx="2" fill="var(--bar-title)" />
         <rect x="23" y="66" width="18" height="4" rx="2" fill="var(--bar)" />
         <rect x="23" y="74" width="24" height="4" rx="2" fill="var(--bar)" />
