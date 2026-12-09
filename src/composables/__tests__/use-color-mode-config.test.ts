@@ -13,11 +13,11 @@ describe('useColorModeConfig', () => {
     const { options } = useColorModeConfig()
 
     expect(options).toBe(COLOR_MODE_OPTIONS)
-    expect(options.map(option => option.value)).toEqual(['light', 'dark', 'auto'])
+    expect(options.map(option => option.value)).toEqual(['auto', 'light', 'dark'])
     expect(options.map(option => option.labelKey)).toEqual([
+      'theme.modes.system',
       'theme.modes.light',
       'theme.modes.dark',
-      'theme.modes.system',
     ])
   })
 

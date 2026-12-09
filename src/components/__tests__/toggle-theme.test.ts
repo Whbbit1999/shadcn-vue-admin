@@ -59,11 +59,11 @@ describe('toggleTheme', () => {
 
     const radioItems = wrapper.findAllComponents(DropdownMenuRadioItem)
     expect(radioItems).toHaveLength(3)
-    expect(radioItems.map(item => item.props('value'))).toEqual(['light', 'dark', 'auto'])
+    expect(radioItems.map(item => item.props('value'))).toEqual(['auto', 'light', 'dark'])
 
     const domRadios = Array.from(document.body.querySelectorAll('[role="menuitemradio"]'))
     expect(domRadios).toHaveLength(3)
-    expect(domRadios.map(el => el.getAttribute('aria-checked'))).toEqual(['false', 'false', 'true'])
+    expect(domRadios.map(el => el.getAttribute('aria-checked'))).toEqual(['true', 'false', 'false'])
 
     wrapper.unmount()
   })
