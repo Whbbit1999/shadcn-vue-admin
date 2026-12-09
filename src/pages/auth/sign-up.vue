@@ -44,9 +44,9 @@ const form = useForm({
 
 <template>
   <div class="flex items-center justify-center min-h-screen p-4 min-w-screen">
-    <main class="flex flex-col gap-4">
+    <main class="flex flex-col gap-4 w-full max-w-sm">
       <AuthTitle />
-      <Card class="max-w-sm mx-auto">
+      <Card class="w-full max-w-sm sm:min-w-sm">
         <CardHeader>
           <CardTitle class="text-xl">
             {{ t('auth.signUp.title') }}
