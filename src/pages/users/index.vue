@@ -48,8 +48,8 @@ function mockLoading() {
     <template #actions>
       <UserInvite />
       <UserCreate />
-      <Button variant="outline" @click="mockLoading">
-        <LoaderIcon />{{ t('users.mockLoading') }}
+      <Button variant="outline" :disabled="loading" @click="mockLoading">
+        <LoaderIcon :class="{ 'animate-spin': loading }" />{{ t('users.mockLoading') }}
       </Button>
     </template>
     <DataTable :loading :data="users" :columns="columns">

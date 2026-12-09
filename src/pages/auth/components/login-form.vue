@@ -53,7 +53,7 @@ const { login, loading } = useAuth()
         <Input id="password" type="password" required placeholder="*********" />
       </div>
 
-      <Button class="w-full" @click="login">
+      <Button class="w-full" :disabled="loading" @click="login">
         <Spinner v-if="loading" class="mr-2" />
         {{ t('login') }}
       </Button>

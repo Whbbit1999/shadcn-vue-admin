@@ -108,9 +108,9 @@ const { isGetting, isPending, form } = useSystemConfig({
             }"
           >
             <FormItem>
-              <Label class="[&:has([data-state=checked])>div]:border-primary flex flex-col cursor-pointer">
+              <Label class="group [&:has([data-state=checked])>div]:border-primary flex flex-col cursor-pointer">
                 <RadioGroupItem value="light" class="sr-only" />
-                <div class="items-center p-1 border-2 rounded-[22px] border-muted hover:border-accent transition-colors">
+                <div class="items-center p-1 border-2 rounded-[22px] border-muted hover:border-accent transition-colors group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-ring">
                   <ThemePreviewSvg theme="light" class="block w-full h-auto" />
                 </div>
                 <span class="block w-full p-2 font-normal text-center">
@@ -119,9 +119,9 @@ const { isGetting, isPending, form } = useSystemConfig({
               </Label>
             </FormItem>
             <FormItem>
-              <Label class="[&:has([data-state=checked])>div]:border-primary flex flex-col cursor-pointer">
+              <Label class="group [&:has([data-state=checked])>div]:border-primary flex flex-col cursor-pointer">
                 <RadioGroupItem value="dark" class="sr-only" />
-                <div class="items-center p-1 border-2 rounded-[22px] border-muted hover:border-accent transition-colors">
+                <div class="items-center p-1 border-2 rounded-[22px] border-muted hover:border-accent transition-colors group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-ring">
                   <ThemePreviewSvg theme="dark" class="block w-full h-auto" />
                 </div>
                 <span class="block w-full p-2 font-normal text-center">
