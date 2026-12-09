@@ -298,6 +298,8 @@
     "columns": {
       "username": "Username",
       "email": "Email",
+      "emailCopyAction": "Copy email {email}",
+      "emailCopied": "Email copied",
       "phoneNumber": "Phone Number",
       "status": "Status",
       "role": "Role"
@@ -423,7 +425,9 @@
       "cardTitle": "Billing Card {cardNo}",
       "lastUpdate": "Last update",
       "notes": "Notes",
-      "invoiceNo": "Invoice #{invoiceNo}"
+      "invoiceNo": "Invoice #{invoiceNo}",
+      "orderIdCopyAction": "Copy Order ID {orderId}",
+      "orderIdCopied": "Order ID copied"
     }
   },
   "settings": {

@@ -298,6 +298,8 @@
     "columns": {
       "username": "用户名",
       "email": "邮箱",
+      "emailCopyAction": "复制邮箱 {email}",
+      "emailCopied": "邮箱已复制",
       "phoneNumber": "手机号",
       "status": "状态",
       "role": "角色"
@@ -423,7 +425,9 @@
       "cardTitle": "账单卡 {cardNo}",
       "lastUpdate": "最近更新",
       "notes": "备注",
-      "invoiceNo": "发票编号 #{invoiceNo}"
+      "invoiceNo": "发票编号 #{invoiceNo}",
+      "orderIdCopyAction": "复制订单 ID {orderId}",
+      "orderIdCopied": "订单 ID 已复制"
     }
   },
   "settings": {
