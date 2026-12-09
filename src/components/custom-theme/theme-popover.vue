@@ -31,7 +31,7 @@ import UserMenuPosition from './user-menu-position.vue'
         <span class="sr-only">{{ $t('theme.customize') }}</span>
       </Button>
     </PopoverTrigger>
-    <PopoverContent align="end" class="max-h-(--reka-popover-content-available-height) overflow-y-auto">
+    <PopoverContent align="end" class="w-96 max-w-[calc(100vw-2rem)] max-h-(--reka-popover-content-available-height) overflow-y-auto">
       <CustomThemeTitle />
       <CustomColor />
       <CustomRadius />
