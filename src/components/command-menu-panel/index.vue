@@ -30,8 +30,10 @@ const firstKey = computed(() => navigator?.userAgent.includes('Mac OS') ? '⌘' 
 
 <template>
   <div>
-    <div
-      class="text-sm h-8 items-center justify-between text-muted-foreground border px-2 py-2 rounded-md md:min-w-45 cursor-pointer hidden md:flex"
+    <button
+      type="button"
+      class="text-sm h-8 items-center justify-between text-muted-foreground border px-2 py-2 rounded-md md:min-w-45 cursor-pointer hidden md:flex transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      :aria-label="$t('homePage.searchKeyWords')"
       @click="handleOpenChange"
     >
       <div class="flex items-center gap-1">
@@ -42,10 +44,18 @@ const firstKey = computed(() => navigator?.userAgent.includes('Mac OS') ? '⌘' 
         <Kbd>{{ firstKey }}</Kbd>
         <Kbd>k</Kbd>
       </KbdGroup>
-    </div>
+    </button>
 
-    <Button variant="outline" size="icon" class="md:hidden" @click="handleOpenChange">
+    <Button
+      variant="outline"
+      size="icon-sm"
+      class="md:hidden"
+      :aria-label="$t('homePage.searchKeyWords')"
+      :title="$t('homePage.searchKeyWords')"
+      @click="handleOpenChange"
+    >
       <SearchIcon />
+      <span class="sr-only">{{ $t('homePage.searchKeyWords') }}</span>
     </Button>
 
     <Modal v-model:open="open">

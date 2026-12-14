@@ -1,5 +1,5 @@
 * {
-  scrollbar-color: #8885 var(--c-border);
+  scrollbar-color: #8885 var(--border);
 }
 
 ::-webkit-scrollbar {
@@ -11,7 +11,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--c-border);
+  background: var(--border);
   border-radius: 1px;
 }
 

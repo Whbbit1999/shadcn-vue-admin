@@ -12,7 +12,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="flex items-center justify-center min-h-screen p-4 min-w-screen">
+  <div class="flex items-center justify-center min-h-screen w-full p-4">
     <main class="flex flex-col gap-4 w-full max-w-sm">
       <AuthTitle />
       <Card class="w-full max-w-sm sm:min-w-sm">
@@ -37,7 +37,7 @@ const { t } = useI18n()
             {{ t('forgotPasswordPage.continue') }}
           </Button>
 
-          <div>
+          <CardDescription>
             {{ t('auth.forgotPassword.noAccount') }}
             <Button
               variant="link" class="px-0 text-muted-foreground"
@@ -45,7 +45,7 @@ const { t } = useI18n()
             >
               {{ t('auth.forgotPassword.signUp') }}
             </Button>
-          </div>
+          </CardDescription>
         </CardFooter>
       </Card>
     </main>

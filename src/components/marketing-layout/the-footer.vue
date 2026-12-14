@@ -28,24 +28,30 @@ const links = [
 </script>
 
 <template>
-  <footer class="min-h-18 flex items-center justify-between">
+  <footer class="min-h-18 flex flex-wrap items-center justify-between gap-4 py-4">
     <Avatar>
       <AvatarImage :src="`${mode === 'dark' ? SITE_CONFIG.logo.dark : SITE_CONFIG.logo.light}`" alt="Logo" />
     </Avatar>
 
-    <div>© 2025 Whbbit1999</div>
+    <div class="text-sm text-muted-foreground">
+      © 2025 Whbbit1999
+    </div>
 
     <div class="flex items-center gap-2">
       <Button
         v-for="link in links"
         :key="link.name"
         variant="outline"
-        size="icon"
+        size="icon-sm"
         as="a"
         :href="link.url"
+        :aria-label="link.name"
+        :title="link.name"
         target="_blank"
+        rel="noopener noreferrer"
       >
         <Icon :icon="link.icon" />
+        <span class="sr-only">{{ link.name }}</span>
       </Button>
     </div>
   </footer>

@@ -33,11 +33,16 @@ const socialMediaAccounts: ISocialMediaAccount[] = [
 
     <ul class="grid grid-cols-1 gap-4 mt-4 sm:grid-cols-2 lg:grid-cols-3">
       <li v-for="account in socialMediaAccounts" :key="account.titleKey">
-        <a :href="account.url || '#'" target="_blank" rel="noopener noreferrer" class="block p-4 border rounded-lg shadow-sm bg-background border-border">
+        <a
+          :href="account.url || '#'"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block h-full p-4 border rounded-lg shadow-sm bg-background border-border transition-colors hover:bg-accent/50 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
           <h2 class="mb-2 text-lg font-bold">
             {{ t(account.titleKey) }}
           </h2>
-          <p class="text-sm text-stone-500">
+          <p class="text-sm text-muted-foreground">
             {{ t(account.descKey) }}
           </p>
         </a>

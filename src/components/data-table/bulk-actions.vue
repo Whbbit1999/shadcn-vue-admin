@@ -2,6 +2,7 @@
 import type { RowData } from '@tanstack/vue-table'
 
 import { XIcon } from '@lucide/vue'
+import { useEventListener } from '@vueuse/core'
 import { computed } from 'vue'
 
 import { Badge } from '@/components/ui/badge'
@@ -25,18 +26,25 @@ const selectedCount = computed(() => selectedRows.value.length || 0)
 function handleClearSelection() {
   table.resetRowSelection()
 }
+
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && selectedCount.value > 0) {
+    handleClearSelection()
+  }
+})
 </script>
 
 <template>
   <div
+    v-if="selectedCount"
     :class="cn(
-      'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl',
-      'transition-all delay-100 duration-300 ease-out hover:scale-105',
+      'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 max-w-[calc(100vw-2rem)] rounded-xl',
+      'transition-opacity duration-200 ease-out',
       'focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:outline-none',
     )"
   >
     <section
-      v-if="selectedCount" :class="cn(
+      :class="cn(
         'p-2 shadow-xl',
         'rounded-xl border',
         'bg-background/95 supports-backdrop-filter:bg-background/60 backdrop-blur-lg',
@@ -48,7 +56,7 @@ function handleClearSelection() {
           <Button
             variant="outline"
             size="icon"
-            class="size-6 rounded-full"
+            class="size-7 rounded-full"
             :aria-label="$t('table.clearSelection')"
             :title="$t('table.clearSelectionShortcut')"
             @click="handleClearSelection"

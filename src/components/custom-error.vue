@@ -10,13 +10,13 @@ defineProps<{
 
 <template>
   <div class="max-w-2xl mx-auto text-center">
-    <h1 class="font-bold text-8xl">
+    <h1 class="font-bold text-7xl sm:text-8xl tabular-nums">
       {{ code }}
     </h1>
     <h2 class="mt-4 text-2xl font-bold">
       {{ subtitle }}
     </h2>
-    <p class="text-stone-400">
+    <p class="mt-2 text-muted-foreground">
       {{ error }}
     </p>
 

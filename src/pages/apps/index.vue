@@ -96,7 +96,7 @@ function handleToggleConnect(name: string) {
 
       <SortSelect v-model:sort="sort" />
     </div>
-    <div v-if="appList.length" class="grid grid-cols-1 gap-4 mt-4 lg:grid-cols-3">
+    <div v-if="appList.length" class="grid grid-cols-1 gap-4 mt-4 md:grid-cols-2 lg:grid-cols-3">
       <AppCard
         v-for="app in appList" :key="app.name"
         :app="app"

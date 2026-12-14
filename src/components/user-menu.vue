@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { BadgeCheckIcon, BellIcon, CreditCardIcon, LogOutIcon, SparklesIcon, UserRoundCogIcon } from '@lucide/vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -34,6 +35,15 @@ const {
 const { logout } = useAuth()
 const { t } = useI18n()
 const router = useRouter()
+
+const userInitials = computed(() => {
+  const parts = user.name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0)
+    return 'U'
+  if (parts.length === 1)
+    return parts[0].slice(0, 2).toUpperCase()
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+})
 </script>
 
 <template>
@@ -50,7 +60,7 @@ const router = useRouter()
           <Avatar class="size-full rounded-[4px]">
             <AvatarImage :src="user.avatar" :alt="user.name" />
             <AvatarFallback class="rounded-[4px] text-xs">
-              CN
+              {{ userInitials }}
             </AvatarFallback>
           </Avatar>
         </Button>
@@ -67,7 +77,7 @@ const router = useRouter()
           <Avatar class="size-8 rounded-lg">
             <AvatarImage :src="user.avatar" :alt="user.name" />
             <AvatarFallback class="rounded-lg">
-              CN
+              {{ userInitials }}
             </AvatarFallback>
           </Avatar>
           <div class="grid flex-1 text-sm leading-tight text-left">
